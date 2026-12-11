@@ -1,0 +1,32 @@
+import { createBrowserRouter, Navigate } from "react-router";
+import AppLayout from "./layout/AppLayout";
+import customerContentRoutes from "../features/customer-content/routes";
+import downloadsRoutes from "../features/downloads/routes";
+import accountsRoutes from "../features/accounts/routes";
+import blogsRoutes from "../features/blogs/routes";
+
+const page = (title) => <h1 className="p-6 text-2xl font-bold">{title}</h1>;
+
+export default createBrowserRouter([
+  {
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      { index: true, element: <Navigate to="/accounts" replace /> },
+      ...accountsRoutes,
+      ...blogsRoutes,
+      ...customerContentRoutes,
+      { path: "data-management", element: page("Data Management") },
+      { path: "commerce", element: page("Commerce") },
+      { path: "marketing-management", element: page("Marketing Management") },
+      { path: "marketing-accelerator", element: page("Marketing Accelerator") },
+      { path: "small-business-data", element: page("Small Business Data") },
+      { path: "resource-center", element: page("Resource Center") },
+      { path: "administration", element: page("Administration") },
+      ...downloadsRoutes,
+      { path: "notifications", element: page("Notifications") },
+      { path: "profile", element: page("User Profile") },
+      { path: "*", element: page("Page not found") },
+    ],
+  },
+]);

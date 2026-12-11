@@ -1,0 +1,62 @@
+import { useEffect, useRef } from "react";
+import { useAuth } from "react-oidc-context";
+
+export function AuthGuard({ children }) {
+  const auth = useAuth();
+  const hasAttemptedSignin = useRef(false);
+
+  // Check karein ki user authenticated hai + JWT access_token maujood hai + expired nahi hai
+  const hasValidToken = Boolean(
+    auth.isAuthenticated &&
+    auth.user?.access_token &&
+    !auth.user?.expired
+  );
+
+  useEffect(() => {
+    if (
+      !auth.isLoading &&
+      !hasValidToken &&
+      !auth.activeNavigator &&
+      !auth.error &&
+      !hasAttemptedSignin.current
+    ) {
+      hasAttemptedSignin.current = true;
+      auth.signinRedirect();
+    }
+  }, [auth, hasValidToken]);
+
+  // Agar app chalte-chalte token expire ho jaye aur silent renew fail ho, toh re-login karwayein
+  useEffect(() => {
+    return auth.events.addAccessTokenExpired(() => {
+      auth.signinRedirect();
+    });
+  }, [auth]);
+
+  if (auth.isLoading || auth.activeNavigator) {
+    return (
+      <div style={{ display: "grid", placeItems: "center", height: "100vh" }}>
+        <p>Checking authentication...</p>
+      </div>
+    );
+  }
+
+  if (auth.error) {
+    return (
+      <div style={{ textAlign: "center", marginTop: "4rem" }}>
+        <h2>Authentication Error</h2>
+        <p>{auth.error.message}</p>
+        <button onClick={() => auth.signinRedirect()}>Retry Login</button>
+      </div>
+    );
+  }
+
+  if (!hasValidToken) {
+    return (
+      <div style={{ display: "grid", placeItems: "center", height: "100vh" }}>
+        <p>Redirecting to Keycloak...</p>
+      </div>
+    );
+  }
+
+  return children;
+}

@@ -1,0 +1,29 @@
+import { WebStorageStateStore } from "oidc-client-ts";
+
+const authority = `${import.meta.env.VITE_KEYCLOAK_URL}/realms/${import.meta.env.VITE_KEYCLOAK_REALM}`;
+const client_id = import.meta.env.VITE_KEYCLOAK_CLIENT_ID;
+
+export const oidcConfig = {
+  authority,
+  client_id,
+  redirect_uri: window.location.origin,
+  post_logout_redirect_uri: window.location.origin,
+  response_type: "code",
+  scope: "openid profile email",
+  automaticSilentRenew: true,
+  userStore: new WebStorageStateStore({ store: window.localStorage }),
+  onSigninCallback: () => {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  },
+};
+
+export function getStoredAccessToken() {
+  const storageKey = `oidc.user:${authority}:${client_id}`;
+  const raw = window.localStorage.getItem(storageKey);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw)?.access_token || null;
+  } catch {
+    return null;
+  }
+}
