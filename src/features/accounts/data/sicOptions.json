@@ -1,0 +1,4354 @@
+﻿[
+    {
+        "code":  "0100",
+        "title":  "AGRICULTURAL PRODUCTION CROPS"
+    },
+    {
+        "code":  "0111",
+        "title":  "WHEAT"
+    },
+    {
+        "code":  "0112",
+        "title":  "RICE"
+    },
+    {
+        "code":  "0115",
+        "title":  "CORN"
+    },
+    {
+        "code":  "0116",
+        "title":  "SOYBEANS"
+    },
+    {
+        "code":  "0119",
+        "title":  "CASH GRAINS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "0131",
+        "title":  "COTTON"
+    },
+    {
+        "code":  "0132",
+        "title":  "TOBACCO"
+    },
+    {
+        "code":  "0133",
+        "title":  "SUGARCANE AND SUGAR BEETS"
+    },
+    {
+        "code":  "0134",
+        "title":  "IRISH POTATOES"
+    },
+    {
+        "code":  "0139",
+        "title":  "FIELD CROPS, EXCEPT CASH GRAINS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "0161",
+        "title":  "VEGETABLES AND MELONS"
+    },
+    {
+        "code":  "0171",
+        "title":  "BERRY CROPS"
+    },
+    {
+        "code":  "0172",
+        "title":  "GRAPES"
+    },
+    {
+        "code":  "0173",
+        "title":  "TREE NUTS"
+    },
+    {
+        "code":  "0174",
+        "title":  "CITRUS FRUITS"
+    },
+    {
+        "code":  "0175",
+        "title":  "DECIDUOUS TREE FRUITS"
+    },
+    {
+        "code":  "0179",
+        "title":  "FRUITS AND TREE NUTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "0181",
+        "title":  "ORNAMENTAL FLORICULTURE AND NURSERY PRODUCTS"
+    },
+    {
+        "code":  "0182",
+        "title":  "FOOD CROPS GROWN UNDER COVER"
+    },
+    {
+        "code":  "0191",
+        "title":  "GENERAL FARMS, PRIMARILY CROP"
+    },
+    {
+        "code":  "0200",
+        "title":  "AGRICULTURE PRODUCTION LIVESTOCK AND ANIMAL SPECIALTIES"
+    },
+    {
+        "code":  "0211",
+        "title":  "BEEF CATTLE FEEDLOTS"
+    },
+    {
+        "code":  "0212",
+        "title":  "BEEF CATTLE, EXCEPT FEEDLOTS"
+    },
+    {
+        "code":  "0213",
+        "title":  "HOGS"
+    },
+    {
+        "code":  "0214",
+        "title":  "SHEEP AND GOATS"
+    },
+    {
+        "code":  "0219",
+        "title":  "GENERAL LIVESTOCK, EXCEPT DAIRY AND POULTRY"
+    },
+    {
+        "code":  "0241",
+        "title":  "DAIRY FARMS"
+    },
+    {
+        "code":  "0251",
+        "title":  "BROILER, FRYER, AND ROASTER CHICKENS"
+    },
+    {
+        "code":  "0252",
+        "title":  "CHICKEN EGGS"
+    },
+    {
+        "code":  "0253",
+        "title":  "TURKEYS AND TURKEY EGGS"
+    },
+    {
+        "code":  "0254",
+        "title":  "POULTRY HATCHERIES"
+    },
+    {
+        "code":  "0259",
+        "title":  "POULTRY AND EGGS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "0271",
+        "title":  "FUR-BEARING ANIMALS AND RABBITS"
+    },
+    {
+        "code":  "0272",
+        "title":  "HORSES AND OTHER EQUINES"
+    },
+    {
+        "code":  "0273",
+        "title":  "ANIMAL AQUACULTURE"
+    },
+    {
+        "code":  "0279",
+        "title":  "ANIMAL SPECIALTIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "0291",
+        "title":  "GENERAL FARMS, PRIMARILY LIVESTOCK AND ANIMAL SPECIALTIES"
+    },
+    {
+        "code":  "0700",
+        "title":  "AGRICULTURAL SERVICES"
+    },
+    {
+        "code":  "0711",
+        "title":  "SOIL PREPARATION SERVICES"
+    },
+    {
+        "code":  "0721",
+        "title":  "CROP PLANTING, CULTIVATING, AND PROTECTING"
+    },
+    {
+        "code":  "0722",
+        "title":  "CROP HARVESTING, PRIMARILY BY MACHINE"
+    },
+    {
+        "code":  "0723",
+        "title":  "CROP PREPARATION SERVICES FOR MARKET, EXCEPT COTTON GINNING"
+    },
+    {
+        "code":  "0724",
+        "title":  "COTTON GINNING"
+    },
+    {
+        "code":  "0741",
+        "title":  "VETERINARY SERVICES FOR LIVESTOCK"
+    },
+    {
+        "code":  "0742",
+        "title":  "VETERINARY SERVICES FOR ANIMAL SPECIALTIES"
+    },
+    {
+        "code":  "0751",
+        "title":  "LIVESTOCK SERVICES, EXCEPT VETERINARY"
+    },
+    {
+        "code":  "0752",
+        "title":  "ANIMAL SPECIALTY SERVICES, EXCEPT VETERINARY"
+    },
+    {
+        "code":  "0761",
+        "title":  "FARM LABOR CONTRACTORS AND CREW LEADERS"
+    },
+    {
+        "code":  "0762",
+        "title":  "FARM MANAGEMENT SERVICES"
+    },
+    {
+        "code":  "0781",
+        "title":  "LANDSCAPE COUNSELING AND PLANNING"
+    },
+    {
+        "code":  "0782",
+        "title":  "LAWN AND GARDEN SERVICES"
+    },
+    {
+        "code":  "0783",
+        "title":  "ORNAMENTAL SHRUB AND TREE SERVICES"
+    },
+    {
+        "code":  "0800",
+        "title":  "FORESTRY"
+    },
+    {
+        "code":  "0811",
+        "title":  "TIMBER TRACTS"
+    },
+    {
+        "code":  "0831",
+        "title":  "FOREST NURSERIES AND GATHERING OF FOREST PRODUCTS"
+    },
+    {
+        "code":  "0851",
+        "title":  "FORESTRY SERVICES"
+    },
+    {
+        "code":  "0900",
+        "title":  "FISHING, HUNTING, AND TRAPPING"
+    },
+    {
+        "code":  "0912",
+        "title":  "FINFISH"
+    },
+    {
+        "code":  "0913",
+        "title":  "SHELLFISH"
+    },
+    {
+        "code":  "0919",
+        "title":  "MISCELLANEOUS MARINE PRODUCTS"
+    },
+    {
+        "code":  "0921",
+        "title":  "FISH HATCHERIES AND PRESERVES"
+    },
+    {
+        "code":  "0971",
+        "title":  "HUNTING AND TRAPPING, AND GAME PROPAGATION"
+    },
+    {
+        "code":  "1000",
+        "title":  "METAL MINING"
+    },
+    {
+        "code":  "1011",
+        "title":  "IRON ORES"
+    },
+    {
+        "code":  "1021",
+        "title":  "COPPER ORES"
+    },
+    {
+        "code":  "1031",
+        "title":  "LEAD AND ZINC ORES"
+    },
+    {
+        "code":  "1041",
+        "title":  "GOLD ORES"
+    },
+    {
+        "code":  "1044",
+        "title":  "SILVER ORES"
+    },
+    {
+        "code":  "1061",
+        "title":  "FERROALLOY ORES, EXCEPT VANADIUM"
+    },
+    {
+        "code":  "1081",
+        "title":  "METAL MINING SERVICES"
+    },
+    {
+        "code":  "1094",
+        "title":  "URANIUM-RADIUM-VANADIUM ORES"
+    },
+    {
+        "code":  "1099",
+        "title":  "MISCELLANEOUS METAL ORES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1200",
+        "title":  "COAL MINING"
+    },
+    {
+        "code":  "1221",
+        "title":  "BITUMINOUS COAL AND LIGNITE SURFACE MINING"
+    },
+    {
+        "code":  "1222",
+        "title":  "BITUMINOUS COAL UNDERGROUND MINING"
+    },
+    {
+        "code":  "1231",
+        "title":  "ANTHRACITE MINING"
+    },
+    {
+        "code":  "1241",
+        "title":  "COAL MINING SERVICES"
+    },
+    {
+        "code":  "1300",
+        "title":  "OIL AND GAS EXTRACTION"
+    },
+    {
+        "code":  "1311",
+        "title":  "CRUDE PETROLEUM AND NATURAL GAS"
+    },
+    {
+        "code":  "1321",
+        "title":  "NATURAL GAS LIQUIDS"
+    },
+    {
+        "code":  "1381",
+        "title":  "DRILLING OIL AND GAS WELLS"
+    },
+    {
+        "code":  "1382",
+        "title":  "OIL AND GAS FIELD EXPLORATION SERVICES"
+    },
+    {
+        "code":  "1389",
+        "title":  "OIL AND GAS FIELD SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1400",
+        "title":  "MINING AND QUARRYING OF NONMETALLIC MINERALS, EXCEPT FUELS"
+    },
+    {
+        "code":  "1411",
+        "title":  "DIMENSION STONE"
+    },
+    {
+        "code":  "1422",
+        "title":  "CRUSHED AND BROKEN LIMESTONE"
+    },
+    {
+        "code":  "1423",
+        "title":  "CRUSHED AND BROKEN GRANITE"
+    },
+    {
+        "code":  "1429",
+        "title":  "CRUSHED AND BROKEN STONE, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1442",
+        "title":  "CONSTRUCTION SAND AND GRAVEL"
+    },
+    {
+        "code":  "1446",
+        "title":  "INDUSTRIAL SAND"
+    },
+    {
+        "code":  "1455",
+        "title":  "KAOLIN AND BALL CLAY"
+    },
+    {
+        "code":  "1459",
+        "title":  "CLAY, CERAMIC, AND REFRACTORY MINERALS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1474",
+        "title":  "POTASH, SODA, AND BORATE MINERALS"
+    },
+    {
+        "code":  "1475",
+        "title":  "PHOSPHATE ROCK"
+    },
+    {
+        "code":  "1479",
+        "title":  "CHEMICAL AND FERTILIZER MINERAL MINING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1481",
+        "title":  "NONMETALLIC MINERALS SERVICES, EXCEPT FUELS"
+    },
+    {
+        "code":  "1499",
+        "title":  "MISCELLANEOUS NONMETALLIC MINERALS, EXCEPT FUELS"
+    },
+    {
+        "code":  "1500",
+        "title":  "BUILDING CONSTRUCTION GENERAL CONTRACTORS AND OPERATIVE BUILDERS"
+    },
+    {
+        "code":  "1521",
+        "title":  "GENERAL CONTRACTORS-SINGLE-FAMILY HOUSES"
+    },
+    {
+        "code":  "1522",
+        "title":  "GENERAL CONTRACTORS-RESIDENTIAL BUILDINGS, OTHER THAN SINGLE-FAMILY"
+    },
+    {
+        "code":  "1531",
+        "title":  "OPERATIVE BUILDERS"
+    },
+    {
+        "code":  "1541",
+        "title":  "GENERAL CONTRACTORS-INDUSTRIAL BUILDINGS AND WAREHOUSES"
+    },
+    {
+        "code":  "1542",
+        "title":  "GENERAL CONTRACTORS-NONRESIDENTIAL BUILDINGS, OTHER THAN INDUSTRIAL BUILDINGS AND WAREHOUSES"
+    },
+    {
+        "code":  "1600",
+        "title":  "HEAVY CONSTRUCTION OTHER THAN BUILDING CONSTRUCTION CONTRACTORS"
+    },
+    {
+        "code":  "1611",
+        "title":  "HIGHWAY AND STREET CONSTRUCTION, EXCEPT ELEVATED HIGHWAYS"
+    },
+    {
+        "code":  "1622",
+        "title":  "BRIDGE, TUNNEL, AND ELEVATED HIGHWAY CONSTRUCTION"
+    },
+    {
+        "code":  "1623",
+        "title":  "WATER, SEWER, PIPELINE, AND COMMUNICATIONS AND POWER LINE CONSTRUCTION"
+    },
+    {
+        "code":  "1629",
+        "title":  "HEAVY CONSTRUCTION, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1700",
+        "title":  "CONSTRUCTION - SPECIAL TRADE CONTRACTORS"
+    },
+    {
+        "code":  "1711",
+        "title":  "PLUMBING, HEATING AND AIR-CONDITIONING"
+    },
+    {
+        "code":  "1721",
+        "title":  "PAINTING AND PAPER HANGING"
+    },
+    {
+        "code":  "1731",
+        "title":  "ELECTRICAL WORK"
+    },
+    {
+        "code":  "1741",
+        "title":  "MASONRY, STONE SETTING, AND OTHER STONE WORK"
+    },
+    {
+        "code":  "1742",
+        "title":  "PLASTERING, DRYWALL, ACOUSTICAL, AND INSULATION WORK"
+    },
+    {
+        "code":  "1743",
+        "title":  "TERRAZZO, TILE, MARBLE, AND MOSAIC WORK"
+    },
+    {
+        "code":  "1751",
+        "title":  "CARPENTRY WORK"
+    },
+    {
+        "code":  "1752",
+        "title":  "FLOOR LAYING AND OTHER FLOOR WORK, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "1761",
+        "title":  "ROOFING, SIDING, AND SHEET METAL WORK"
+    },
+    {
+        "code":  "1771",
+        "title":  "CONCRETE WORK"
+    },
+    {
+        "code":  "1781",
+        "title":  "WATER WELL DRILLING"
+    },
+    {
+        "code":  "1791",
+        "title":  "STRUCTURAL STEEL ERECTION"
+    },
+    {
+        "code":  "1793",
+        "title":  "GLASS AND GLAZING WORK"
+    },
+    {
+        "code":  "1794",
+        "title":  "EXCAVATION WORK"
+    },
+    {
+        "code":  "1795",
+        "title":  "WRECKING AND DEMOLITION WORK"
+    },
+    {
+        "code":  "1796",
+        "title":  "INSTALLATION OR ERECTION OF BUILDING EQUIPMENT, NOT ELSEWHERE"
+    },
+    {
+        "code":  "1799",
+        "title":  "SPECIAL TRADE CONTRACTORS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2000",
+        "title":  "FOOD AND KINDRED PRODUCTS"
+    },
+    {
+        "code":  "2011",
+        "title":  "MEAT PACKING PLANTS"
+    },
+    {
+        "code":  "2013",
+        "title":  "SAUSAGES AND OTHER PREPARED MEAT PRODUCTS"
+    },
+    {
+        "code":  "2015",
+        "title":  "POULTRY SLAUGHTERING AND PROCESSING"
+    },
+    {
+        "code":  "2021",
+        "title":  "CREAMERY BUTTER"
+    },
+    {
+        "code":  "2022",
+        "title":  "NATURAL, PROCESSED, AND IMITATION CHEESE"
+    },
+    {
+        "code":  "2023",
+        "title":  "DRY, CONDENSED, AND EVAPORATED DAIRY PRODUCTS"
+    },
+    {
+        "code":  "2024",
+        "title":  "ICE CREAM AND FROZEN DESSERTS"
+    },
+    {
+        "code":  "2026",
+        "title":  "FLUID MILK"
+    },
+    {
+        "code":  "2032",
+        "title":  "CANNED SPECIALTIES"
+    },
+    {
+        "code":  "2033",
+        "title":  "CANNED FRUITS, VEGETABLES, PRESERVES, JAMS, AND JELLIES"
+    },
+    {
+        "code":  "2034",
+        "title":  "DRIED AND DEHYDRATED FRUITS, VEGETABLES, AND SOUP MIXES"
+    },
+    {
+        "code":  "2035",
+        "title":  "PICKLED FRUITS AND VEGETABLES, VEGETABLE SAUCES AND SEASONINGS, AND SALAD DRESSINGS"
+    },
+    {
+        "code":  "2037",
+        "title":  "FROZEN FRUITS, FRUIT JUICES, AND VEGETABLES"
+    },
+    {
+        "code":  "2038",
+        "title":  "FROZEN SPECIALTIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2041",
+        "title":  "FLOUR AND OTHER GRAIN MILL PRODUCTS"
+    },
+    {
+        "code":  "2043",
+        "title":  "CEREAL BREAKFAST FOODS"
+    },
+    {
+        "code":  "2044",
+        "title":  "RICE MILLING"
+    },
+    {
+        "code":  "2045",
+        "title":  "PREPARED FLOUR MIXES AND DOUGHS"
+    },
+    {
+        "code":  "2046",
+        "title":  "WET CORN MILLING"
+    },
+    {
+        "code":  "2047",
+        "title":  "DOG AND CAT FOOD"
+    },
+    {
+        "code":  "2048",
+        "title":  "PREPARED FEED AND FEED INGREDIENTS FOR ANIMALS AND FOWLS, EXCEPT DOGS AND CATS"
+    },
+    {
+        "code":  "2051",
+        "title":  "BREAD AND OTHER BAKERY PRODUCTS, EXCEPT COOKIES AND CRACKERS"
+    },
+    {
+        "code":  "2052",
+        "title":  "COOKIES AND CRACKERS"
+    },
+    {
+        "code":  "2053",
+        "title":  "FROZEN BAKERY PRODUCTS, EXCEPT BREAD"
+    },
+    {
+        "code":  "2061",
+        "title":  "CANE SUGAR, EXCEPT REFINING"
+    },
+    {
+        "code":  "2062",
+        "title":  "CANE SUGAR REFINING"
+    },
+    {
+        "code":  "2063",
+        "title":  "BEET SUGAR"
+    },
+    {
+        "code":  "2064",
+        "title":  "CANDY AND OTHER CONFECTIONERY PRODUCTS"
+    },
+    {
+        "code":  "2066",
+        "title":  "CHOCOLATE AND COCOA PRODUCTS"
+    },
+    {
+        "code":  "2067",
+        "title":  "CHEWING GUM"
+    },
+    {
+        "code":  "2068",
+        "title":  "SALTED AND ROASTED NUTS AND SEEDS"
+    },
+    {
+        "code":  "2074",
+        "title":  "COTTONSEED OIL MILLS"
+    },
+    {
+        "code":  "2075",
+        "title":  "SOYBEAN OIL MILLS"
+    },
+    {
+        "code":  "2076",
+        "title":  "VEGETABLE OIL MILLS, EXCEPT CORN, COTTONSEED, AND SOYBEAN"
+    },
+    {
+        "code":  "2077",
+        "title":  "ANIMAL AND MARINE FATS AND OILS"
+    },
+    {
+        "code":  "2079",
+        "title":  "SHORTENING, TABLE OILS, MARGARINE, AND OTHER EDIBLE FATS AND OILS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2082",
+        "title":  "MALT BEVERAGES"
+    },
+    {
+        "code":  "2083",
+        "title":  "MALT"
+    },
+    {
+        "code":  "2084",
+        "title":  "WINES, BRANDY, AND BRANDY SPIRITS"
+    },
+    {
+        "code":  "2085",
+        "title":  "DISTILLED AND BLENDED LIQUORS"
+    },
+    {
+        "code":  "2086",
+        "title":  "BOTTLED AND CANNED SOFT DRINKS AND CARBONATED WATERS"
+    },
+    {
+        "code":  "2087",
+        "title":  "FLAVORING EXTRACTS AND FLAVORING SYRUPS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2091",
+        "title":  "CANNED AND CURED FISH AND SEAFOODS"
+    },
+    {
+        "code":  "2092",
+        "title":  "PREPARED FRESH OR FROZEN FISH AND SEAFOODS"
+    },
+    {
+        "code":  "2095",
+        "title":  "ROASTED COFFEE"
+    },
+    {
+        "code":  "2096",
+        "title":  "POTATO CHIPS, CORN CHIPS, AND SIMILAR SNACKS"
+    },
+    {
+        "code":  "2097",
+        "title":  "MANUFACTURED ICE"
+    },
+    {
+        "code":  "2098",
+        "title":  "MACARONI, SPAGHETTI, VERMICELLI, AND NOODLES"
+    },
+    {
+        "code":  "2099",
+        "title":  "FOOD PREPARATIONS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2100",
+        "title":  "TOBACCO PRODUCTS"
+    },
+    {
+        "code":  "2111",
+        "title":  "CIGARETTES"
+    },
+    {
+        "code":  "2121",
+        "title":  "CIGARS"
+    },
+    {
+        "code":  "2131",
+        "title":  "CHEWING AND SMOKING TOBACCO AND SNUFF"
+    },
+    {
+        "code":  "2141",
+        "title":  "TOBACCO STEMMING AND REDRYING"
+    },
+    {
+        "code":  "2200",
+        "title":  "TEXTILE MILL PRODUCTS"
+    },
+    {
+        "code":  "2211",
+        "title":  "BROADWOVEN FABRIC MILLS, COTTON"
+    },
+    {
+        "code":  "2221",
+        "title":  "BROADWOVEN FABRIC MILLS, MANMADE FIBER AND SILK"
+    },
+    {
+        "code":  "2231",
+        "title":  "BROADWOVEN FABRIC MILLS, WOOL (INCLUDING DYEING AND FINISHING)"
+    },
+    {
+        "code":  "2241",
+        "title":  "NARROW FABRIC AND OTHER SMALLWARE MILLS: COTTON, WOOL, SILK, AND MANMADE FIBER"
+    },
+    {
+        "code":  "2251",
+        "title":  "WOMEN\u0027S FULL-LENGTH AND KNEE-LENGTH HOSIERY, EXCEPT SOCKS"
+    },
+    {
+        "code":  "2252",
+        "title":  "HOSIERY, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2253",
+        "title":  "KNIT OUTERWEAR MILLS"
+    },
+    {
+        "code":  "2254",
+        "title":  "KNIT UNDERWEAR AND NIGHTWEAR MILLS"
+    },
+    {
+        "code":  "2257",
+        "title":  "WEFT KNIT FABRIC MILLS"
+    },
+    {
+        "code":  "2258",
+        "title":  "LACE AND WARP KNIT FABRIC MILLS"
+    },
+    {
+        "code":  "2259",
+        "title":  "KNITTING MILLS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2261",
+        "title":  "FINISHERS OF BROADWOVEN FABRICS OF COTTON"
+    },
+    {
+        "code":  "2262",
+        "title":  "FINISHERS OF BROADWOVEN FABRICS OF MANMADE FIBER AND SILK"
+    },
+    {
+        "code":  "2269",
+        "title":  "FINISHERS OF TEXTILES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2273",
+        "title":  "CARPETS AND RUGS"
+    },
+    {
+        "code":  "2281",
+        "title":  "YARN SPINNING MILLS"
+    },
+    {
+        "code":  "2282",
+        "title":  "YARN TEXTURIZING, THROWING, TWISTING, AND WINDING MILLS"
+    },
+    {
+        "code":  "2284",
+        "title":  "THREAD MILLS"
+    },
+    {
+        "code":  "2295",
+        "title":  "COATED FABRICS, NOT RUBBERIZED"
+    },
+    {
+        "code":  "2296",
+        "title":  "TIRE CORD AND FABRICS"
+    },
+    {
+        "code":  "2297",
+        "title":  "NON-WOVEN FABRICS"
+    },
+    {
+        "code":  "2298",
+        "title":  "CORDAGE AND TWINE"
+    },
+    {
+        "code":  "2299",
+        "title":  "TEXTILE GOODS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2300",
+        "title":  "APPAREL AND OTHER FINISHED PRODUCTS MADE FROM FABRICS AND SIMILAR MATERIALS"
+    },
+    {
+        "code":  "2311",
+        "title":  "MEN\u0027S AND BOYS\u0027 SUITS, COATS, AND OVERCOATS"
+    },
+    {
+        "code":  "2321",
+        "title":  "MEN\u0027S AND BOYS\u0027 SHIRTS, EXCEPT WORK SHIRTS"
+    },
+    {
+        "code":  "2322",
+        "title":  "MEN\u0027S AND BOYS\u0027 UNDERWEAR AND NIGHTWEAR"
+    },
+    {
+        "code":  "2323",
+        "title":  "MEN\u0027S AND BOYS\u0027 NECKWEAR"
+    },
+    {
+        "code":  "2325",
+        "title":  "MEN\u0027S AND BOYS\u0027 SEPARATE TROUSERS AND SLACKS"
+    },
+    {
+        "code":  "2326",
+        "title":  "MEN\u0027S AND BOYS\u0027 WORK CLOTHING"
+    },
+    {
+        "code":  "2329",
+        "title":  "MEN\u0027S AND BOYS\u0027 CLOTHING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2331",
+        "title":  "WOMEN\u0027S, MISSES\u0027, AND JUNIORS\u0027 BLOUSES AND SHIRTS"
+    },
+    {
+        "code":  "2335",
+        "title":  "WOMEN\u0027S, MISSES\u0027, AND JUNIORS\u0027 DRESSES"
+    },
+    {
+        "code":  "2337",
+        "title":  "WOMEN\u0027S, MISSES\u0027, AND JUNIORS\u0027 SUITS, SKIRTS, AND COATS"
+    },
+    {
+        "code":  "2339",
+        "title":  "WOMEN\u0027S, MISSES\u0027, AND JUNIORS\u0027 OUTERWEAR, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2341",
+        "title":  "WOMEN\u0027S, MISSES\u0027, CHILDREN\u0027S, AND INFANTS\u0027 UNDERWEAR AND NIGHTWEAR"
+    },
+    {
+        "code":  "2342",
+        "title":  "BRASSIERES, GIRDLES, AND ALLIED GARMENTS"
+    },
+    {
+        "code":  "2353",
+        "title":  "HATS, CAPS, AND MILLINERY"
+    },
+    {
+        "code":  "2361",
+        "title":  "GIRLS\u0027, CHILDREN\u0027S, AND INFANTS\u0027 DRESSES, BLOUSES, AND SHIRTS"
+    },
+    {
+        "code":  "2369",
+        "title":  "GIRLS\u0027, CHILDREN\u0027S, AND INFANTS\u0027 OUTERWEAR, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2371",
+        "title":  "FUR GOODS"
+    },
+    {
+        "code":  "2381",
+        "title":  "DRESS AND WORK GLOVES, EXCEPT KNIT AND ALL-LEATHER"
+    },
+    {
+        "code":  "2384",
+        "title":  "ROBES AND DRESSING GOWNS"
+    },
+    {
+        "code":  "2385",
+        "title":  "WATERPROOF OUTERWEAR"
+    },
+    {
+        "code":  "2386",
+        "title":  "LEATHER AND SHEEP-LINED CLOTHING"
+    },
+    {
+        "code":  "2387",
+        "title":  "APPAREL BELTS"
+    },
+    {
+        "code":  "2389",
+        "title":  "APPAREL AND ACCESSORIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2391",
+        "title":  "CURTAINS AND DRAPERIES"
+    },
+    {
+        "code":  "2392",
+        "title":  "HOUSE FURNISHING, EXCEPT CURTAINS AND DRAPERIES"
+    },
+    {
+        "code":  "2393",
+        "title":  "TEXTILE BAGS"
+    },
+    {
+        "code":  "2394",
+        "title":  "CANVAS AND RELATED PRODUCTS"
+    },
+    {
+        "code":  "2395",
+        "title":  "PLEATING, DECORATIVE AND NOVELTY STITCHING, AND TUCKING FOR THE TRADE"
+    },
+    {
+        "code":  "2396",
+        "title":  "AUTOMOTIVE TRIMMINGS, APPAREL FINDINGS, AND RELATED PRODUCTS"
+    },
+    {
+        "code":  "2397",
+        "title":  "SCHIFFLI MACHINE EMBROIDERIES"
+    },
+    {
+        "code":  "2399",
+        "title":  "FABRICATED TEXTILE PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2400",
+        "title":  "LUMBER AND WOOD PRODUCTS, EXCEPT FURNITURE"
+    },
+    {
+        "code":  "2411",
+        "title":  "LOGGING"
+    },
+    {
+        "code":  "2421",
+        "title":  "SAWMILLS AND PLANING MILLS, GENERAL"
+    },
+    {
+        "code":  "2426",
+        "title":  "HARDWOOD DIMENSION AND FLOORING MILLS"
+    },
+    {
+        "code":  "2429",
+        "title":  "SPECIAL PRODUCT SAWMILLS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2431",
+        "title":  "MILLWORK"
+    },
+    {
+        "code":  "2434",
+        "title":  "WOOD KITCHEN CABINETS"
+    },
+    {
+        "code":  "2435",
+        "title":  "HARDWOOD VENEER AND PLYWOOD"
+    },
+    {
+        "code":  "2436",
+        "title":  "SOFTWOOD VENEER AND PLYWOOD"
+    },
+    {
+        "code":  "2439",
+        "title":  "STRUCTURAL WOOD MEMBERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2441",
+        "title":  "NAILED AND LOCK CORNER WOOD BOXES AND SHOOK"
+    },
+    {
+        "code":  "2448",
+        "title":  "WOOD PALLETS AND SKIDS"
+    },
+    {
+        "code":  "2449",
+        "title":  "WOOD CONTAINERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2451",
+        "title":  "MOBILE HOMES"
+    },
+    {
+        "code":  "2452",
+        "title":  "PREFABRICATED WOOD BUILDINGS AND COMPONENTS"
+    },
+    {
+        "code":  "2491",
+        "title":  "WOOD PRESERVING"
+    },
+    {
+        "code":  "2493",
+        "title":  "RECONSTITUTED WOOD PRODUCTS"
+    },
+    {
+        "code":  "2499",
+        "title":  "WOOD PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2500",
+        "title":  "FURNITURE AND FIXTURES"
+    },
+    {
+        "code":  "2511",
+        "title":  "WOOD HOUSEHOLD FURNITURE, EXCEPT UPHOLSTERED"
+    },
+    {
+        "code":  "2512",
+        "title":  "WOOD HOUSEHOLD FURNITURE, UPHOLSTERED"
+    },
+    {
+        "code":  "2514",
+        "title":  "METAL HOUSEHOLD FURNITURE"
+    },
+    {
+        "code":  "2515",
+        "title":  "MATTRESSES, FOUNDATIONS, AND CONVERTIBLE BEDS"
+    },
+    {
+        "code":  "2517",
+        "title":  "WOOD TELEVISION, RADIO, PHONOGRAPH, AND SEWING MACHINE CABINETS"
+    },
+    {
+        "code":  "2519",
+        "title":  "HOUSEHOLD FURNITURE, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2521",
+        "title":  "WOOD OFFICE FURNITURE"
+    },
+    {
+        "code":  "2522",
+        "title":  "OFFICE FURNITURE, EXCEPT WOOD"
+    },
+    {
+        "code":  "2531",
+        "title":  "PUBLIC BUILDING AND RELATED FURNITURE"
+    },
+    {
+        "code":  "2541",
+        "title":  "WOOD OFFICE AND STORE FIXTURES, PARTITIONS, SHELVING, AND LOCKERS"
+    },
+    {
+        "code":  "2542",
+        "title":  "OFFICE AND STORE FIXTURES, PARTITIONS, SHELVING, AND LOCKERS, EXCEPT WOOD"
+    },
+    {
+        "code":  "2591",
+        "title":  "DRAPERY HARDWARE AND WINDOW BLINDS AND SHADES"
+    },
+    {
+        "code":  "2599",
+        "title":  "FURNITURE AND FIXTURES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2600",
+        "title":  "PAPER AND ALLIED PRODUCTS"
+    },
+    {
+        "code":  "2611",
+        "title":  "PULP MILLS"
+    },
+    {
+        "code":  "2621",
+        "title":  "PAPER MILLS"
+    },
+    {
+        "code":  "2631",
+        "title":  "PAPERBOARD MILLS"
+    },
+    {
+        "code":  "2652",
+        "title":  "SETUP PAPERBOARD BOXES"
+    },
+    {
+        "code":  "2653",
+        "title":  "CORRUGATED AND SOLID FIBER BOXES"
+    },
+    {
+        "code":  "2655",
+        "title":  "FIBER CANS, TUBES, DRUMS, AND SIMILAR PRODUCTS"
+    },
+    {
+        "code":  "2656",
+        "title":  "SANITARY FOOD CONTAINERS, EXCEPT FOLDING"
+    },
+    {
+        "code":  "2657",
+        "title":  "FOLDING PAPERBOARD BOXES, INCLUDING SANITARY"
+    },
+    {
+        "code":  "2671",
+        "title":  "PACKAGING PAPER AND PLASTICS FILM, COATED AND LAMINATED"
+    },
+    {
+        "code":  "2672",
+        "title":  "COATED AND LAMINATED PAPER, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2673",
+        "title":  "PLASTICS, FOIL, AND COATED PAPER BAGS"
+    },
+    {
+        "code":  "2674",
+        "title":  "UNCOATED PAPER AND MULTIWALL BAGS"
+    },
+    {
+        "code":  "2675",
+        "title":  "DIE-CUT PAPER AND PAPERBOARD AND CARDBOARD"
+    },
+    {
+        "code":  "2676",
+        "title":  "SANITARY PAPER PRODUCTS"
+    },
+    {
+        "code":  "2677",
+        "title":  "ENVELOPES"
+    },
+    {
+        "code":  "2678",
+        "title":  "STATIONERY, TABLETS, AND RELATED PRODUCTS"
+    },
+    {
+        "code":  "2679",
+        "title":  "CONVERTED PAPER AND PAPERBOARD PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2700",
+        "title":  "PRINTING, PUBLISHING, AND ALLIED INDUSTRIES"
+    },
+    {
+        "code":  "2711",
+        "title":  "NEWSPAPERS: PUBLISHING, OR PUBLISHING AND PRINTING"
+    },
+    {
+        "code":  "2721",
+        "title":  "PERIODICALS: PUBLISHING, OR PUBLISHING AND PRINTING"
+    },
+    {
+        "code":  "2731",
+        "title":  "BOOKS: PUBLISHING, OR PUBLISHING AND PRINTING"
+    },
+    {
+        "code":  "2732",
+        "title":  "BOOK PRINTING"
+    },
+    {
+        "code":  "2741",
+        "title":  "MISCELLANEOUS PUBLISHING"
+    },
+    {
+        "code":  "2752",
+        "title":  "COMMERCIAL PRINTING, LITHOGRAPHIC"
+    },
+    {
+        "code":  "2754",
+        "title":  "COMMERCIAL PRINTING, GRAVURE"
+    },
+    {
+        "code":  "2759",
+        "title":  "COMMERCIAL PRINTING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2761",
+        "title":  "MANIFOLD BUSINESS FORMS"
+    },
+    {
+        "code":  "2771",
+        "title":  "GREETING CARDS"
+    },
+    {
+        "code":  "2782",
+        "title":  "BLANKBOOKS, LOOSELEAF BINDERS AND DEVICES"
+    },
+    {
+        "code":  "2789",
+        "title":  "BOOKBINDING AND RELATED WORK"
+    },
+    {
+        "code":  "2791",
+        "title":  "TYPESETTING"
+    },
+    {
+        "code":  "2796",
+        "title":  "PLATEMAKING AND RELATED SERVICES"
+    },
+    {
+        "code":  "2800",
+        "title":  "CHEMICALS AND ALLIED PRODUCTS"
+    },
+    {
+        "code":  "2812",
+        "title":  "ALKALIES AND CHLORINE"
+    },
+    {
+        "code":  "2813",
+        "title":  "INDUSTRIAL GASES"
+    },
+    {
+        "code":  "2816",
+        "title":  "INORGANIC PIGMENTS"
+    },
+    {
+        "code":  "2819",
+        "title":  "INDUSTRIAL INORGANIC CHEMICALS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2821",
+        "title":  "PLASTICS MATERIALS, SYNTHETIC RESINS, AND NONVULCANIZABLE ELASTOMERS"
+    },
+    {
+        "code":  "2822",
+        "title":  "SYNTHETIC RUBBER (VULCANIZABLE ELASTOMERS)"
+    },
+    {
+        "code":  "2823",
+        "title":  "CELLULOSIC MANMADE FIBERS"
+    },
+    {
+        "code":  "2824",
+        "title":  "MANMADE ORGANIC FIBERS, EXCEPT CELLULOSIC"
+    },
+    {
+        "code":  "2833",
+        "title":  "MEDICINAL CHEMICALS AND BOTANICAL PRODUCTS"
+    },
+    {
+        "code":  "2834",
+        "title":  "PHARMACEUTICAL PREPARATIONS"
+    },
+    {
+        "code":  "2835",
+        "title":  "IN VITRO AND IN VIVO DIAGNOSTIC SUBSTANCES"
+    },
+    {
+        "code":  "2836",
+        "title":  "BIOLOGICAL PRODUCTS, EXCEPT DIAGNOSTIC SUBSTANCES"
+    },
+    {
+        "code":  "2841",
+        "title":  "SOAP AND OTHER DETERGENTS, EXCEPT SPECIALTY CLEANERS"
+    },
+    {
+        "code":  "2842",
+        "title":  "SPECIALTY CLEANING, POLISHING, AND SANITATION PREPARATIONS"
+    },
+    {
+        "code":  "2843",
+        "title":  "SURFACE ACTIVE AGENTS, FINISHING AGENTS, SULFONATED OILS, AND ASSISTANTS"
+    },
+    {
+        "code":  "2844",
+        "title":  "PERFUMES, COSMETICS, AND OTHER TOILET PREPARATIONS"
+    },
+    {
+        "code":  "2851",
+        "title":  "PAINTS, VARNISHES, LACQUERS, ENAMELS, AND ALLIED PRODUCTS"
+    },
+    {
+        "code":  "2861",
+        "title":  "GUM AND WOOD CHEMICALS"
+    },
+    {
+        "code":  "2865",
+        "title":  "CYCLIC ORGANIC CRUDES AND INTERMEDIATES, AND ORGANIC DYES AND PIGMENTS"
+    },
+    {
+        "code":  "2869",
+        "title":  "INDUSTRIAL ORGANIC CHEMICALS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2873",
+        "title":  "NITROGENOUS FERTILIZERS"
+    },
+    {
+        "code":  "2874",
+        "title":  "PHOSPHATIC FERTILIZERS"
+    },
+    {
+        "code":  "2875",
+        "title":  "FERTILIZERS, MIXING ONLY"
+    },
+    {
+        "code":  "2879",
+        "title":  "PESTICIDES AND AGRICULTURAL CHEMICALS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2891",
+        "title":  "ADHESIVES AND SEALANTS"
+    },
+    {
+        "code":  "2892",
+        "title":  "EXPLOSIVES"
+    },
+    {
+        "code":  "2893",
+        "title":  "PRINTING INK"
+    },
+    {
+        "code":  "2895",
+        "title":  "CARBON BLACK"
+    },
+    {
+        "code":  "2899",
+        "title":  "CHEMICALS AND CHEMICAL PREPARATIONS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "2900",
+        "title":  "PETROLEUM REFINING AND RELATED INDUSTRIES"
+    },
+    {
+        "code":  "2911",
+        "title":  "PETROLEUM REFINING"
+    },
+    {
+        "code":  "2951",
+        "title":  "ASPHALT PAVING MIXTURES AND BLOCKS"
+    },
+    {
+        "code":  "2952",
+        "title":  "ASPHALT FELTS AND COATINGS"
+    },
+    {
+        "code":  "2992",
+        "title":  "LUBRICATING OILS AND GREASES"
+    },
+    {
+        "code":  "2999",
+        "title":  "PRODUCTS OF PETROLEUM AND COAL, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3000",
+        "title":  "RUBBER AND MISCELLANEOUS PLASTICS PRODUCTS"
+    },
+    {
+        "code":  "3011",
+        "title":  "TIRES AND INNER TUBES"
+    },
+    {
+        "code":  "3021",
+        "title":  "RUBBER AND PLASTICS FOOTWEAR"
+    },
+    {
+        "code":  "3052",
+        "title":  "RUBBER AND PLASTICS HOSE AND BELTING"
+    },
+    {
+        "code":  "3053",
+        "title":  "GASKETS, PACKING, AND SEALING DEVICES"
+    },
+    {
+        "code":  "3061",
+        "title":  "MOLDED, EXTRUDED, AND LATHE-CUT MECHANICAL RUBBER GOODS"
+    },
+    {
+        "code":  "3069",
+        "title":  "FABRICATED RUBBER PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3081",
+        "title":  "UNSUPPORTED PLASTICS FILM AND SHEET"
+    },
+    {
+        "code":  "3082",
+        "title":  "UNSUPPORTED PLASTICS PROFILE SHAPES"
+    },
+    {
+        "code":  "3083",
+        "title":  "LAMINATED PLASTICS PLATE, SHEET, AND PROFILE SHAPES"
+    },
+    {
+        "code":  "3084",
+        "title":  "PLASTICS PIPE"
+    },
+    {
+        "code":  "3085",
+        "title":  "PLASTICS BOTTLES"
+    },
+    {
+        "code":  "3086",
+        "title":  "PLASTICS FOAM PRODUCTS"
+    },
+    {
+        "code":  "3087",
+        "title":  "CUSTOM COMPOUNDING OF PURCHASED PLASTICS RESINS"
+    },
+    {
+        "code":  "3088",
+        "title":  "PLASTICS PLUMBING FIXTURES"
+    },
+    {
+        "code":  "3089",
+        "title":  "PLASTICS PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3100",
+        "title":  "LEATHER AND LEATHER PRODUCTS"
+    },
+    {
+        "code":  "3111",
+        "title":  "LEATHER TANNING AND FINISHING"
+    },
+    {
+        "code":  "3131",
+        "title":  "BOOT AND SHOE CUT STOCK AND FINDINGS"
+    },
+    {
+        "code":  "3142",
+        "title":  "HOUSE SLIPPERS"
+    },
+    {
+        "code":  "3143",
+        "title":  "MEN\u0027S FOOTWEAR, EXCEPT ATHLETIC"
+    },
+    {
+        "code":  "3144",
+        "title":  "WOMEN\u0027S FOOTWEAR, EXCEPT ATHLETIC"
+    },
+    {
+        "code":  "3149",
+        "title":  "FOOTWEAR, EXCEPT RUBBER, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3151",
+        "title":  "LEATHER GLOVES AND MITTENS"
+    },
+    {
+        "code":  "3161",
+        "title":  "LUGGAGE"
+    },
+    {
+        "code":  "3171",
+        "title":  "WOMEN\u0027S HANDBAGS AND PURSES"
+    },
+    {
+        "code":  "3172",
+        "title":  "PERSONAL LEATHER GOODS, EXCEPT WOMEN\u0027S HANDBAGS AND PURSES"
+    },
+    {
+        "code":  "3199",
+        "title":  "LEATHER GOODS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3200",
+        "title":  "STONE, CLAY, GLASS, AND CONCRETE PRODUCTS"
+    },
+    {
+        "code":  "3211",
+        "title":  "FLAT GLASS"
+    },
+    {
+        "code":  "3221",
+        "title":  "GLASS CONTAINERS"
+    },
+    {
+        "code":  "3229",
+        "title":  "PRESSED AND BLOWN GLASS AND GLASSWARE, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3231",
+        "title":  "GLASS PRODUCTS, MADE OF PURCHASED GLASS"
+    },
+    {
+        "code":  "3241",
+        "title":  "CEMENT, HYDRAULIC"
+    },
+    {
+        "code":  "3251",
+        "title":  "BRICK AND STRUCTURAL CLAY TILE"
+    },
+    {
+        "code":  "3253",
+        "title":  "CERAMIC WALL AND FLOOR TILE"
+    },
+    {
+        "code":  "3255",
+        "title":  "CLAY REFRACTORIES"
+    },
+    {
+        "code":  "3259",
+        "title":  "STRUCTURAL CLAY PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3261",
+        "title":  "VITREOUS CHINA PLUMBING FIXTURES AND CHINA AND EARTHENWARE FITTINGS AND BATHROOM ACCESSORIES"
+    },
+    {
+        "code":  "3262",
+        "title":  "VITREOUS CHINA TABLE AND KITCHEN ARTICLES"
+    },
+    {
+        "code":  "3263",
+        "title":  "FINE EARTHENWARE (WHITEWARE) TABLE AND KITCHEN ARTICLES"
+    },
+    {
+        "code":  "3264",
+        "title":  "PORCELAIN ELECTRICAL SUPPLIES"
+    },
+    {
+        "code":  "3269",
+        "title":  "POTTERY PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3271",
+        "title":  "CONCRETE BLOCK AND BRICK"
+    },
+    {
+        "code":  "3272",
+        "title":  "CONCRETE PRODUCTS, EXCEPT BLOCK AND BRICK"
+    },
+    {
+        "code":  "3273",
+        "title":  "READY-MIXED CONCRETE"
+    },
+    {
+        "code":  "3274",
+        "title":  "LIME"
+    },
+    {
+        "code":  "3275",
+        "title":  "GYPSUM PRODUCTS"
+    },
+    {
+        "code":  "3281",
+        "title":  "CUT STONE AND STONE PRODUCTS"
+    },
+    {
+        "code":  "3291",
+        "title":  "ABRASIVE PRODUCTS"
+    },
+    {
+        "code":  "3292",
+        "title":  "ASBESTOS PRODUCTS"
+    },
+    {
+        "code":  "3295",
+        "title":  "MINERALS AND EARTHS, GROUND OR OTHERWISE TREATED"
+    },
+    {
+        "code":  "3296",
+        "title":  "MINERAL WOOL"
+    },
+    {
+        "code":  "3297",
+        "title":  "NONCLAY REFRACTORIES"
+    },
+    {
+        "code":  "3299",
+        "title":  "NONMETALLIC MINERAL PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3300",
+        "title":  "PRIMARY METAL INDUSTRIES"
+    },
+    {
+        "code":  "3312",
+        "title":  "STEEL WORKS, BLAST FURNACES (INCLUDING COKE OVENS), AND ROLLING MILLS"
+    },
+    {
+        "code":  "3313",
+        "title":  "ELECTROMETALLURGICAL PRODUCTS, EXCEPT STEEL"
+    },
+    {
+        "code":  "3315",
+        "title":  "STEEL WIREDRAWING AND STEEL NAILS AND SPIKES"
+    },
+    {
+        "code":  "3316",
+        "title":  "COLD-ROLLED STEEL SHEET, STRIP, AND BARS"
+    },
+    {
+        "code":  "3317",
+        "title":  "STEEL PIPE AND TUBES"
+    },
+    {
+        "code":  "3321",
+        "title":  "GRAY AND DUCTILE IRON FOUNDRIES"
+    },
+    {
+        "code":  "3322",
+        "title":  "MALLEABLE IRON FOUNDRIES"
+    },
+    {
+        "code":  "3324",
+        "title":  "STEEL INVESTMENT FOUNDRIES"
+    },
+    {
+        "code":  "3325",
+        "title":  "STEEL FOUNDRIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3331",
+        "title":  "PRIMARY SMELTING AND REFINING OF COPPER"
+    },
+    {
+        "code":  "3334",
+        "title":  "PRIMARY PRODUCTION OF ALUMINUM"
+    },
+    {
+        "code":  "3339",
+        "title":  "PRIMARY SMELTING AND REFINING OF NONFERROUS METALS, EXCEPT COPPER AND ALUMINUM"
+    },
+    {
+        "code":  "3341",
+        "title":  "SECONDARY SMELTING AND REFINING OF NONFERROUS METALS"
+    },
+    {
+        "code":  "3351",
+        "title":  "ROLLING, DRAWING, AND EXTRUDING OF COPPER"
+    },
+    {
+        "code":  "3353",
+        "title":  "ALUMINUM SHEET, PLATE, AND FOIL"
+    },
+    {
+        "code":  "3354",
+        "title":  "ALUMINUM EXTRUDED PRODUCTS"
+    },
+    {
+        "code":  "3355",
+        "title":  "ALUMINUM ROLLING AND DRAWING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3356",
+        "title":  "ROLLING, DRAWING, AND EXTRUDING OF NONFERROUS METALS, EXCEPT COPPER AND ALUMINUM"
+    },
+    {
+        "code":  "3357",
+        "title":  "DRAWING AND INSULATING OF NONFERROUS WIRE"
+    },
+    {
+        "code":  "3363",
+        "title":  "ALUMINUM DIE-CASTINGS"
+    },
+    {
+        "code":  "3364",
+        "title":  "NONFERROUS DIE-CASTINGS, EXCEPT ALUMINUM"
+    },
+    {
+        "code":  "3365",
+        "title":  "ALUMINUM FOUNDRIES"
+    },
+    {
+        "code":  "3366",
+        "title":  "COPPER FOUNDRIES"
+    },
+    {
+        "code":  "3369",
+        "title":  "NONFERROUS FOUNDRIES, EXCEPT ALUMINUM AND COPPER"
+    },
+    {
+        "code":  "3398",
+        "title":  "METAL HEAT TREATING"
+    },
+    {
+        "code":  "3399",
+        "title":  "PRIMARY METAL PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3400",
+        "title":  "FABRICATED METAL PRODUCTS, EXCEPT MACHINERY AND TRANSPORTATION EQUIPMENT"
+    },
+    {
+        "code":  "3411",
+        "title":  "METAL CANS"
+    },
+    {
+        "code":  "3412",
+        "title":  "METAL SHIPPING BARRELS, DRUMS, KEGS, AND PAILS"
+    },
+    {
+        "code":  "3421",
+        "title":  "CUTLERY"
+    },
+    {
+        "code":  "3423",
+        "title":  "HAND AND EDGE TOOLS, EXCEPT MACHINE TOOLS AND HANDSAWS"
+    },
+    {
+        "code":  "3425",
+        "title":  "SAW BLADES AND HANDSAWS"
+    },
+    {
+        "code":  "3429",
+        "title":  "HARDWARE, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3431",
+        "title":  "ENAMELED IRON AND METAL SANITARY WARE"
+    },
+    {
+        "code":  "3432",
+        "title":  "PLUMBING FIXTURE FITTINGS AND TRIM"
+    },
+    {
+        "code":  "3433",
+        "title":  "HEATING EQUIPMENT, EXCEPT ELECTRIC AND WARM AIR FURNACES"
+    },
+    {
+        "code":  "3441",
+        "title":  "FABRICATED STRUCTURAL METAL"
+    },
+    {
+        "code":  "3442",
+        "title":  "METAL DOORS, SASH, FRAMES, MOLDING, AND TRIM MANUFACTURING"
+    },
+    {
+        "code":  "3443",
+        "title":  "FABRICATED PLATE WORK (BOILER SHOPS)"
+    },
+    {
+        "code":  "3444",
+        "title":  "SHEET METAL WORK"
+    },
+    {
+        "code":  "3446",
+        "title":  "ARCHITECTURAL AND ORNAMENTAL METAL WORK"
+    },
+    {
+        "code":  "3448",
+        "title":  "PREFABRICATED METAL BUILDINGS AND COMPONENTS"
+    },
+    {
+        "code":  "3449",
+        "title":  "MISCELLANEOUS STRUCTURAL METAL WORK"
+    },
+    {
+        "code":  "3451",
+        "title":  "SCREW MACHINE PRODUCTS"
+    },
+    {
+        "code":  "3452",
+        "title":  "BOLTS, NUTS, SCREWS, RIVETS, AND WASHERS"
+    },
+    {
+        "code":  "3462",
+        "title":  "IRON AND STEEL FORGINGS"
+    },
+    {
+        "code":  "3463",
+        "title":  "NONFERROUS FORGINGS"
+    },
+    {
+        "code":  "3465",
+        "title":  "AUTOMOTIVE STAMPINGS"
+    },
+    {
+        "code":  "3466",
+        "title":  "CROWNS AND CLOSURES"
+    },
+    {
+        "code":  "3469",
+        "title":  "METAL STAMPINGS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3471",
+        "title":  "ELECTROPLATING, PLATING, POLISHING, ANODIZING, AND COLORING"
+    },
+    {
+        "code":  "3479",
+        "title":  "COATING, ENGRAVING, AND ALLIED SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3482",
+        "title":  "SMALL ARMS AMMUNITION"
+    },
+    {
+        "code":  "3483",
+        "title":  "AMMUNITION, EXCEPT FOR SMALL ARMS"
+    },
+    {
+        "code":  "3484",
+        "title":  "SMALL ARMS"
+    },
+    {
+        "code":  "3489",
+        "title":  "ORDNANCE AND ACCESSORIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3491",
+        "title":  "INDUSTRIAL VALVES"
+    },
+    {
+        "code":  "3492",
+        "title":  "FLUID POWER VALVES AND HOSE FITTINGS"
+    },
+    {
+        "code":  "3493",
+        "title":  "STEEL SPRINGS, EXCEPT WIRE"
+    },
+    {
+        "code":  "3494",
+        "title":  "VALVES AND PIPE FITTINGS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3495",
+        "title":  "WIRE SPRINGS"
+    },
+    {
+        "code":  "3496",
+        "title":  "MISCELLANEOUS FABRICATED WIRE PRODUCTS"
+    },
+    {
+        "code":  "3497",
+        "title":  "METAL FOIL AND LEAF"
+    },
+    {
+        "code":  "3498",
+        "title":  "FABRICATED PIPE AND PIPE FITTINGS"
+    },
+    {
+        "code":  "3499",
+        "title":  "FABRICATED METAL PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3500",
+        "title":  "INDUSTRIAL AND COMMERCIAL MACHINERY AND COMPUTER EQUIPMENT"
+    },
+    {
+        "code":  "3511",
+        "title":  "STEAM, GAS, AND HYDRAULIC TURBINES, AND TURBINE GENERATOR SET UNITS"
+    },
+    {
+        "code":  "3519",
+        "title":  "INTERNAL COMBUSTION ENGINES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3523",
+        "title":  "FARM MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "3524",
+        "title":  "LAWN AND GARDEN TRACTORS AND HOME LAWN AND GARDEN EQUIPMENT"
+    },
+    {
+        "code":  "3531",
+        "title":  "CONSTRUCTION MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "3532",
+        "title":  "MINING MACHINERY AND EQUIPMENT, EXCEPT OIL AND GAS FIELD MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "3533",
+        "title":  "OIL AND GAS FIELD MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "3534",
+        "title":  "ELEVATORS AND MOVING STAIRWAYS"
+    },
+    {
+        "code":  "3535",
+        "title":  "CONVEYORS AND CONVEYING EQUIPMENT"
+    },
+    {
+        "code":  "3536",
+        "title":  "OVERHEAD TRAVELING CRANES, HOISTS, AND MONORAIL SYSTEMS"
+    },
+    {
+        "code":  "3537",
+        "title":  "INDUSTRIAL TRUCKS, TRACTORS, TRAILERS, AND STACKERS"
+    },
+    {
+        "code":  "3541",
+        "title":  "MACHINE TOOLS, METAL CUTTING TYPES"
+    },
+    {
+        "code":  "3542",
+        "title":  "MACHINE TOOLS, METAL FORMING TYPES"
+    },
+    {
+        "code":  "3543",
+        "title":  "INDUSTRIAL PATTERNS"
+    },
+    {
+        "code":  "3544",
+        "title":  "SPECIAL DIES AND TOOLS, DIE SETS, JIGS AND FIXTURES, AND INDUSTRIAL MOLDS"
+    },
+    {
+        "code":  "3545",
+        "title":  "CUTTING TOOLS, MACHINE TOOL ACCESSORIES, AND MACHINISTS\u0027 PRECISION MEASURING DEVICES"
+    },
+    {
+        "code":  "3546",
+        "title":  "POWER-DRIVEN HANDTOOLS"
+    },
+    {
+        "code":  "3547",
+        "title":  "ROLLING MILL MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "3548",
+        "title":  "ELECTRIC AND GAS WELDING AND SOLDERING EQUIPMENT"
+    },
+    {
+        "code":  "3549",
+        "title":  "METALWORKING MACHINERY, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3552",
+        "title":  "TEXTILE MACHINERY"
+    },
+    {
+        "code":  "3553",
+        "title":  "WOODWORKING MACHINERY"
+    },
+    {
+        "code":  "3554",
+        "title":  "PAPER INDUSTRIES MACHINERY"
+    },
+    {
+        "code":  "3555",
+        "title":  "PRINTING TRADES MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "3556",
+        "title":  "FOOD PRODUCTS MACHINERY"
+    },
+    {
+        "code":  "3559",
+        "title":  "SPECIAL INDUSTRY MACHINERY, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3561",
+        "title":  "PUMPS AND PUMPING EQUIPMENT"
+    },
+    {
+        "code":  "3562",
+        "title":  "BALL AND ROLLER BEARINGS"
+    },
+    {
+        "code":  "3563",
+        "title":  "AIR AND GAS COMPRESSORS"
+    },
+    {
+        "code":  "3564",
+        "title":  "INDUSTRIAL AND COMMERCIAL FANS AND BLOWERS AND AIR PURIFICATION EQUIPMENT"
+    },
+    {
+        "code":  "3565",
+        "title":  "PACKAGING MACHINERY"
+    },
+    {
+        "code":  "3566",
+        "title":  "SPEED CHANGERS, INDUSTRIAL HIGH-SPEED DRIVES, AND GEARS"
+    },
+    {
+        "code":  "3567",
+        "title":  "INDUSTRIAL PROCESS FURNACES AND OVENS"
+    },
+    {
+        "code":  "3568",
+        "title":  "MECHANICAL POWER TRANSMISSION EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3569",
+        "title":  "GENERAL INDUSTRIAL MACHINERY AND EQUIPMENT, NOT ELSEWHERE"
+    },
+    {
+        "code":  "3571",
+        "title":  "ELECTRONIC COMPUTERS"
+    },
+    {
+        "code":  "3572",
+        "title":  "COMPUTER STORAGE DEVICES"
+    },
+    {
+        "code":  "3575",
+        "title":  "COMPUTER TERMINALS"
+    },
+    {
+        "code":  "3577",
+        "title":  "COMPUTER PERIPHERAL EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3578",
+        "title":  "CALCULATING AND ACCOUNTING MACHINES, EXCEPT ELECTRONIC COMPUTERS"
+    },
+    {
+        "code":  "3579",
+        "title":  "OFFICE MACHINES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3581",
+        "title":  "AUTOMATIC VENDING MACHINES"
+    },
+    {
+        "code":  "3582",
+        "title":  "COMMERCIAL LAUNDRY, DRYCLEANING, AND PRESSING MACHINES"
+    },
+    {
+        "code":  "3585",
+        "title":  "AIR-CONDITIONING AND WARM AIR HEATING EQUIPMENT AND COMMERCIAL AND INDUSTRIAL REFRIGERATION EQUIPMENT"
+    },
+    {
+        "code":  "3586",
+        "title":  "MEASURING AND DISPENSING PUMPS"
+    },
+    {
+        "code":  "3589",
+        "title":  "SERVICE INDUSTRY MACHINERY, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3592",
+        "title":  "CARBURETORS, PISTONS, PISTON RINGS, AND VALVES"
+    },
+    {
+        "code":  "3593",
+        "title":  "FLUID POWER CYLINDERS AND ACTUATORS"
+    },
+    {
+        "code":  "3594",
+        "title":  "FLUID POWER PUMPS AND MOTORS"
+    },
+    {
+        "code":  "3596",
+        "title":  "SCALES AND BALANCES, EXCEPT LABORATORY"
+    },
+    {
+        "code":  "3599",
+        "title":  "INDUSTRIAL AND COMMERCIAL MACHINERY AND EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3600",
+        "title":  "ELECTRONIC AND OTHER ELECTRICAL EQUIPMENT AND COMPONENTS, EXCEPT COMPUTER EQUIPMENT"
+    },
+    {
+        "code":  "3612",
+        "title":  "POWER, DISTRIBUTION, AND SPECIALTY TRANSFORMERS"
+    },
+    {
+        "code":  "3613",
+        "title":  "SWITCHGEAR AND SWITCHBOARD APPARATUS"
+    },
+    {
+        "code":  "3621",
+        "title":  "MOTORS AND GENERATORS"
+    },
+    {
+        "code":  "3624",
+        "title":  "CARBON AND GRAPHITE PRODUCTS"
+    },
+    {
+        "code":  "3625",
+        "title":  "RELAYS AND INDUSTRIAL CONTROLS"
+    },
+    {
+        "code":  "3629",
+        "title":  "ELECTRICAL INDUSTRIAL APPARATUS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3631",
+        "title":  "HOUSEHOLD COOKING EQUIPMENT"
+    },
+    {
+        "code":  "3632",
+        "title":  "HOUSEHOLD REFRIGERATORS AND HOME AND FARM FREEZERS"
+    },
+    {
+        "code":  "3633",
+        "title":  "HOUSEHOLD LAUNDRY EQUIPMENT"
+    },
+    {
+        "code":  "3634",
+        "title":  "ELECTRIC HOUSEWARES AND FANS"
+    },
+    {
+        "code":  "3635",
+        "title":  "HOUSEHOLD VACUUM CLEANERS"
+    },
+    {
+        "code":  "3639",
+        "title":  "HOUSEHOLD APPLIANCES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3641",
+        "title":  "ELECTRIC LAMP BULBS AND TUBES"
+    },
+    {
+        "code":  "3643",
+        "title":  "CURRENT-CARRYING WIRING DEVICES"
+    },
+    {
+        "code":  "3644",
+        "title":  "NONCURRENT-CARRYING WIRING DEVICES"
+    },
+    {
+        "code":  "3645",
+        "title":  "RESIDENTIAL ELECTRIC LIGHTING FIXTURES"
+    },
+    {
+        "code":  "3646",
+        "title":  "COMMERCIAL, INDUSTRIAL, AND INSTITUTIONAL ELECTRIC LIGHTING FIXTURES"
+    },
+    {
+        "code":  "3647",
+        "title":  "VEHICULAR LIGHTING EQUIPMENT"
+    },
+    {
+        "code":  "3648",
+        "title":  "LIGHTING EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3651",
+        "title":  "HOUSEHOLD AUDIO AND VIDEO EQUIPMENT"
+    },
+    {
+        "code":  "3652",
+        "title":  "PHONOGRAPH RECORDS AND PRERECORDED AUDIO TAPES AND DISKS"
+    },
+    {
+        "code":  "3661",
+        "title":  "TELEPHONE AND TELEGRAPH APPARATUS"
+    },
+    {
+        "code":  "3663",
+        "title":  "RADIO AND TELEVISION BROADCASTING AND COMMUNICATIONS EQUIPMENT"
+    },
+    {
+        "code":  "3669",
+        "title":  "COMMUNICATIONS EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3671",
+        "title":  "ELECTRON TUBES"
+    },
+    {
+        "code":  "3672",
+        "title":  "PRINTED CIRCUIT BOARDS"
+    },
+    {
+        "code":  "3674",
+        "title":  "SEMICONDUCTORS AND RELATED DEVICES"
+    },
+    {
+        "code":  "3675",
+        "title":  "ELECTRONIC CAPACITORS"
+    },
+    {
+        "code":  "3676",
+        "title":  "ELECTRONIC RESISTORS"
+    },
+    {
+        "code":  "3677",
+        "title":  "ELECTRONIC COILS, TRANSFORMERS, AND OTHER INDUCTORS"
+    },
+    {
+        "code":  "3678",
+        "title":  "ELECTRONIC CONNECTORS"
+    },
+    {
+        "code":  "3679",
+        "title":  "ELECTRONIC COMPONENTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3691",
+        "title":  "STORAGE BATTERIES"
+    },
+    {
+        "code":  "3692",
+        "title":  "PRIMARY BATTERIES, DRY AND WET"
+    },
+    {
+        "code":  "3694",
+        "title":  "ELECTRICAL EQUIPMENT FOR INTERNAL COMBUSTION ENGINES"
+    },
+    {
+        "code":  "3695",
+        "title":  "MAGNETIC AND OPTICAL RECORDING MEDIA"
+    },
+    {
+        "code":  "3699",
+        "title":  "ELECTRICAL MACHINERY, EQUIPMENT, AND SUPPLIES, NOT ELSEWHERE"
+    },
+    {
+        "code":  "3700",
+        "title":  "TRANSPORTATION EQUIPMENT"
+    },
+    {
+        "code":  "3711",
+        "title":  "MOTOR VEHICLES AND PASSENGER CAR BODIES"
+    },
+    {
+        "code":  "3713",
+        "title":  "TRUCK AND BUS BODIES"
+    },
+    {
+        "code":  "3714",
+        "title":  "MOTOR VEHICLE PARTS AND ACCESSORIES"
+    },
+    {
+        "code":  "3715",
+        "title":  "TRUCK TRAILERS"
+    },
+    {
+        "code":  "3716",
+        "title":  "MOTOR HOMES"
+    },
+    {
+        "code":  "3721",
+        "title":  "AIRCRAFT"
+    },
+    {
+        "code":  "3724",
+        "title":  "AIRCRAFT ENGINES AND ENGINE PARTS"
+    },
+    {
+        "code":  "3728",
+        "title":  "AIRCRAFT PARTS AND AUXILIARY EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3731",
+        "title":  "SHIP BUILDING AND REPAIRING"
+    },
+    {
+        "code":  "3732",
+        "title":  "BOAT BUILDING AND REPAIRING"
+    },
+    {
+        "code":  "3743",
+        "title":  "RAILROAD EQUIPMENT"
+    },
+    {
+        "code":  "3751",
+        "title":  "MOTORCYCLES, BICYCLES, AND PARTS"
+    },
+    {
+        "code":  "3761",
+        "title":  "GUIDED MISSILES AND SPACE VEHICLES"
+    },
+    {
+        "code":  "3764",
+        "title":  "GUIDED MISSILE AND SPACE VEHICLE PROPULSION UNITS AND PROPULSION UNIT PARTS"
+    },
+    {
+        "code":  "3769",
+        "title":  "GUIDED MISSILE SPACE VEHICLE PARTS AND AUXILIARY EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3792",
+        "title":  "TRAVEL TRAILERS AND CAMPERS"
+    },
+    {
+        "code":  "3795",
+        "title":  "TANKS AND TANK COMPONENTS"
+    },
+    {
+        "code":  "3799",
+        "title":  "TRANSPORTATION EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3800",
+        "title":  "MEASURING, ANALYZING, AND CONTROLLING INSTRUMENTS; PHOTOGRAPHIC, MEDICAL AND OPTICAL GOODS; WATCHES AND CLOCKS"
+    },
+    {
+        "code":  "3812",
+        "title":  "SEARCH, DETECTION, NAVIGATION, GUIDANCE, AERONAUTICAL, AND NAUTICAL SYSTEMS AND INSTRUMENTS"
+    },
+    {
+        "code":  "3821",
+        "title":  "LABORATORY APPARATUS AND FURNITURE"
+    },
+    {
+        "code":  "3822",
+        "title":  "AUTOMATIC CONTROLS FOR REGULATING RESIDENTIAL AND COMMERCIAL ENVIRONMENTS AND APPLIANCES"
+    },
+    {
+        "code":  "3823",
+        "title":  "INDUSTRIAL INSTRUMENTS FOR MEASUREMENT, DISPLAY, AND CONTROL OF PROCESS VARIABLES; AND RELATED PRODUCTS"
+    },
+    {
+        "code":  "3824",
+        "title":  "TOTALIZING FLUID METERS AND COUNTING DEVICES"
+    },
+    {
+        "code":  "3825",
+        "title":  "INSTRUMENTS FOR MEASURING AND TESTING OF ELECTRICITY AND ELECTRICAL SIGNALS"
+    },
+    {
+        "code":  "3826",
+        "title":  "LABORATORY ANALYTICAL INSTRUMENTS"
+    },
+    {
+        "code":  "3827",
+        "title":  "OPTICAL INSTRUMENTS AND LENSES"
+    },
+    {
+        "code":  "3829",
+        "title":  "MEASURING AND CONTROLLING DEVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3841",
+        "title":  "SURGICAL AND MEDICAL INSTRUMENTS AND APPARATUS"
+    },
+    {
+        "code":  "3842",
+        "title":  "ORTHOPEDIC, PROSTHETIC, AND SURGICAL APPLIANCES AND SUPPLIES"
+    },
+    {
+        "code":  "3843",
+        "title":  "DENTAL EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "3844",
+        "title":  "X-RAY APPARATUS AND TUBES AND RELATED IRRADIATION APPARATUS"
+    },
+    {
+        "code":  "3845",
+        "title":  "ELECTROMEDICAL AND ELECTROTHERAPEUTIC APPARATUS"
+    },
+    {
+        "code":  "3851",
+        "title":  "OPHTHALMIC GOODS"
+    },
+    {
+        "code":  "3861",
+        "title":  "PHOTOGRAPHIC EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "3873",
+        "title":  "WATCHES, CLOCKS, CLOCKWORK OPERATED DEVICES, AND PARTS"
+    },
+    {
+        "code":  "3900",
+        "title":  "MISCELLANEOUS MANUFACTURING INDUSTRIES"
+    },
+    {
+        "code":  "3911",
+        "title":  "JEWELRY, PRECIOUS METAL"
+    },
+    {
+        "code":  "3914",
+        "title":  "SILVERWARE, PLATED WARE, AND STAINLESS STEEL WARE"
+    },
+    {
+        "code":  "3915",
+        "title":  "JEWELERS\u0027 FINDINGS AND MATERIALS, AND LAPIDARY WORK"
+    },
+    {
+        "code":  "3931",
+        "title":  "MUSICAL INSTRUMENTS"
+    },
+    {
+        "code":  "3942",
+        "title":  "DOLLS AND STUFFED TOYS"
+    },
+    {
+        "code":  "3944",
+        "title":  "GAMES, TOYS, AND CHILDREN\u0027S VEHICLES, EXCEPT DOLLS AND BICYCLES"
+    },
+    {
+        "code":  "3949",
+        "title":  "SPORTING AND ATHLETIC GOODS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3951",
+        "title":  "PENS, MECHANICAL PENCILS, AND PARTS"
+    },
+    {
+        "code":  "3952",
+        "title":  "LEAD PENCILS, CRAYONS, AND ARTISTS\u0027 MATERIALS"
+    },
+    {
+        "code":  "3953",
+        "title":  "MARKING DEVICES"
+    },
+    {
+        "code":  "3955",
+        "title":  "CARBON PAPER AND INKED RIBBONS"
+    },
+    {
+        "code":  "3961",
+        "title":  "COSTUME JEWELRY AND COSTUME NOVELTIES, EXCEPT PRECIOUS METAL"
+    },
+    {
+        "code":  "3965",
+        "title":  "FASTENERS, BUTTONS, NEEDLES, AND PINS"
+    },
+    {
+        "code":  "3991",
+        "title":  "BROOMS AND BRUSHES"
+    },
+    {
+        "code":  "3993",
+        "title":  "SIGNS AND ADVERTISING SPECIALTIES"
+    },
+    {
+        "code":  "3995",
+        "title":  "BURIAL CASKETS"
+    },
+    {
+        "code":  "3996",
+        "title":  "LINOLEUM, ASPHALTED-FELT-BASE, AND OTHER HARD SURFACE FLOOR COVERINGS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "3999",
+        "title":  "MANUFACTURING INDUSTRIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4000",
+        "title":  "RAILROAD TRANSPORTATION"
+    },
+    {
+        "code":  "4011",
+        "title":  "RAILROADS, LINE-HAUL OPERATING"
+    },
+    {
+        "code":  "4013",
+        "title":  "RAILROAD SWITCHING AND TERMINAL ESTABLISHMENTS"
+    },
+    {
+        "code":  "4100",
+        "title":  "LOCAL AND SUBURBAN TRANSIT AND INTERURBAN HIGHWAY PASSENGER TRANSPORTATION"
+    },
+    {
+        "code":  "4111",
+        "title":  "LOCAL AND SUBURBAN TRANSIT"
+    },
+    {
+        "code":  "4119",
+        "title":  "LOCAL PASSENGER TRANSPORTATION, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4121",
+        "title":  "TAXICABS"
+    },
+    {
+        "code":  "4131",
+        "title":  "INTERCITY AND RURAL BUS TRANSPORTATION"
+    },
+    {
+        "code":  "4141",
+        "title":  "LOCAL BUS CHARTER SERVICE"
+    },
+    {
+        "code":  "4142",
+        "title":  "BUS CHARTER SERVICE, EXCEPT LOCAL"
+    },
+    {
+        "code":  "4151",
+        "title":  "SCHOOL BUSES"
+    },
+    {
+        "code":  "4173",
+        "title":  "TERMINAL AND SERVICE FACILITIES FOR MOTOR VEHICLE PASSENGER TRANSPORTATION"
+    },
+    {
+        "code":  "4200",
+        "title":  "MOTOR FREIGHT TRANSPORTATION AND WAREHOUSING"
+    },
+    {
+        "code":  "4212",
+        "title":  "LOCAL TRUCKING WITHOUT STORAGE"
+    },
+    {
+        "code":  "4213",
+        "title":  "TRUCKING, EXCEPT LOCAL"
+    },
+    {
+        "code":  "4214",
+        "title":  "LOCAL TRUCKING WITH STORAGE"
+    },
+    {
+        "code":  "4215",
+        "title":  "COURIER SERVICES, EXCEPT BY AIR"
+    },
+    {
+        "code":  "4221",
+        "title":  "FARM PRODUCT WAREHOUSING AND STORAGE"
+    },
+    {
+        "code":  "4222",
+        "title":  "REFRIGERATED WAREHOUSING AND STORAGE"
+    },
+    {
+        "code":  "4225",
+        "title":  "GENERAL WAREHOUSING AND STORAGE"
+    },
+    {
+        "code":  "4226",
+        "title":  "SPECIAL WAREHOUSING AND STORAGE, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4231",
+        "title":  "TERMINAL AND JOINT TERMINAL MAINTENANCE FACILITIES FOR MOTOR FREIGHT TRANSPORTATION"
+    },
+    {
+        "code":  "4300",
+        "title":  "UNITED STATES POSTAL SERVICE"
+    },
+    {
+        "code":  "4311",
+        "title":  "UNITED STATES POSTAL SERVICE"
+    },
+    {
+        "code":  "4400",
+        "title":  "WATER TRANSPORTATION"
+    },
+    {
+        "code":  "4412",
+        "title":  "DEEP SEA FOREIGN TRANSPORTATION OF FREIGHT"
+    },
+    {
+        "code":  "4424",
+        "title":  "DEEP SEA DOMESTIC TRANSPORTATION OF FREIGHT"
+    },
+    {
+        "code":  "4432",
+        "title":  "FREIGHT TRANSPORTATION ON THE GREAT LAKES-ST. LAWRENCE SEAWAY"
+    },
+    {
+        "code":  "4449",
+        "title":  "WATER TRANSPORTATION OF FREIGHT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4481",
+        "title":  "DEEP SEA TRANSPORTATION OF PASSENGERS, EXCEPT BY FERRY"
+    },
+    {
+        "code":  "4482",
+        "title":  "FERRIES"
+    },
+    {
+        "code":  "4489",
+        "title":  "WATER TRANSPORTATION OF PASSENGERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4491",
+        "title":  "MARINE CARGO HANDLING"
+    },
+    {
+        "code":  "4492",
+        "title":  "TOWING AND TUGBOAT SERVICES"
+    },
+    {
+        "code":  "4493",
+        "title":  "MARINAS"
+    },
+    {
+        "code":  "4499",
+        "title":  "WATER TRANSPORTATION SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4500",
+        "title":  "TRANSPORTATION BY AIR"
+    },
+    {
+        "code":  "4512",
+        "title":  "AIR TRANSPORTATION, SCHEDULED"
+    },
+    {
+        "code":  "4513",
+        "title":  "AIR COURIER SERVICES"
+    },
+    {
+        "code":  "4522",
+        "title":  "AIR TRANSPORTATION, NONSCHEDULED"
+    },
+    {
+        "code":  "4581",
+        "title":  "AIRPORTS, FLYING FIELDS, AND AIRPORT TERMINAL SERVICES"
+    },
+    {
+        "code":  "4600",
+        "title":  "PIPELINES, EXCEPT NATURAL GAS"
+    },
+    {
+        "code":  "4612",
+        "title":  "CRUDE PETROLEUM PIPELINES"
+    },
+    {
+        "code":  "4613",
+        "title":  "REFINED PETROLEUM PIPELINES"
+    },
+    {
+        "code":  "4619",
+        "title":  "PIPELINES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4700",
+        "title":  "TRANSPORTATION SERVICES"
+    },
+    {
+        "code":  "4724",
+        "title":  "TRAVEL AGENCIES"
+    },
+    {
+        "code":  "4725",
+        "title":  "TOUR OPERATORS"
+    },
+    {
+        "code":  "4729",
+        "title":  "ARRANGEMENT OF PASSENGER TRANSPORTATION, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4731",
+        "title":  "ARRANGEMENT OF TRANSPORTATION OF FREIGHT AND CARGO"
+    },
+    {
+        "code":  "4741",
+        "title":  "RENTAL OF RAILROAD CARS"
+    },
+    {
+        "code":  "4783",
+        "title":  "PACKING AND CRATING"
+    },
+    {
+        "code":  "4785",
+        "title":  "FIXED FACILITIES AND INSPECTION AND WEIGHING SERVICES FOR MOTOR VEHICLE TRANSPORTATION"
+    },
+    {
+        "code":  "4789",
+        "title":  "TRANSPORTATION SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4800",
+        "title":  "COMMUNICATIONS"
+    },
+    {
+        "code":  "4812",
+        "title":  "RADIOTELEPHONE COMMUNICATIONS"
+    },
+    {
+        "code":  "4813",
+        "title":  "TELEPHONE COMMUNICATIONS, EXCEPT RADIOTELEPHONE"
+    },
+    {
+        "code":  "4822",
+        "title":  "TELEGRAPH AND OTHER MESSAGE COMMUNICATIONS"
+    },
+    {
+        "code":  "4832",
+        "title":  "RADIO BROADCASTING STATIONS"
+    },
+    {
+        "code":  "4833",
+        "title":  "TELEVISION BROADCASTING STATIONS"
+    },
+    {
+        "code":  "4841",
+        "title":  "CABLE AND OTHER PAY TELEVISION SERVICES"
+    },
+    {
+        "code":  "4899",
+        "title":  "COMMUNICATIONS SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4900",
+        "title":  "ELECTRIC, GAS, AND SANITARY SERVICES"
+    },
+    {
+        "code":  "4911",
+        "title":  "ELECTRIC SERVICES"
+    },
+    {
+        "code":  "4922",
+        "title":  "NATURAL GAS TRANSMISSION"
+    },
+    {
+        "code":  "4923",
+        "title":  "NATURAL GAS TRANSMISSION AND DISTRIBUTION"
+    },
+    {
+        "code":  "4924",
+        "title":  "NATURAL GAS DISTRIBUTION"
+    },
+    {
+        "code":  "4925",
+        "title":  "MIXED, MANUFACTURED, OR LIQUEFIED PETROLEUM GAS PRODUCTION AND/OR"
+    },
+    {
+        "code":  "4931",
+        "title":  "ELECTRIC AND OTHER SERVICES COMBINED"
+    },
+    {
+        "code":  "4932",
+        "title":  "GAS AND OTHER SERVICES COMBINED"
+    },
+    {
+        "code":  "4939",
+        "title":  "COMBINATION UTILITIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4941",
+        "title":  "WATER SUPPLY"
+    },
+    {
+        "code":  "4952",
+        "title":  "SEWERAGE SYSTEMS"
+    },
+    {
+        "code":  "4953",
+        "title":  "REFUSE SYSTEMS"
+    },
+    {
+        "code":  "4959",
+        "title":  "SANITARY SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "4961",
+        "title":  "STEAM AND AIR-CONDITIONING SUPPLY"
+    },
+    {
+        "code":  "4971",
+        "title":  "IRRIGATION SYSTEMS"
+    },
+    {
+        "code":  "5000",
+        "title":  "WHOLESALE TRADE-DURABLE GOODS"
+    },
+    {
+        "code":  "5012",
+        "title":  "AUTOMOBILES AND OTHER MOTOR VEHICLES"
+    },
+    {
+        "code":  "5013",
+        "title":  "MOTOR VEHICLE SUPPLIES AND NEW PARTS"
+    },
+    {
+        "code":  "5014",
+        "title":  "TIRES AND TUBES"
+    },
+    {
+        "code":  "5015",
+        "title":  "MOTOR VEHICLE PARTS, USED"
+    },
+    {
+        "code":  "5021",
+        "title":  "FURNITURE"
+    },
+    {
+        "code":  "5023",
+        "title":  "HOME FURNISHINGS"
+    },
+    {
+        "code":  "5031",
+        "title":  "LUMBER, PLYWOOD, MILLWORK, AND WOOD PANELS"
+    },
+    {
+        "code":  "5032",
+        "title":  "BRICK, STONE, AND RELATED CONSTRUCTION MATERIALS"
+    },
+    {
+        "code":  "5033",
+        "title":  "ROOFING, SIDING, AND INSULATION MATERIALS"
+    },
+    {
+        "code":  "5039",
+        "title":  "CONSTRUCTION MATERIALS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5043",
+        "title":  "PHOTOGRAPHIC EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "5044",
+        "title":  "OFFICE EQUIPMENT"
+    },
+    {
+        "code":  "5045",
+        "title":  "COMPUTERS AND COMPUTER PERIPHERAL EQUIPMENT AND SOFTWARE"
+    },
+    {
+        "code":  "5046",
+        "title":  "COMMERCIAL EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5047",
+        "title":  "MEDICAL, DENTAL, AND HOSPITAL EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "5048",
+        "title":  "OPHTHALMIC GOODS"
+    },
+    {
+        "code":  "5049",
+        "title":  "PROFESSIONAL EQUIPMENT AND SUPPLIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5051",
+        "title":  "METALS SERVICE CENTERS AND OFFICES"
+    },
+    {
+        "code":  "5052",
+        "title":  "COAL AND OTHER MINERALS AND ORES"
+    },
+    {
+        "code":  "5063",
+        "title":  "ELECTRICAL APPARATUS AND EQUIPMENT WIRING SUPPLIES, AND CONSTRUCTION MATERIALS"
+    },
+    {
+        "code":  "5064",
+        "title":  "ELECTRICAL APPLIANCES, TELEVISION AND RADIO SETS"
+    },
+    {
+        "code":  "5065",
+        "title":  "ELECTRONIC PARTS AND EQUIPMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5072",
+        "title":  "HARDWARE"
+    },
+    {
+        "code":  "5074",
+        "title":  "PLUMBING AND HEATING EQUIPMENT AND SUPPLIES (HYDRONICS)"
+    },
+    {
+        "code":  "5075",
+        "title":  "WARM AIR HEATING AND AIR-CONDITIONING EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "5078",
+        "title":  "REFRIGERATION EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "5082",
+        "title":  "CONSTRUCTION AND MINING (EXCEPT PETROLEUM) MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "5083",
+        "title":  "FARM AND GARDEN MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "5084",
+        "title":  "INDUSTRIAL MACHINERY AND EQUIPMENT"
+    },
+    {
+        "code":  "5085",
+        "title":  "INDUSTRIAL SUPPLIES"
+    },
+    {
+        "code":  "5087",
+        "title":  "SERVICE ESTABLISHMENT EQUIPMENT AND SUPPLIES"
+    },
+    {
+        "code":  "5088",
+        "title":  "TRANSPORTATION EQUIPMENT AND SUPPLIES, EXCEPT MOTOR VEHICLES"
+    },
+    {
+        "code":  "5091",
+        "title":  "SPORTING AND RECREATIONAL GOODS AND SUPPLIES"
+    },
+    {
+        "code":  "5092",
+        "title":  "TOYS AND HOBBY GOODS AND SUPPLIES"
+    },
+    {
+        "code":  "5093",
+        "title":  "SCRAP AND WASTE MATERIALS"
+    },
+    {
+        "code":  "5094",
+        "title":  "JEWELRY, WATCHES, PRECIOUS STONES, AND PRECIOUS METALS"
+    },
+    {
+        "code":  "5099",
+        "title":  "DURABLE GOODS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5100",
+        "title":  "WHOLESALE TRADE-NON-DURABLE GOODS"
+    },
+    {
+        "code":  "5111",
+        "title":  "PRINTING AND WRITING PAPER"
+    },
+    {
+        "code":  "5112",
+        "title":  "STATIONERY AND OFFICE SUPPLIES"
+    },
+    {
+        "code":  "5113",
+        "title":  "INDUSTRIAL AND PERSONAL SERVICE PAPER"
+    },
+    {
+        "code":  "5122",
+        "title":  "DRUGS, DRUG PROPRIETARIES, AND DRUGGISTS\u0027 SUNDRIES"
+    },
+    {
+        "code":  "5131",
+        "title":  "PIECE GOODS, NOTIONS, AND OTHER DRY GOOD"
+    },
+    {
+        "code":  "5136",
+        "title":  "MEN\u0027S AND BOY\u0027S CLOTHING AND FURNISHINGS"
+    },
+    {
+        "code":  "5137",
+        "title":  "WOMEN\u0027S, CHILDREN\u0027S, AND INFANTS\u0027 CLOTHING AND ACCESSORIES"
+    },
+    {
+        "code":  "5139",
+        "title":  "FOOTWEAR"
+    },
+    {
+        "code":  "5141",
+        "title":  "GROCERIES, GENERAL LINE"
+    },
+    {
+        "code":  "5142",
+        "title":  "PACKAGED FROZEN FOODS"
+    },
+    {
+        "code":  "5143",
+        "title":  "DAIRY PRODUCTS, EXCEPT DRIED OR CANNED"
+    },
+    {
+        "code":  "5144",
+        "title":  "POULTRY AND POULTRY PRODUCTS"
+    },
+    {
+        "code":  "5145",
+        "title":  "CONFECTIONERY"
+    },
+    {
+        "code":  "5146",
+        "title":  "FISH AND SEAFOODS"
+    },
+    {
+        "code":  "5147",
+        "title":  "MEATS AND MEAT PRODUCTS"
+    },
+    {
+        "code":  "5148",
+        "title":  "FRESH FRUITS AND VEGETABLES"
+    },
+    {
+        "code":  "5149",
+        "title":  "GROCERIES AND RELATED PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5153",
+        "title":  "GRAIN AND FIELD BEANS"
+    },
+    {
+        "code":  "5154",
+        "title":  "LIVESTOCK"
+    },
+    {
+        "code":  "5159",
+        "title":  "FARM-PRODUCT RAW MATERIALS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5162",
+        "title":  "PLASTICS MATERIALS AND BASIC FORMS AND SHAPES"
+    },
+    {
+        "code":  "5169",
+        "title":  "CHEMICALS AND ALLIED PRODUCTS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5171",
+        "title":  "PETROLEUM BULK STATIONS AND TERMINALS"
+    },
+    {
+        "code":  "5172",
+        "title":  "PETROLEUM AND PETROLEUM PRODUCTS WHOLESALERS, EXCEPT BULK STATIONS AND TERMINALS"
+    },
+    {
+        "code":  "5181",
+        "title":  "BEER AND ALE"
+    },
+    {
+        "code":  "5182",
+        "title":  "WINE AND DISTILLED ALCOHOLIC BEVERAGES"
+    },
+    {
+        "code":  "5191",
+        "title":  "FARM SUPPLIES"
+    },
+    {
+        "code":  "5192",
+        "title":  "BOOKS, PERIODICALS, AND NEWSPAPERS"
+    },
+    {
+        "code":  "5193",
+        "title":  "FLOWERS, NURSERY STOCK, AND FLORISTS\u0027 SUPPLIES"
+    },
+    {
+        "code":  "5194",
+        "title":  "TOBACCO AND TOBACCO PRODUCTS"
+    },
+    {
+        "code":  "5198",
+        "title":  "PAINTS, VARNISHES, AND SUPPLIES"
+    },
+    {
+        "code":  "5199",
+        "title":  "NONDURABLE GOODS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5200",
+        "title":  "BUILDING MATERIALS, HARDWARE, GARDEN SUPPLY, AND MOBILE HOME DEALERS"
+    },
+    {
+        "code":  "5211",
+        "title":  "LUMBER AND OTHER BUILDING MATERIALS DEALERS"
+    },
+    {
+        "code":  "5231",
+        "title":  "PAINT, GLASS, AND WALLPAPER STORES"
+    },
+    {
+        "code":  "5251",
+        "title":  "HARDWARE STORES"
+    },
+    {
+        "code":  "5261",
+        "title":  "RETAIL NURSERIES, LAWN AND GARDEN SUPPLY STORES"
+    },
+    {
+        "code":  "5271",
+        "title":  "MOBILE HOME DEALERS"
+    },
+    {
+        "code":  "5300",
+        "title":  "GENERAL MERCHANDISE STORES"
+    },
+    {
+        "code":  "5311",
+        "title":  "DEPARTMENT STORES"
+    },
+    {
+        "code":  "5331",
+        "title":  "VARIETY STORES"
+    },
+    {
+        "code":  "5399",
+        "title":  "MISCELLANEOUS GENERAL MERCHANDISE STORES"
+    },
+    {
+        "code":  "5400",
+        "title":  "FOOD STORES"
+    },
+    {
+        "code":  "5411",
+        "title":  "GROCERY STORES"
+    },
+    {
+        "code":  "5421",
+        "title":  "MEAT AND FISH (SEAFOOD) MARKETS, INCLUDING FREEZER PROVISIONERS"
+    },
+    {
+        "code":  "5431",
+        "title":  "FRUIT AND VEGETABLE MARKETS"
+    },
+    {
+        "code":  "5441",
+        "title":  "CANDY, NUT, AND CONFECTIONERY STORES"
+    },
+    {
+        "code":  "5451",
+        "title":  "DAIRY PRODUCTS STORES"
+    },
+    {
+        "code":  "5461",
+        "title":  "RETAIL BAKERIES"
+    },
+    {
+        "code":  "5499",
+        "title":  "MISCELLANEOUS FOOD STORES"
+    },
+    {
+        "code":  "5500",
+        "title":  "AUTOMOTIVE DEALERS AND GASOLINE SERVICE STATIONS"
+    },
+    {
+        "code":  "5511",
+        "title":  "MOTOR VEHICLE DEALERS (NEW AND USED)"
+    },
+    {
+        "code":  "5521",
+        "title":  "MOTOR VEHICLE DEALERS (USED ONLY)"
+    },
+    {
+        "code":  "5531",
+        "title":  "AUTO AND HOME SUPPLY STORES"
+    },
+    {
+        "code":  "5541",
+        "title":  "GASOLINE SERVICE STATIONS"
+    },
+    {
+        "code":  "5551",
+        "title":  "BOAT DEALERS"
+    },
+    {
+        "code":  "5561",
+        "title":  "RECREATIONAL VEHICLE DEALERS"
+    },
+    {
+        "code":  "5571",
+        "title":  "MOTORCYCLE DEALERS"
+    },
+    {
+        "code":  "5599",
+        "title":  "AUTOMOTIVE DEALERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5600",
+        "title":  "APPAREL AND ACCESSORY STORES"
+    },
+    {
+        "code":  "5611",
+        "title":  "MEN\u0027S AND BOYS\u0027 CLOTHING AND ACCESSORY STORES"
+    },
+    {
+        "code":  "5621",
+        "title":  "WOMEN\u0027S CLOTHING STORES"
+    },
+    {
+        "code":  "5632",
+        "title":  "WOMEN\u0027S ACCESSORY AND SPECIALTY STORES"
+    },
+    {
+        "code":  "5641",
+        "title":  "CHILDREN\u0027S AND INFANTS\u0027 WEAR STORES"
+    },
+    {
+        "code":  "5651",
+        "title":  "FAMILY CLOTHING STORES"
+    },
+    {
+        "code":  "5661",
+        "title":  "SHOE STORES"
+    },
+    {
+        "code":  "5699",
+        "title":  "MISCELLANEOUS APPAREL AND ACCESSORY STORES"
+    },
+    {
+        "code":  "5700",
+        "title":  "HOME FURNITURE, FURNISHINGS, AND EQUIPMENT STORES"
+    },
+    {
+        "code":  "5712",
+        "title":  "FURNITURE STORES"
+    },
+    {
+        "code":  "5713",
+        "title":  "FLOOR COVERING STORES"
+    },
+    {
+        "code":  "5714",
+        "title":  "DRAPERY, CURTAIN, AND UPHOLSTERY STORES"
+    },
+    {
+        "code":  "5719",
+        "title":  "MISCELLANEOUS HOME FURNISHINGS STORES"
+    },
+    {
+        "code":  "5722",
+        "title":  "HOUSEHOLD APPLIANCE STORES"
+    },
+    {
+        "code":  "5731",
+        "title":  "RADIO, TELEVISION, AND CONSUMER ELECTRONICS STORES"
+    },
+    {
+        "code":  "5734",
+        "title":  "COMPUTER AND COMPUTER SOFTWARE STORES"
+    },
+    {
+        "code":  "5735",
+        "title":  "RECORD AND PRERECORDED TAPE STORES"
+    },
+    {
+        "code":  "5736",
+        "title":  "MUSICAL INSTRUMENT STORES"
+    },
+    {
+        "code":  "5800",
+        "title":  "EATING AND DRINKING PLACES"
+    },
+    {
+        "code":  "5812",
+        "title":  "EATING PLACES"
+    },
+    {
+        "code":  "5813",
+        "title":  "DRINKING PLACES (ALCOHOLIC BEVERAGES)"
+    },
+    {
+        "code":  "5900",
+        "title":  "MISCELLANEOUS RETAIL"
+    },
+    {
+        "code":  "5912",
+        "title":  "DRUG STORES AND PROPRIETARY STORES"
+    },
+    {
+        "code":  "5921",
+        "title":  "LIQUOR STORES"
+    },
+    {
+        "code":  "5932",
+        "title":  "USED MERCHANDISE STORES"
+    },
+    {
+        "code":  "5941",
+        "title":  "SPORTING GOODS STORES AND BICYCLE SHOPS"
+    },
+    {
+        "code":  "5942",
+        "title":  "BOOK STORES"
+    },
+    {
+        "code":  "5943",
+        "title":  "STATIONERY STORES"
+    },
+    {
+        "code":  "5944",
+        "title":  "JEWELRY STORES"
+    },
+    {
+        "code":  "5945",
+        "title":  "HOBBY, TOY, AND GAME SHOPS"
+    },
+    {
+        "code":  "5946",
+        "title":  "CAMERA AND PHOTOGRAPHIC SUPPLY STORES"
+    },
+    {
+        "code":  "5947",
+        "title":  "GIFT, NOVELTY, AND SOUVENIR SHOPS"
+    },
+    {
+        "code":  "5948",
+        "title":  "LUGGAGE AND LEATHER GOODS STORES"
+    },
+    {
+        "code":  "5949",
+        "title":  "SEWING, NEEDLEWORK, AND PIECE GOODS STORES"
+    },
+    {
+        "code":  "5961",
+        "title":  "CATALOG AND MAIL-ORDER HOUSES"
+    },
+    {
+        "code":  "5962",
+        "title":  "AUTOMATIC MERCHANDISING MACHINE OPERATORS"
+    },
+    {
+        "code":  "5963",
+        "title":  "DIRECT SELLING ESTABLISHMENTS"
+    },
+    {
+        "code":  "5983",
+        "title":  "FUEL OIL DEALERS"
+    },
+    {
+        "code":  "5984",
+        "title":  "LIQUEFIED PETROLEUM GAS (BOTTLED GAS) DEALERS"
+    },
+    {
+        "code":  "5989",
+        "title":  "FUEL DEALERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "5992",
+        "title":  "FLORISTS"
+    },
+    {
+        "code":  "5993",
+        "title":  "TOBACCO STORES AND STANDS"
+    },
+    {
+        "code":  "5994",
+        "title":  "NEWS DEALERS AND NEWSSTANDS"
+    },
+    {
+        "code":  "5995",
+        "title":  "OPTICAL GOODS STORES"
+    },
+    {
+        "code":  "5999",
+        "title":  "MISCELLANEOUS RETAIL STORES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6000",
+        "title":  "DEPOSITORY INSTITUTIONS"
+    },
+    {
+        "code":  "6011",
+        "title":  "FEDERAL RESERVE BANKS"
+    },
+    {
+        "code":  "6019",
+        "title":  "CENTRAL RESERVE DEPOSITORY INSTITUTIONS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6021",
+        "title":  "NATIONAL COMMERCIAL BANKS"
+    },
+    {
+        "code":  "6022",
+        "title":  "STATE COMMERCIAL BANKS"
+    },
+    {
+        "code":  "6029",
+        "title":  "COMMERCIAL BANKS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6035",
+        "title":  "SAVINGS INSTITUTIONS, FEDERALLY CHARTERED"
+    },
+    {
+        "code":  "6036",
+        "title":  "SAVINGS INSTITUTIONS, NOT FEDERALLY CHARTERED"
+    },
+    {
+        "code":  "6061",
+        "title":  "CREDIT UNIONS, FEDERALLY CHARTERED"
+    },
+    {
+        "code":  "6062",
+        "title":  "CREDIT UNIONS, NOT FEDERALLY CHARTERED"
+    },
+    {
+        "code":  "6081",
+        "title":  "BRANCHES AND AGENCIES OF FOREIGN BANKS"
+    },
+    {
+        "code":  "6082",
+        "title":  "FOREIGN TRADE AND INTERNATIONAL BANKING INSTITUTIONS"
+    },
+    {
+        "code":  "6091",
+        "title":  "NON-DEPOSIT TRUST FACILITIES,"
+    },
+    {
+        "code":  "6099",
+        "title":  "FUNCTIONS RELATED TO DEPOSITORY BANKING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6100",
+        "title":  "NON-DEPOSITORY CREDIT INSTITUTIONS"
+    },
+    {
+        "code":  "6111",
+        "title":  "FEDERAL AND FEDERALLY-SPONSORED CREDIT AGENCIES"
+    },
+    {
+        "code":  "6141",
+        "title":  "PERSONAL CREDIT INSTITUTIONS"
+    },
+    {
+        "code":  "6153",
+        "title":  "SHORT-TERM BUSINESS CREDIT INSTITUTIONS, EXCEPT AGRICULTURAL"
+    },
+    {
+        "code":  "6159",
+        "title":  "MISCELLANEOUS BUSINESS CREDIT INSTITUTIONS"
+    },
+    {
+        "code":  "6162",
+        "title":  "MORTGAGE BANKERS AND LOAN CORRESPONDENTS"
+    },
+    {
+        "code":  "6163",
+        "title":  "LOAN BROKERS"
+    },
+    {
+        "code":  "6200",
+        "title":  "SECURITY AND COMMODITY BROKERS, DEALERS, EXCHANGES, AND SERVICES"
+    },
+    {
+        "code":  "6211",
+        "title":  "SECURITY BROKERS, DEALERS, AND FLOTATION COMPANIES"
+    },
+    {
+        "code":  "6221",
+        "title":  "COMMODITY CONTRACTS BROKERS AND DEALERS"
+    },
+    {
+        "code":  "6231",
+        "title":  "SECURITY AND COMMODITY EXCHANGES"
+    },
+    {
+        "code":  "6282",
+        "title":  "INVESTMENT ADVICE"
+    },
+    {
+        "code":  "6289",
+        "title":  "SERVICES ALLIED WITH THE EXCHANGE OF SECURITIES OR COMMODITIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6300",
+        "title":  "INSURANCE CARRIERS"
+    },
+    {
+        "code":  "6311",
+        "title":  "LIFE INSURANCE"
+    },
+    {
+        "code":  "6321",
+        "title":  "ACCIDENT AND HEALTH INSURANCE"
+    },
+    {
+        "code":  "6324",
+        "title":  "HOSPITAL AND MEDICAL SERVICE PLANS"
+    },
+    {
+        "code":  "6331",
+        "title":  "FIRE, MARINE, AND CASUALTY INSURANCE"
+    },
+    {
+        "code":  "6351",
+        "title":  "SURETY INSURANCE"
+    },
+    {
+        "code":  "6361",
+        "title":  "TITLE INSURANCE"
+    },
+    {
+        "code":  "6371",
+        "title":  "PENSION, HEALTH, AND WELFARE FUNDS"
+    },
+    {
+        "code":  "6399",
+        "title":  "INSURANCE CARRIERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6400",
+        "title":  "INSURANCE AGENTS, BROKERS, AND SERVICE"
+    },
+    {
+        "code":  "6411",
+        "title":  "INSURANCE AGENTS, BROKERS, AND SERVICE"
+    },
+    {
+        "code":  "6500",
+        "title":  "REAL ESTATE"
+    },
+    {
+        "code":  "6512",
+        "title":  "OPERATORS OF NONRESIDENTIAL BUILDINGS"
+    },
+    {
+        "code":  "6513",
+        "title":  "OPERATORS OF APARTMENT BUILDINGS"
+    },
+    {
+        "code":  "6514",
+        "title":  "OPERATORS OF DWELLINGS OTHER THAN APARTMENT BUILDINGS"
+    },
+    {
+        "code":  "6515",
+        "title":  "OPERATORS OF RESIDENTIAL MOBILE HOME SITES"
+    },
+    {
+        "code":  "6517",
+        "title":  "LESSORS OF RAILROAD PROPERTY"
+    },
+    {
+        "code":  "6519",
+        "title":  "LESSORS OF REAL PROPERTY, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6531",
+        "title":  "REAL ESTATE AGENTS AND MANAGERS"
+    },
+    {
+        "code":  "6541",
+        "title":  "TITLE ABSTRACT OFFICES"
+    },
+    {
+        "code":  "6552",
+        "title":  "LAND SUBDIVIDERS AND DEVELOPERS, EXCEPT CEMETERIES"
+    },
+    {
+        "code":  "6553",
+        "title":  "CEMETERY SUBDIVIDERS AND DEVELOPERS"
+    },
+    {
+        "code":  "6700",
+        "title":  "HOLDING AND OTHER INVESTMENT OFFICES"
+    },
+    {
+        "code":  "6712",
+        "title":  "OFFICES OF BANK HOLDING COMPANIES"
+    },
+    {
+        "code":  "6719",
+        "title":  "OFFICES OF HOLDING COMPANIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "6722",
+        "title":  "MANAGEMENT INVESTMENT OFFICES, OPEN-END"
+    },
+    {
+        "code":  "6726",
+        "title":  "UNIT INVESTMENT TRUSTS, FACE-AMOUNT CERTIFICATE OFFICES, AND CLOSED-END MANAGEMENT INVESTMENT OFFICES"
+    },
+    {
+        "code":  "6732",
+        "title":  "EDUCATIONAL, RELIGIOUS, AND CHARITABLE TRUSTS"
+    },
+    {
+        "code":  "6733",
+        "title":  "TRUSTS, EXCEPT EDUCATIONAL, RELIGIOUS, AND CHARITABLE"
+    },
+    {
+        "code":  "6792",
+        "title":  "OIL ROYALTY TRADERS"
+    },
+    {
+        "code":  "6794",
+        "title":  "PATENT OWNERS AND LESSORS"
+    },
+    {
+        "code":  "6798",
+        "title":  "REAL ESTATE INVESTMENT TRUSTS"
+    },
+    {
+        "code":  "6799",
+        "title":  "INVESTORS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7000",
+        "title":  "HOTELS, ROOMING HOUSES, CAMPS, AND OTHER LODGING PLACES"
+    },
+    {
+        "code":  "7011",
+        "title":  "HOTELS AND MOTELS"
+    },
+    {
+        "code":  "7021",
+        "title":  "ROOMING AND BOARDING HOUSES"
+    },
+    {
+        "code":  "7032",
+        "title":  "SPORTING AND RECREATIONAL CAMPS"
+    },
+    {
+        "code":  "7033",
+        "title":  "RECREATIONAL VEHICLE PARKS AND CAMPSITES"
+    },
+    {
+        "code":  "7041",
+        "title":  "ORGANIZATION HOTELS AND LODGING HOUSES, ON MEMBERSHIP BASIS"
+    },
+    {
+        "code":  "7200",
+        "title":  "PERSONAL SERVICES"
+    },
+    {
+        "code":  "7211",
+        "title":  "POWER LAUNDRIES, FAMILY AND COMMERCIAL"
+    },
+    {
+        "code":  "7212",
+        "title":  "GARMENT PRESSING, AND AGENTS FOR LAUNDRIES AND DRYCLEANERS"
+    },
+    {
+        "code":  "7213",
+        "title":  "LINEN SUPPLY"
+    },
+    {
+        "code":  "7215",
+        "title":  "COIN-OPERATED LAUNDRIES AND DRYCLEANING"
+    },
+    {
+        "code":  "7216",
+        "title":  "DRYCLEANING PLANTS, EXCEPT RUG CLEANING"
+    },
+    {
+        "code":  "7217",
+        "title":  "CARPET AND UPHOLSTERY CLEANING"
+    },
+    {
+        "code":  "7218",
+        "title":  "INDUSTRIAL LAUNDERERS"
+    },
+    {
+        "code":  "7219",
+        "title":  "LAUNDRY AND GARMENT SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7221",
+        "title":  "PHOTOGRAPHIC STUDIOS, PORTRAIT"
+    },
+    {
+        "code":  "7231",
+        "title":  "BEAUTY SHOPS"
+    },
+    {
+        "code":  "7241",
+        "title":  "BARBER SHOPS"
+    },
+    {
+        "code":  "7251",
+        "title":  "SHOE REPAIR SHOPS AND SHOESHINE PARLORS"
+    },
+    {
+        "code":  "7261",
+        "title":  "FUNERAL SERVICE AND CREMATORIES"
+    },
+    {
+        "code":  "7291",
+        "title":  "TAX RETURN PREPARATION SERVICES"
+    },
+    {
+        "code":  "7299",
+        "title":  "MISCELLANEOUS PERSONAL SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7300",
+        "title":  "BUSINESS SERVICES"
+    },
+    {
+        "code":  "7311",
+        "title":  "ADVERTISING AGENCIES"
+    },
+    {
+        "code":  "7312",
+        "title":  "OUTDOOR ADVERTISING SERVICES"
+    },
+    {
+        "code":  "7313",
+        "title":  "RADIO, TELEVISION, AND PUBLISHERS\u0027 ADVERTISING REPRESENTATIVES"
+    },
+    {
+        "code":  "7319",
+        "title":  "ADVERTISING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7322",
+        "title":  "ADJUSTMENT AND COLLECTION SERVICES"
+    },
+    {
+        "code":  "7323",
+        "title":  "CREDIT REPORTING SERVICES"
+    },
+    {
+        "code":  "7331",
+        "title":  "DIRECT MAIL ADVERTISING SERVICES"
+    },
+    {
+        "code":  "7334",
+        "title":  "PHOTOCOPYING AND DUPLICATING SERVICES"
+    },
+    {
+        "code":  "7335",
+        "title":  "COMMERCIAL PHOTOGRAPHY"
+    },
+    {
+        "code":  "7336",
+        "title":  "COMMERCIAL ART AND GRAPHIC DESIGN"
+    },
+    {
+        "code":  "7338",
+        "title":  "SECRETARIAL AND COURT REPORTING SERVICES"
+    },
+    {
+        "code":  "7342",
+        "title":  "DISINFECTING AND PEST CONTROL SERVICES"
+    },
+    {
+        "code":  "7349",
+        "title":  "BUILDING CLEANING AND MAINTENANCE SERVICES, NOT ELSEWHERE"
+    },
+    {
+        "code":  "7352",
+        "title":  "MEDICAL EQUIPMENT RENTAL AND LEASING"
+    },
+    {
+        "code":  "7353",
+        "title":  "HEAVY CONSTRUCTION EQUIPMENT RENTAL AND LEASING"
+    },
+    {
+        "code":  "7359",
+        "title":  "EQUIPMENT RENTAL AND LEASING, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7361",
+        "title":  "EMPLOYMENT AGENCIES"
+    },
+    {
+        "code":  "7363",
+        "title":  "HELP SUPPLY SERVICES"
+    },
+    {
+        "code":  "7371",
+        "title":  "COMPUTER PROGRAMMING SERVICES"
+    },
+    {
+        "code":  "7372",
+        "title":  "PREPACKAGED SOFTWARE"
+    },
+    {
+        "code":  "7373",
+        "title":  "COMPUTER INTEGRATED SYSTEMS DESIGN"
+    },
+    {
+        "code":  "7374",
+        "title":  "COMPUTER PROCESSING AND DATA PREPARATION AND PROCESSING SERVICES"
+    },
+    {
+        "code":  "7375",
+        "title":  "INFORMATION RETRIEVAL SERVICES"
+    },
+    {
+        "code":  "7376",
+        "title":  "COMPUTER FACILITIES MANAGEMENT SERVICES"
+    },
+    {
+        "code":  "7377",
+        "title":  "COMPUTER RENTAL AND LEASING"
+    },
+    {
+        "code":  "7378",
+        "title":  "COMPUTER MAINTENANCE AND REPAIR"
+    },
+    {
+        "code":  "7379",
+        "title":  "COMPUTER RELATED SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7381",
+        "title":  "DETECTIVE, GUARD, AND ARMORED CAR SERVICES"
+    },
+    {
+        "code":  "7382",
+        "title":  "SECURITY SYSTEMS SERVICES"
+    },
+    {
+        "code":  "7383",
+        "title":  "NEWS SYNDICATES"
+    },
+    {
+        "code":  "7384",
+        "title":  "PHOTOFINISHING LABORATORIES"
+    },
+    {
+        "code":  "7389",
+        "title":  "BUSINESS SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7500",
+        "title":  "AUTOMOTIVE REPAIR, SERVICES, AND PARKING"
+    },
+    {
+        "code":  "7513",
+        "title":  "TRUCK RENTAL AND LEASING, WITHOUT DRIVERS"
+    },
+    {
+        "code":  "7514",
+        "title":  "PASSENGER CAR RENTAL"
+    },
+    {
+        "code":  "7515",
+        "title":  "PASSENGER CAR LEASING"
+    },
+    {
+        "code":  "7519",
+        "title":  "UTILITY TRAILER AND RECREATIONAL VEHICLE RENTAL"
+    },
+    {
+        "code":  "7521",
+        "title":  "AUTOMOBILE PARKING"
+    },
+    {
+        "code":  "7532",
+        "title":  "TOP, BODY, AND UPHOLSTERY REPAIR SHOPS AND PAINT SHOPS"
+    },
+    {
+        "code":  "7533",
+        "title":  "AUTOMOTIVE EXHAUST SYSTEM REPAIR SHOPS"
+    },
+    {
+        "code":  "7534",
+        "title":  "TIRE RETREADING AND REPAIR SHOPS"
+    },
+    {
+        "code":  "7536",
+        "title":  "AUTOMOTIVE GLASS REPLACEMENT SHOPS"
+    },
+    {
+        "code":  "7537",
+        "title":  "AUTOMOTIVE TRANSMISSION REPAIR SHOPS"
+    },
+    {
+        "code":  "7538",
+        "title":  "GENERAL AUTOMOTIVE REPAIR SHOPS"
+    },
+    {
+        "code":  "7539",
+        "title":  "AUTOMOTIVE REPAIR SHOPS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7542",
+        "title":  "CARWASHES"
+    },
+    {
+        "code":  "7549",
+        "title":  "AUTOMOTIVE SERVICES, EXCEPT REPAIR AND CARWASHES"
+    },
+    {
+        "code":  "7600",
+        "title":  "MISCELLANEOUS REPAIR SERVICES"
+    },
+    {
+        "code":  "7622",
+        "title":  "RADIO AND TELEVISION REPAIR SHOPS"
+    },
+    {
+        "code":  "7623",
+        "title":  "REFRIGERATION AND AIR-CONDITIONING SERVICE AND REPAIR SHOPS"
+    },
+    {
+        "code":  "7629",
+        "title":  "ELECTRICAL AND ELECTRONIC REPAIR SHOPS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7631",
+        "title":  "WATCH, CLOCK, AND JEWELRY REPAIR"
+    },
+    {
+        "code":  "7641",
+        "title":  "REUPHOLSTERY AND FURNITURE REPAIR"
+    },
+    {
+        "code":  "7692",
+        "title":  "WELDING REPAIR"
+    },
+    {
+        "code":  "7694",
+        "title":  "ARMATURE REWINDING SHOPS"
+    },
+    {
+        "code":  "7699",
+        "title":  "REPAIR SHOPS AND RELATED SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "7800",
+        "title":  "MOTION PICTURES"
+    },
+    {
+        "code":  "7812",
+        "title":  "MOTION PICTURE AND VIDEO TAPE PRODUCTION"
+    },
+    {
+        "code":  "7819",
+        "title":  "SERVICES ALLIED TO MOTION PICTURE PRODUCTION"
+    },
+    {
+        "code":  "7822",
+        "title":  "MOTION PICTURE AND VIDEO TAPE DISTRIBUTION"
+    },
+    {
+        "code":  "7829",
+        "title":  "SERVICES ALLIED TO MOTION PICTURE DISTRIBUTION"
+    },
+    {
+        "code":  "7832",
+        "title":  "MOTION PICTURE THEATERS, EXCEPT DRIVE-IN"
+    },
+    {
+        "code":  "7833",
+        "title":  "DRIVE-IN MOTION PICTURE THEATERS"
+    },
+    {
+        "code":  "7841",
+        "title":  "VIDEO TAPE RENTAL"
+    },
+    {
+        "code":  "7900",
+        "title":  "AMUSEMENT AND RECREATION SERVICES"
+    },
+    {
+        "code":  "7911",
+        "title":  "DANCE STUDIOS, SCHOOLS, AND HALLS"
+    },
+    {
+        "code":  "7922",
+        "title":  "THEATRICAL PRODUCERS (EXCEPT MOTION PICTURE) AND MISCELLANEOUS THEATRICAL SERVICES"
+    },
+    {
+        "code":  "7929",
+        "title":  "BANDS, ORCHESTRAS, ACTORS, AND OTHER ENTERTAINERS AND ENTERTAINMENT GROUPS"
+    },
+    {
+        "code":  "7933",
+        "title":  "BOWLING CENTERS"
+    },
+    {
+        "code":  "7941",
+        "title":  "PROFESSIONAL SPORTS CLUBS AND PROMOTERS"
+    },
+    {
+        "code":  "7948",
+        "title":  "RACING, INCLUDING TRACK OPERATION"
+    },
+    {
+        "code":  "7991",
+        "title":  "PHYSICAL FITNESS FACILITIES"
+    },
+    {
+        "code":  "7992",
+        "title":  "PUBLIC GOLF COURSES"
+    },
+    {
+        "code":  "7993",
+        "title":  "COIN-OPERATED AMUSEMENT DEVICES"
+    },
+    {
+        "code":  "7996",
+        "title":  "AMUSEMENT PARKS"
+    },
+    {
+        "code":  "7997",
+        "title":  "MEMBERSHIP SPORTS AND RECREATION CLUBS"
+    },
+    {
+        "code":  "7999",
+        "title":  "AMUSEMENT AND RECREATION SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8000",
+        "title":  "HEALTH SERVICES"
+    },
+    {
+        "code":  "8011",
+        "title":  "OFFICES AND CLINICS OF DOCTORS OF MEDICINE"
+    },
+    {
+        "code":  "8021",
+        "title":  "OFFICES AND CLINICS OF DENTISTS"
+    },
+    {
+        "code":  "8031",
+        "title":  "OFFICES AND CLINICS OF DOCTORS OF OSTEOPATHY"
+    },
+    {
+        "code":  "8041",
+        "title":  "OFFICES AND CLINICS OF CHIROPRACTORS"
+    },
+    {
+        "code":  "8042",
+        "title":  "OFFICES AND CLINICS OF OPTOMETRISTS"
+    },
+    {
+        "code":  "8043",
+        "title":  "OFFICES AND CLINICS OF PODIATRISTS"
+    },
+    {
+        "code":  "8049",
+        "title":  "OFFICES AND CLINICS OF HEALTH PRACTITIONERS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8051",
+        "title":  "SKILLED NURSING CARE FACILITIES"
+    },
+    {
+        "code":  "8052",
+        "title":  "INTERMEDIATE CARE FACILITIES"
+    },
+    {
+        "code":  "8059",
+        "title":  "NURSING AND PERSONAL CARE FACILITIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8062",
+        "title":  "GENERAL MEDICAL AND SURGICAL HOSPITALS"
+    },
+    {
+        "code":  "8063",
+        "title":  "PSYCHIATRIC HOSPITALS"
+    },
+    {
+        "code":  "8069",
+        "title":  "SPECIALTY HOSPITALS, EXCEPT PSYCHIATRIC"
+    },
+    {
+        "code":  "8071",
+        "title":  "MEDICAL LABORATORIES"
+    },
+    {
+        "code":  "8072",
+        "title":  "DENTAL LABORATORIES"
+    },
+    {
+        "code":  "8082",
+        "title":  "HOME HEALTH CARE SERVICES"
+    },
+    {
+        "code":  "8092",
+        "title":  "KIDNEY DIALYSIS CENTERS"
+    },
+    {
+        "code":  "8093",
+        "title":  "SPECIALTY OUTPATIENT FACILITIES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8099",
+        "title":  "HEALTH AND ALLIED SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8100",
+        "title":  "LEGAL SERVICES"
+    },
+    {
+        "code":  "8111",
+        "title":  "LEGAL SERVICES"
+    },
+    {
+        "code":  "8200",
+        "title":  "EDUCATIONAL SERVICES"
+    },
+    {
+        "code":  "8211",
+        "title":  "ELEMENTARY AND SECONDARY SCHOOLS"
+    },
+    {
+        "code":  "8221",
+        "title":  "COLLEGES, UNIVERSITIES, AND PROFESSIONAL SCHOOLS"
+    },
+    {
+        "code":  "8222",
+        "title":  "JUNIOR COLLEGES AND TECHNICAL INSTITUTES"
+    },
+    {
+        "code":  "8231",
+        "title":  "LIBRARIES"
+    },
+    {
+        "code":  "8243",
+        "title":  "DATA PROCESSING SCHOOLS"
+    },
+    {
+        "code":  "8244",
+        "title":  "BUSINESS AND SECRETARIAL SCHOOLS"
+    },
+    {
+        "code":  "8249",
+        "title":  "VOCATIONAL SCHOOLS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8299",
+        "title":  "SCHOOLS AND EDUCATIONAL SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8300",
+        "title":  "SOCIAL SERVICES"
+    },
+    {
+        "code":  "8322",
+        "title":  "INDIVIDUAL AND FAMILY SOCIAL SERVICES"
+    },
+    {
+        "code":  "8331",
+        "title":  "JOB TRAINING AND VOCATIONAL REHABILITATION SERVICES"
+    },
+    {
+        "code":  "8351",
+        "title":  "CHILD DAY CARE SERVICES"
+    },
+    {
+        "code":  "8361",
+        "title":  "RESIDENTIAL CARE"
+    },
+    {
+        "code":  "8399",
+        "title":  "SOCIAL SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8400",
+        "title":  "MUSEUMS, ART GALLERIES, AND BOTANICAL AND ZOOLOGICAL GARDENS"
+    },
+    {
+        "code":  "8412",
+        "title":  "MUSEUMS AND ART GALLERIES"
+    },
+    {
+        "code":  "8422",
+        "title":  "ARBORETA AND BOTANICAL OR ZOOLOGICAL GARDENS"
+    },
+    {
+        "code":  "8600",
+        "title":  "MEMBERSHIP ORGANIZATIONS"
+    },
+    {
+        "code":  "8611",
+        "title":  "BUSINESS ASSOCIATIONS"
+    },
+    {
+        "code":  "8621",
+        "title":  "PROFESSIONAL MEMBERSHIP ORGANIZATIONS"
+    },
+    {
+        "code":  "8631",
+        "title":  "LABOR UNIONS AND SIMILAR LABOR ORGANIZATIONS"
+    },
+    {
+        "code":  "8641",
+        "title":  "CIVIC, SOCIAL, AND FRATERNAL ASSOCIATIONS"
+    },
+    {
+        "code":  "8651",
+        "title":  "POLITICAL ORGANIZATIONS"
+    },
+    {
+        "code":  "8661",
+        "title":  "RELIGIOUS ORGANIZATIONS"
+    },
+    {
+        "code":  "8699",
+        "title":  "MEMBERSHIP ORGANIZATIONS, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8700",
+        "title":  "ENGINEERING, ACCOUNTING, RESEARCH, MANAGEMENT, AND RELATED SERVICES"
+    },
+    {
+        "code":  "8711",
+        "title":  "ENGINEERING SERVICES"
+    },
+    {
+        "code":  "8712",
+        "title":  "ARCHITECTURAL SERVICES"
+    },
+    {
+        "code":  "8713",
+        "title":  "SURVEYING SERVICES"
+    },
+    {
+        "code":  "8721",
+        "title":  "ACCOUNTING, AUDITING, AND BOOKKEEPING SERVICES"
+    },
+    {
+        "code":  "8731",
+        "title":  "COMMERCIAL PHYSICAL AND BIOLOGICAL RESEARCH"
+    },
+    {
+        "code":  "8732",
+        "title":  "COMMERCIAL ECONOMIC, SOCIOLOGICAL, AND EDUCATIONAL RESEARCH"
+    },
+    {
+        "code":  "8733",
+        "title":  "NONCOMMERCIAL RESEARCH ORGANIZATIONS"
+    },
+    {
+        "code":  "8734",
+        "title":  "TESTING LABORATORIES"
+    },
+    {
+        "code":  "8741",
+        "title":  "MANAGEMENT SERVICES"
+    },
+    {
+        "code":  "8742",
+        "title":  "MANAGEMENT CONSULTING SERVICES"
+    },
+    {
+        "code":  "8743",
+        "title":  "PUBLIC RELATIONS SERVICES"
+    },
+    {
+        "code":  "8744",
+        "title":  "FACILITIES SUPPORT MANAGEMENT SERVICES"
+    },
+    {
+        "code":  "8748",
+        "title":  "BUSINESS CONSULTING SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "8800",
+        "title":  "PRIVATE HOUSEHOLDS"
+    },
+    {
+        "code":  "8811",
+        "title":  "PRIVATE HOUSEHOLDS"
+    },
+    {
+        "code":  "8900",
+        "title":  "MISCELLANEOUS SERVICES"
+    },
+    {
+        "code":  "8999",
+        "title":  "SERVICES, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "9100",
+        "title":  "EXECUTIVE, LEGISLATIVE, AND GENERAL GOVERNMENT, EXCEPT FINANCE"
+    },
+    {
+        "code":  "9111",
+        "title":  "EXECUTIVE OFFICES"
+    },
+    {
+        "code":  "9121",
+        "title":  "LEGISLATIVE BODIES"
+    },
+    {
+        "code":  "9131",
+        "title":  "EXECUTIVE AND LEGISLATIVE OFFICES COMBINED"
+    },
+    {
+        "code":  "9199",
+        "title":  "GENERAL GOVERNMENT, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "9200",
+        "title":  "JUSTICE, PUBLIC ORDER, AND SAFETY"
+    },
+    {
+        "code":  "9211",
+        "title":  "COURTS"
+    },
+    {
+        "code":  "9221",
+        "title":  "POLICE PROTECTION"
+    },
+    {
+        "code":  "9222",
+        "title":  "LEGAL COUNSEL AND PROSECUTION"
+    },
+    {
+        "code":  "9223",
+        "title":  "CORRECTIONAL INSTITUTIONS"
+    },
+    {
+        "code":  "9224",
+        "title":  "FIRE PROTECTION"
+    },
+    {
+        "code":  "9229",
+        "title":  "PUBLIC ORDER AND SAFETY, NOT ELSEWHERE CLASSIFIED"
+    },
+    {
+        "code":  "9300",
+        "title":  "PUBLIC FINANCE, TAXATION, AND MONETARY POLICY"
+    },
+    {
+        "code":  "9311",
+        "title":  "PUBLIC FINANCE, TAXATION, AND MONETARY POLICY"
+    },
+    {
+        "code":  "9400",
+        "title":  "ADMINISTRATION OF HUMAN RESOURCE PROGRAMS"
+    },
+    {
+        "code":  "9411",
+        "title":  "ADMINISTRATION OF EDUCATIONAL PROGRAMS"
+    },
+    {
+        "code":  "9431",
+        "title":  "ADMINISTRATION OF PUBLIC HEALTH PROGRAMS"
+    },
+    {
+        "code":  "9441",
+        "title":  "ADMINISTRATION OF SOCIAL, HUMAN RESOURCE AND INCOME MAINTENANCE PROGRAMS"
+    },
+    {
+        "code":  "9451",
+        "title":  "ADMINISTRATION OF VETERANS\u0027 AFFAIRS, EXCEPT HEALTH AND INSURANCE"
+    },
+    {
+        "code":  "9500",
+        "title":  "ADMINISTRATION OF ENVIRONMENTAL QUALITY AND HOUSING PROGRAMS"
+    },
+    {
+        "code":  "9511",
+        "title":  "AIR AND WATER RESOURCE AND SOLID WASTE MANAGEMENT"
+    },
+    {
+        "code":  "9512",
+        "title":  "LAND, MINERAL, WILDLIFE, AND FOREST CONSERVATION"
+    },
+    {
+        "code":  "9531",
+        "title":  "ADMINISTRATION OF HOUSING PROGRAMS"
+    },
+    {
+        "code":  "9532",
+        "title":  "ADMINISTRATION OF URBAN PLANNING AND COMMUNITY AND RURAL DEVELOPMENT"
+    },
+    {
+        "code":  "9600",
+        "title":  "ADMINISTRATION OF ECONOMIC PROGRAMS"
+    },
+    {
+        "code":  "9611",
+        "title":  "ADMINISTRATION OF GENERAL ECONOMIC PROGRAMS"
+    },
+    {
+        "code":  "9621",
+        "title":  "REGULATION AND ADMINISTRATION OF TRANSPORTATION PROGRAMS"
+    },
+    {
+        "code":  "9631",
+        "title":  "REGULATION AND ADMINISTRATION OF COMMUNICATIONS, ELECTRIC, GAS, AND OTHER UTILITIES"
+    },
+    {
+        "code":  "9641",
+        "title":  "REGULATION OF AGRICULTURAL MARKETING AND COMMODITIES"
+    },
+    {
+        "code":  "9651",
+        "title":  "REGULATION, LICENSING, AND INSPECTION OF MISCELLANEOUS COMMERCIAL SECTORS"
+    },
+    {
+        "code":  "9661",
+        "title":  "SPACE AND RESEARCH AND TECHNOLOGY"
+    },
+    {
+        "code":  "9700",
+        "title":  "NATIONAL SECURITY AND INTERNATIONAL AFFAIRS"
+    },
+    {
+        "code":  "9711",
+        "title":  "NATIONAL SECURITY"
+    },
+    {
+        "code":  "9721",
+        "title":  "INTERNATIONAL AFFAIRS"
+    },
+    {
+        "code":  "9900",
+        "title":  "NONCLASSIFIABLE ESTABLISHMENTS"
+    },
+    {
+        "code":  "9999",
+        "title":  "NONCLASSIFIABLE ESTABLISHMENTS"
+    }
+]

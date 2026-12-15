@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { openLiferayWithSso } from "../api/openLiferaySso";
 
 /* ------------------------------------------------------------------ */
 /* Config                                                              */
@@ -469,7 +470,7 @@ export default function Blogs() {
 
       <div className="blog-header">
         <h2>GovCon360 Blogs</h2>
-        <button className="add-blog-btn" type="button" onClick={openAddBlog}>
+        <button className="add-blog-btn" type="button" onClick={() => openLiferayWithSso("blogs")}>
           <span className="plus-icon">+</span> Add New Blog
         </button>
       </div>

@@ -1,3 +1,5 @@
+
+
 export default function ComingSoon({ title = "This page" }) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white px-8 py-16 text-center shadow-sm">

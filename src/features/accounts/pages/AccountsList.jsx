@@ -13,6 +13,8 @@ export default function AccountsList() {
   const type = params.get("type") === "B2C" ? "B2C" : "B2B";
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [statusTarget, setStatusTarget] = useState(null);
   const queryClient = useQueryClient();
 
   const { data, isPending, isError, error } = useQuery({
@@ -41,7 +43,7 @@ export default function AccountsList() {
     <div className="px-[30px] pb-6 pt-3">
       <div className="mb-3 flex items-start justify-between">
         <AccountTypeSwitch value={type} onChange={(t) => { setParams({ type: t }); setPage(1); }} />
-        <Link to="/accounts/new"
+        <Link to={`/accounts/new?type=${type}`}
           className="flex h-[41px] w-[160px] items-center justify-center gap-2 rounded-lg border border-gray-300 text-[14px] font-semibold text-gray-700 shadow-md">
           <span className="text-[22px] font-normal">+</span> Add New Client
         </Link>
@@ -56,13 +58,12 @@ export default function AccountsList() {
         {isPending && <p className="p-4">Loading...</p>}
         {isError && <p className="p-4 text-red-600">Could not load accounts: {error.message}</p>}
         {remove.isError && <p className="p-3 text-red-600">Delete failed: {remove.error.message}</p>}
-        {toggle.isError && <p className="p-3 text-red-600">Status update failed: {toggle.error.message}</p>}
+        {toggle.isError && !statusTarget && <p className="p-3 text-red-600">Status update failed: {toggle.error.message}</p>}
         {data && (
           <AccountsTable
             rows={data.items}
-            onDelete={(row) => window.confirm(`Delete ${row.customerName}?`) && remove.mutate(row.id)}
-            onToggle={(row) =>
-              window.confirm(`${row.active ? "Deactivate" : "Activate"} ${row.customerName}?`) && toggle.mutate(row.id)}
+            onDelete={setDeleteTarget}
+            onToggle={(row) => { toggle.reset(); setStatusTarget(row); }}
           />
         )}
 
@@ -84,6 +85,70 @@ export default function AccountsList() {
           </div>
         </div>
       </div>
+
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setDeleteTarget(null);
+        }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="delete-client-title" aria-describedby="delete-client-description"
+            className="w-full max-w-[440px] rounded-2xl bg-white px-6 py-5 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <h2 id="delete-client-title" className="text-[20px] font-semibold text-[#111827]">Delete Client</h2>
+              <button type="button" aria-label="Close delete dialog" onClick={() => setDeleteTarget(null)} className="cursor-pointer text-[24px] leading-6 text-[#111827]">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+            <p id="delete-client-description" className="mt-2 text-[15px] text-gray-600">
+              Are you sure you want to delete {deleteTarget.customerName || "this client"}?
+            </p>
+            <div className="mt-6 flex justify-end gap-3">
+              <button type="button" onClick={() => setDeleteTarget(null)} className="h-10 rounded-lg bg-[#e5f0ff] px-5 font-semibold text-[#111827]">
+                Cancel
+              </button>
+              <button type="button" disabled={remove.isPending} onClick={() => remove.mutate(deleteTarget.id, { onSettled: () => setDeleteTarget(null) })}
+                className="h-10 rounded-lg bg-[#e00034] px-5 font-semibold text-white shadow-md disabled:opacity-60">
+                {remove.isPending ? "Deleting..." : "Delete"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {statusTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onMouseDown={(event) => {
+          if (event.target === event.currentTarget && !toggle.isPending) setStatusTarget(null);
+        }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="status-client-title" aria-describedby="status-client-description"
+            className="w-full max-w-[440px] rounded-2xl bg-white px-6 py-5 shadow-2xl">
+            <div className="flex items-start justify-between gap-4">
+              <h2 id="status-client-title" className="text-[20px] font-semibold text-[#111827]">
+                {statusTarget.active ? "Deactivate Client" : "Activate Client"}
+              </h2>
+              <button type="button" aria-label="Close status confirmation" disabled={toggle.isPending}
+                onClick={() => setStatusTarget(null)} className="cursor-pointer text-[24px] leading-6 text-gray-700 disabled:cursor-not-allowed">
+                ×
+              </button>
+            </div>
+            <p id="status-client-description" className="mt-2 text-[15px] text-gray-600">
+              Are you sure you want to {statusTarget.active ? "deactivate" : "activate"} {statusTarget.customerName || "this client"}?
+            </p>
+            {toggle.isError && <p role="alert" className="mt-3 text-sm text-red-600">Status update failed: {toggle.error.message}</p>}
+            <div className="mt-6 flex justify-end gap-3">
+              <button type="button" disabled={toggle.isPending} onClick={() => setStatusTarget(null)}
+                className="h-10 rounded-lg bg-[#e5f0ff] px-5 font-semibold text-[#111827] disabled:opacity-60">
+                Cancel
+              </button>
+              <button type="button" disabled={toggle.isPending}
+                onClick={() => toggle.mutate(statusTarget.id, { onSuccess: () => setStatusTarget(null) })}
+                className={`h-10 rounded-lg px-5 font-semibold text-white shadow-md disabled:cursor-wait disabled:opacity-60 ${statusTarget.active ? "bg-[#e00034]" : "bg-[#2f63e8]"}`}>
+                {toggle.isPending ? "Updating..." : statusTarget.active ? "Deactivate" : "Activate"}
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

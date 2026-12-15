@@ -1,0 +1,62 @@
+/* Accounts form: animations and focus polish.
+   Scoped to this feature on purpose, so the global index.css is not touched. */
+
+@keyframes acc-step-in {
+  from { opacity: 0; transform: translateX(var(--acc-from, 18px)); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes acc-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes acc-img-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes acc-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes acc-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(0, 102, 255, 0); }
+}
+
+/* "backwards" (not "both"): nothing stays applied after the animation ends,
+   so dropdown menus inside the card are never covered by the next field. */
+.acc-step { animation: acc-step-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+.acc-stagger > * { animation: acc-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.acc-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.acc-stagger > *:nth-child(2) { animation-delay: 0.10s; }
+.acc-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.acc-stagger > *:nth-child(4) { animation-delay: 0.20s; }
+.acc-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.acc-stagger > *:nth-child(6) { animation-delay: 0.30s; }
+.acc-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.acc-stagger > *:nth-child(8) { animation-delay: 0.40s; }
+
+.acc-phone {
+  animation: acc-img-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+             acc-float 6s ease-in-out 0.7s infinite;
+}
+.acc-pulse { animation: acc-pulse 1.8s ease-out infinite; }
+
+/* Smooth focus on every input / select / textarea inside the form */
+.acc-form input,
+.acc-form select,
+.acc-form textarea {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.acc-form input:focus,
+.acc-form select:focus,
+.acc-form textarea:focus {
+  box-shadow: 0 0 0 3px rgba(47, 99, 232, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-step,
+  .acc-stagger > *,
+  .acc-phone,
+  .acc-pulse { animation: none !important; }
+}

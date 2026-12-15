@@ -1,6 +1,7 @@
 import { getStoredAccessToken } from "../../../auth/oidcConfig";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+// In dev, use Vite's same-origin proxy to avoid browser CORS preflights.
+const API_BASE_URL = (import.meta.env.DEV ? "" : import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 
 const DEFAULT_OVERVIEW_TOOLS = [
   {
