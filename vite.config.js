@@ -5,7 +5,7 @@ import { loadEnv } from "vite";
 import { Buffer } from "node:buffer";
 import process from "node:process";
 
-function liferayProxy(env) {
+function liferayProxy(env, collection) {
   const username = env.LIFERAY_USERNAME;
   const password = env.LIFERAY_PASSWORD;
   const authorization = username && password
@@ -13,9 +13,13 @@ function liferayProxy(env) {
     : undefined;
 
   return {
-    target: env.LIFERAY_BASE_URL || "http://192.168.1.8:8080",
+    target: env.LIFERAY_BASE_URL || "https://liferay.react.local.com",
     changeOrigin: true,
-    rewrite: (path) => path.replace(/^\/api\/clients\/?/, "/o/c/clients/"),
+    secure: env.LIFERAY_PROXY_SECURE !== "false",
+    rewrite: (path) => path.replace(
+      new RegExp(`^/api/${collection}(?=/|\\?|$)`),
+      `/o/c/${collection}`
+    ),
     headers: authorization ? { Authorization: authorization } : {},
   };
 }
@@ -29,7 +33,7 @@ function keycloakProxy(env) {
 
 function apiGatewayProxy(env) {
   return {
-    target: env.API_GATEWAY_BASE_URL || "https://smolder-felt-tip-curtly.ngrok-free.dev",
+    target: env.API_GATEWAY_BASE_URL || "https://chance-rejoicing-crablike.ngrok-free.dev",
     changeOrigin: true,
     secure: true,
     headers: { "ngrok-skip-browser-warning": "true" },
@@ -40,7 +44,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const gatewayProxy = apiGatewayProxy(env);
   const proxy = {
-    "/api/clients": liferayProxy(env),
+    "/api/clients": liferayProxy(env, "clients"),
+    "/api/blogs": liferayProxy(env, "blogs"),
     "/api/customer-content": { ...gatewayProxy },
     "/api/spend-insights": { ...gatewayProxy },
     "/keycloak": keycloakProxy(env),

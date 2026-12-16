@@ -1,7 +1,51 @@
-import { getStoredAccessToken } from "../../../auth/oidcConfig";
+import { gatewayFetch } from "../../../shared/api/gatewayClient";
 
-// In dev, use Vite's same-origin proxy to avoid browser CORS preflights.
-const API_BASE_URL = (import.meta.env.DEV ? "" : import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+export function unwrapMarketIntelRecord(payload, id) {
+  let value = payload;
+  const recordKeys = ["awardId", "solicitationNumber", "contractKey", "vehicleKey", "id"];
+  const envelopeKeys = [
+    "award", "solicitation", "vehicle", "data", "result", "record", "item",
+    "content", "items", "records",
+  ];
+
+  for (let depth = 0; depth < 5; depth += 1) {
+    if (Array.isArray(value)) {
+      value = value.find((item) =>
+        recordKeys.some((key) => String(item?.[key] ?? "") === String(id))
+      ) ?? (value.length === 1 ? value[0] : null);
+      continue;
+    }
+
+    if (!value || typeof value !== "object") return {};
+    const nestedKey = envelopeKeys.find((key) => value[key] != null);
+    if (!nestedKey) return value;
+    value = value[nestedKey];
+  }
+
+  return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+}
+
+async function fetchMarketIntelDetail(endpoint, id, signal) {
+  if (!id) throw new Error("A record ID is required");
+
+  const response = await gatewayFetch(`${endpoint}/${encodeURIComponent(id)}`, {
+    method: "GET",
+    signal,
+  });
+  return response.json();
+}
+
+export function fetchAwardDetail(awardId, signal) {
+  return fetchMarketIntelDetail("/api/spend-insights/awards", awardId, signal);
+}
+
+export function fetchSolicitationDetail(solicitationNumber, signal) {
+  return fetchMarketIntelDetail("/api/spend-insights/solicitations", solicitationNumber, signal);
+}
+
+export function fetchVehicleDetail(contractKey, signal) {
+  return fetchMarketIntelDetail("/api/spend-insights/vehicles", contractKey, signal);
+}
 
 export async function fetchMarketIntelRecords({
   endpoint,
@@ -42,25 +86,16 @@ export async function fetchMarketIntelRecords({
     params.set("sortDir", sortDir);
   }
 
-  const token = getStoredAccessToken();
-  const headers = {
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  };
-
-  const response = await fetch(`${API_BASE_URL}${endpoint}?${params.toString()}`, {
-    method: "GET",
-    headers,
-  });
-
-  if (response.status === 401) {
-    window.localStorage.clear();
-    window.location.href = "/";
-    throw new Error("Session expired. Redirecting to login...");
+  try {
+    const response = await gatewayFetch(`${endpoint}?${params.toString()}`, { method: "GET" });
+    return await response.json();
+  } catch (err) {
+    // Same behaviour as before: a rejected session sends the user back to login
+    if (err.status === 401) {
+      window.localStorage.clear();
+      window.location.href = "/";
+      throw new Error("Session expired. Redirecting to login...");
+    }
+    throw new Error(`API Error (${err.status ?? "network"}): Failed to load records`);
   }
-
-  if (!response.ok) {
-    throw new Error(`API Error (${response.status}): Failed to load records`);
-  }
-
-  return response.json();
 }

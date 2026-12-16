@@ -1,20 +1,26 @@
 // openLiferaySso.js
 // Reusable "open a Liferay page with SSO" helper.
-// Submits the same POST that the "Sign In" button on Liferay's OpenID Connect
-// form sends, so the user goes React -> Liferay -> Keycloak (existing session)
-// -> Liferay page, already logged in.
+//
+// First click (or after the remembered session window has passed):
+//   POST the same form as Liferay's OpenID Connect "Sign In" button:
+//   React -> Liferay -> Keycloak (existing session) -> Liferay page.
+// Later clicks while the Liferay session should still be alive:
+//   go straight to the Liferay page. Posting the sign-in form while already
+//   signed in is what produced the 404.
  
 const NS = "_com_liferay_login_web_portlet_LoginPortlet_";
+const SESSION_KEY = "liferaySsoStartedAt";
  
 const LIFERAY = {
-  // Liferay's public address. When you move to the HTTPS proxy, change only
-  // this one value (for example "https://liferay.react.local.com").
   baseUrl: "https://liferay.react.local.com",
  
-  // Value of the <option> for your working OIDC provider. Your dropdown had
-  // two entries named "Client to Keycloak" (38060 and 38545); use the one
-  // that works.
+  // Value of the <option> for your working OIDC provider.
+  // Your dropdown had two entries named "Client to Keycloak" (38060, 38545).
   oAuthClientEntryId: "38060",
+ 
+  // How long React assumes the Liferay session is alive after the last open.
+  // Keep it BELOW Liferay's session timeout (default 30 minutes; check yours).
+  sessionWindowMs: 20 * 60 * 1000,
 };
  
 // Optional friendly names for pages you open often.
@@ -23,8 +29,7 @@ export const LIFERAY_PAGES = {
   // reports: "/web/govcon360/reports-page",
 };
  
-// Only relative Liferay paths are accepted, so the redirect target can never
-// be turned into an open redirect to another site.
+// Only relative Liferay paths are accepted (no open redirects).
 function toLandingUrl(pathOrKey) {
   const path = LIFERAY_PAGES[pathOrKey] ?? pathOrKey;
  
@@ -42,7 +47,33 @@ function toLandingUrl(pathOrKey) {
   return `${LIFERAY.baseUrl}${path}`;
 }
  
-export function openLiferayWithSso(pathOrKey) {
+function markSession() {
+  try {
+    localStorage.setItem(SESSION_KEY, String(Date.now()));
+  } catch {
+    /* storage unavailable: always use the sign-in POST */
+  }
+}
+ 
+function sessionLooksAlive() {
+  try {
+    const startedAt = Number(localStorage.getItem(SESSION_KEY));
+    return startedAt > 0 && Date.now() - startedAt < LIFERAY.sessionWindowMs;
+  } catch {
+    return false;
+  }
+}
+ 
+// Call this from React's logout so the next open signs in again.
+export function clearLiferaySsoFlag() {
+  try {
+    localStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+ 
+function submitSignInForm(landingUrl) {
   const form = document.createElement("form");
   form.method = "POST";
   form.action =
@@ -53,7 +84,7 @@ export function openLiferayWithSso(pathOrKey) {
   const fields = {
     [`${NS}formDate`]: String(Date.now()),
     [`${NS}saveLastPath`]: "false",
-    [`${NS}redirect`]: toLandingUrl(pathOrKey),
+    [`${NS}redirect`]: landingUrl,
     [`${NS}oAuthClientEntryId`]: LIFERAY.oAuthClientEntryId,
   };
  
@@ -69,9 +100,22 @@ export function openLiferayWithSso(pathOrKey) {
   form.submit();
 }
  
+export function openLiferayWithSso(pathOrKey) {
+  const landingUrl = toLandingUrl(pathOrKey);
+ 
+  if (sessionLooksAlive()) {
+    markSession(); // each open keeps the Liferay session active
+    window.location.assign(landingUrl);
+    return;
+  }
+ 
+  markSession();
+  submitSignInForm(landingUrl);
+}
+ 
 // Usage in React:
-//   import { openLiferayWithSso } from "./openLiferaySso";
+//   import { openLiferayWithSso, clearLiferaySsoFlag } from "./openLiferaySso";
 //   <button onClick={() => openLiferayWithSso("blogs")}>Open Blogs</button>
-//   <button onClick={() => openLiferayWithSso("/web/govcon360/other-page")}>
-//     Open another page
-//   </button>
+//   // in your logout handler: clearLiferaySsoFlag();
+ 
+ 

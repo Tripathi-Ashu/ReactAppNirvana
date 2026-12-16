@@ -5,7 +5,7 @@ const prospectingTools = [
   "SAM.GOV Leads",
   "Re-Competes",
 ];
-
+ 
 export default function LeadProspectorCard({ description }) {
   return (
     <article className="mb-0 h-full rounded-xl border border-[#DEE2E6] bg-white shadow-none">
@@ -38,7 +38,7 @@ export default function LeadProspectorCard({ description }) {
     </article>
   );
 }
-
+ 
 function ArrowIcon() {
   return (
     <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 20 20" fill="none">
@@ -46,7 +46,7 @@ function ArrowIcon() {
     </svg>
   );
 }
-
+ 
 function TargetIcon() {
   return (
     <svg aria-hidden="true" className="h-7 w-7" viewBox="0 0 28 28" fill="none">
@@ -56,3 +56,5 @@ function TargetIcon() {
     </svg>
   );
 }
+ 
+ 

@@ -1,7 +1,4 @@
-import { getStoredAccessToken } from "../../../auth/oidcConfig";
-
-// In dev, use Vite's same-origin proxy to avoid browser CORS preflights.
-const API_BASE_URL = (import.meta.env.DEV ? "" : import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
+import { gatewayFetch } from "../../../shared/api/gatewayClient";
 
 const DEFAULT_OVERVIEW_TOOLS = [
   {
@@ -19,21 +16,12 @@ const DEFAULT_OVERVIEW_TOOLS = [
 ];
 
 export async function getCustomerContentOverview() {
-  const token = getStoredAccessToken();
-
   try {
-    const res = await fetch(`${API_BASE_URL}/api/customer-content/overview`, {
-      method: "GET",
-      headers: {
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data)) return data;
-      if (Array.isArray(data?.tools)) return data.tools;
-    }
+    // gatewayFetch adds the Spring Boot auth_token and the gateway base URL
+    const res = await gatewayFetch("/api/customer-content/overview", { method: "GET" });
+    const data = await res.json();
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.tools)) return data.tools;
   } catch {
     // Endpoint 404 ya unavailable hone par default tools array return karein
   }

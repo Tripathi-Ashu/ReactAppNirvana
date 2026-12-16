@@ -105,13 +105,12 @@ export default function ClientForm() {
       title={id ? "Edit Client" : "Add New Client"}
       onClose={() => navigate(`/accounts?type=${selectedType}`)}
       scrollMode={isLast ? "inner" : "outer"}
-      resetKey={step}
     >
         <div className="acc-form mx-auto w-full max-w-[740px]">
           <Stepper steps={titles} current={step} />
 
           <Formik initialValues={{ ...emptyValues, accountType: selectedType, ...data }} validationSchema={schemas[step]} onSubmit={onSubmit}>
-            {({ values }) => (
+            {() => (
               <Form noValidate>
                 {/* key={step}: remounts on every step so the slide-in plays again */}
                 <div key={step} className="acc-step" style={{ "--acc-from": `${dir * 18}px` }}>
@@ -147,7 +146,7 @@ export default function ClientForm() {
                   </button>
                   <button
                     type="submit"
-                    disabled={save.isPending || !schemas[step].isValidSync(values)}
+                    disabled={save.isPending}
                     className="h-[44px] min-w-[126px] cursor-pointer rounded-lg bg-[#ffd60a] px-[28px] font-semibold text-[#111827] transition duration-150 enabled:hover:-translate-y-0.5 enabled:hover:bg-[#f5cb00] enabled:hover:shadow-[0_8px_18px_rgba(245,203,0,0.45)] enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#f7e99a] disabled:text-gray-400"
                   >
                     {isLast ? "Save" : "Next"}

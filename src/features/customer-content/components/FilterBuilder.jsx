@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-
-function createClause(fieldKey) {
+ 
+function createClause(fieldKey = "") {
   return {
-    id: `${fieldKey}-${Math.random().toString(36).slice(2, 8)}`,
+    id: `${fieldKey || "blank"}-${Math.random().toString(36).slice(2, 8)}`,
     enabled: true,
     fieldKey,
     values: [],
@@ -11,7 +11,7 @@ function createClause(fieldKey) {
     to: "",
   };
 }
-
+ 
 export default function FilterBuilder({
   filterFields = [],
   defaultFilterKeys = [],
@@ -23,19 +23,20 @@ export default function FilterBuilder({
   const [clauses, setClauses] = useState([]);
   const [openDropdownId, setOpenDropdownId] = useState(null);
   const containerRef = useRef(null);
-
-  // Shuru mein aur Restore Default par sirf 1 single row dikhayein
+ 
   function buildDefaults() {
-    const firstKey = defaultFilterKeys[0] || filterFields[0]?.key;
+    const validDefaultKey = defaultFilterKeys.find((k) =>
+      filterFields.some((f) => f.key === k)
+    );
+    const firstKey = validDefaultKey || filterFields[0]?.key;
     return firstKey ? [createClause(firstKey)] : [];
   }
-
+ 
   useEffect(() => {
     setClauses(buildDefaults());
     setOpenDropdownId(null);
   }, [filterFields, defaultFilterKeys]);
-
-  // Bahar click karne par open dropdown band karein
+ 
   useEffect(() => {
     function handleOutsideClick(e) {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
@@ -45,20 +46,24 @@ export default function FilterBuilder({
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
-
+ 
   const fieldMap = Object.fromEntries(filterFields.map((f) => [f.key, f]));
-
+  const maxClauses = filterFields.length;
+  const canAddMore = clauses.length < maxClauses;
+  const usedFieldKeys = new Set(
+    clauses.map((c) => c.fieldKey).filter(Boolean)
+  );
+ 
   function addClauseAt(index) {
-    const firstKey = defaultFilterKeys[0] || filterFields[0]?.key;
-    if (!firstKey) return;
     setOpenDropdownId(null);
     setClauses((prev) => {
+      if (prev.length >= filterFields.length) return prev;
       const next = [...prev];
-      next.splice(index + 1, 0, createClause(firstKey));
+      next.splice(index + 1, 0, createClause(""));
       return next;
     });
   }
-
+ 
   function removeClause(id) {
     if (openDropdownId === id) setOpenDropdownId(null);
     setClauses((prev) => {
@@ -66,13 +71,13 @@ export default function FilterBuilder({
       return remaining.length > 0 ? remaining : buildDefaults();
     });
   }
-
+ 
   function updateClause(id, patch) {
     setClauses((prev) =>
       prev.map((c) => (c.id === id ? { ...c, ...patch } : c))
     );
   }
-
+ 
   function toggleOption(clause, optionValue) {
     const exists = clause.values.includes(optionValue);
     const nextValues = exists
@@ -81,7 +86,7 @@ export default function FilterBuilder({
     updateClause(clause.id, { values: nextValues, searchText: "" });
     setOpenDropdownId(null);
   }
-
+ 
   function handleRestoreDefault() {
     const defaults = buildDefaults();
     setClauses(defaults);
@@ -92,11 +97,11 @@ export default function FilterBuilder({
       onApplyFilters([]);
     }
   }
-
+ 
   function handleApply() {
     setOpenDropdownId(null);
     const active = clauses.filter((c) => {
-      if (!c.enabled) return false;
+      if (!c.enabled || !c.fieldKey) return false;
       const field = fieldMap[c.fieldKey];
       if (!field) return false;
       if (field.type === "range" || field.type === "dateRange") {
@@ -106,7 +111,7 @@ export default function FilterBuilder({
     });
     onApplyFilters(active);
   }
-
+ 
   return (
     <div
       ref={containerRef}
@@ -120,7 +125,7 @@ export default function FilterBuilder({
             Based on your selection, options &amp; filter inputs may change.
           </p>
         </div>
-
+ 
         <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-sm">
           {["recommended", "saved", "shared"].map((tab) => (
             <button
@@ -138,7 +143,7 @@ export default function FilterBuilder({
           ))}
         </div>
       </div>
-
+ 
       {/* Column Headers */}
       <div className="mt-4 grid grid-cols-[44px_52px_44px_minmax(180px,280px)_1fr] items-center gap-3 text-xs font-semibold text-slate-600">
         <span className="text-center">Add</span>
@@ -147,12 +152,17 @@ export default function FilterBuilder({
         <span>Category</span>
         <span>Value</span>
       </div>
-
+ 
       {/* Filter Rows */}
       <div className="mt-2 space-y-2.5">
         {clauses.map((clause, index) => {
-          const field = fieldMap[clause.fieldKey] || filterFields[0];
-          const rawOptions = optionsByField[clause.fieldKey] || [];
+          const field = clause.fieldKey ? fieldMap[clause.fieldKey] : null;
+          const availableFields = filterFields.filter(
+            (opt) => opt.key === clause.fieldKey || !usedFieldKeys.has(opt.key)
+          );
+          const rawOptions = clause.fieldKey
+            ? optionsByField[clause.fieldKey] || []
+            : [];
           const query = (clause.searchText || "").trim().toLowerCase();
           const filteredOptions = query
             ? rawOptions.filter((opt) =>
@@ -160,7 +170,7 @@ export default function FilterBuilder({
               )
             : rawOptions;
           const isDropdownOpen = openDropdownId === clause.id;
-
+ 
           return (
             <div
               key={clause.id}
@@ -169,12 +179,18 @@ export default function FilterBuilder({
               <button
                 type="button"
                 aria-label="Add clause below"
+                disabled={!canAddMore}
+                title={
+                  canAddMore
+                    ? "Add clause below"
+                    : `Maximum ${maxClauses} filter clauses allowed`
+                }
                 onClick={() => addClauseAt(index)}
-                className="mx-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded text-lg font-bold text-emerald-600 hover:bg-emerald-50"
+                className="mx-auto flex h-7 w-7 cursor-pointer items-center justify-center rounded text-lg font-bold text-emerald-600 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
               >
                 +
               </button>
-
+ 
               <button
                 type="button"
                 aria-label="Delete clause"
@@ -183,7 +199,7 @@ export default function FilterBuilder({
               >
                 ×
               </button>
-
+ 
               <div className="flex justify-center">
                 <input
                   type="checkbox"
@@ -194,8 +210,8 @@ export default function FilterBuilder({
                   className="h-4 w-4 cursor-pointer accent-[#2f63e8]"
                 />
               </div>
-
-              {/* Category Select */}
+ 
+              {/* Category Select (only unselected fields + current row's field) */}
               <select
                 value={clause.fieldKey}
                 onChange={(e) => {
@@ -208,17 +224,29 @@ export default function FilterBuilder({
                     to: "",
                   });
                 }}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#2f63e8]"
+                className={`w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#2f63e8] ${
+                  clause.fieldKey ? "text-slate-800" : "text-slate-400"
+                }`}
               >
-                {filterFields.map((opt) => (
-                  <option key={opt.key} value={opt.key}>
+                <option value="" disabled>
+                  Select category
+                </option>
+                {availableFields.map((opt) => (
+                  <option key={opt.key} value={opt.key} className="text-slate-800">
                     {opt.label}
                   </option>
                 ))}
               </select>
-
+ 
               {/* Dynamic Value Input */}
-              {field?.type === "range" ? (
+              {!field ? (
+                <input
+                  type="text"
+                  disabled
+                  placeholder="Select a category first"
+                  className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-400 outline-none"
+                />
+              ) : field.type === "range" ? (
                 <div className="grid grid-cols-2 gap-3">
                   <input
                     type="number"
@@ -235,7 +263,7 @@ export default function FilterBuilder({
                     className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 outline-none focus:border-[#2f63e8]"
                   />
                 </div>
-              ) : field?.type === "dateRange" ? (
+              ) : field.type === "dateRange" ? (
                 <div className="flex items-center gap-2">
                   <div className="flex flex-1 items-center overflow-hidden rounded-lg border border-slate-300">
                     <span className="border-r border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600">
@@ -292,7 +320,7 @@ export default function FilterBuilder({
                         </button>
                       </span>
                     ))}
-
+ 
                     <input
                       type="text"
                       value={clause.searchText}
@@ -314,7 +342,7 @@ export default function FilterBuilder({
                       }
                       className="min-w-[140px] flex-1 bg-transparent py-0.5 text-sm text-slate-800 placeholder:text-slate-400 outline-none"
                     />
-
+ 
                     <button
                       type="button"
                       aria-label="Toggle options"
@@ -329,7 +357,7 @@ export default function FilterBuilder({
                       +
                     </button>
                   </div>
-
+ 
                   {/* Category-specific Options List */}
                   {isDropdownOpen && (
                     <div className="absolute left-0 top-[calc(100%+4px)] z-30 max-h-56 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
@@ -369,14 +397,20 @@ export default function FilterBuilder({
           );
         })}
       </div>
-
+ 
       {/* Footer Actions */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-2">
         <div className="flex items-center gap-3">
           <button
             type="button"
+            disabled={!canAddMore}
+            title={
+              canAddMore
+                ? "Add another filter clause"
+                : `Maximum ${maxClauses} filter clauses allowed`
+            }
             onClick={() => addClauseAt(clauses.length - 1)}
-            className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400"
           >
             + Add Clause
           </button>
@@ -388,7 +422,7 @@ export default function FilterBuilder({
             Save Filter
           </button>
         </div>
-
+ 
         <div className="flex items-center gap-4">
           <button
             type="button"
@@ -409,3 +443,4 @@ export default function FilterBuilder({
     </div>
   );
 }
+ 

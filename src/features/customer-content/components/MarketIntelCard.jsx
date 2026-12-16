@@ -1,26 +1,26 @@
 import { Link } from "react-router";
-
+ 
 const spendInsights = [
   { label: "Awards", slug: "awards" },
   { label: "Solicitations", slug: "solicitations" },
   { label: "Contracts", slug: "contracts" },
   { label: "Vehicles", slug: "vehicles" },
 ];
-
+ 
 const entities = [
   { label: "Vendors", slug: "vendors" },
   { label: "Agencies", slug: "agencies" },
   { label: "Offices", slug: "offices" },
   { label: "People", slug: "people" },
 ];
-
+ 
 export default function MarketIntelCard({ description, selectedClient }) {
   const clientCode =
     selectedClient?.accountExternalReferenceCode ||
     selectedClient?.externalReferenceCode ||
     selectedClient?.id ||
     "";
-
+ 
   return (
     <article className="mb-0 h-full rounded-xl border border-[#DEE2E6] bg-white shadow-none">
       <div className="px-6 py-4">
@@ -51,12 +51,12 @@ export default function MarketIntelCard({ description, selectedClient }) {
     </article>
   );
 }
-
+ 
 function CategoryPanel({ title, description, items, clientCode }) {
   const query = clientCode
     ? `?accountExternalReferenceCode=${encodeURIComponent(clientCode)}`
     : "";
-
+ 
   return (
     <section className="rounded-xl border border-[#DEE2E6]">
       <div className="px-6 py-4">
@@ -81,7 +81,7 @@ function CategoryPanel({ title, description, items, clientCode }) {
     </section>
   );
 }
-
+ 
 function ArrowIcon() {
   return (
     <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 20 20" fill="none">
@@ -89,7 +89,7 @@ function ArrowIcon() {
     </svg>
   );
 }
-
+ 
 function MarketIcon() {
   return (
     <svg aria-hidden="true" className="h-7 w-7" viewBox="0 0 28 28" fill="none">
@@ -97,3 +97,4 @@ function MarketIcon() {
     </svg>
   );
 }
+ 

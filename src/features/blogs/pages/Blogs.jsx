@@ -1,19 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { openLiferayWithSso } from "../api/openLiferaySso";
+import { liferayObjectUrl } from "../../../shared/api/liferayApi";
+import { liferayFetch } from "../../../auth/liferayAuth";
 
 /* ------------------------------------------------------------------ */
 /* Config                                                              */
 /* ------------------------------------------------------------------ */
-// TESTING SETUP: the browser calls Liferay directly using basic auth taken
-// from .env. These values end up in the built JS, so use a read-only test
-// account and do not ship this to production.
-const API_URL = import.meta.env.VITE_BLOGS_API || "";
-const LIFERAY_USER = import.meta.env.VITE_LIFERAY_USER || "";
-const LIFERAY_PASS = import.meta.env.VITE_LIFERAY_PASS || "";
-
-const AUTH_HEADERS = LIFERAY_USER
-  ? { Authorization: "Basic " + btoa(`${LIFERAY_USER}:${LIFERAY_PASS}`) }
-  : {};
+const API_URL = `${liferayObjectUrl("blogs")}/`;
 
 // Liferay page where authors create a blog (given by the Liferay team).
 const ADD_BLOG_URL = import.meta.env.VITE_BLOG_EDITOR_URL || "";
@@ -387,14 +380,9 @@ export default function Blogs() {
     setLoading(true);
     setError(null);
 
-    fetch(`${API_URL}?${params.toString()}`, {
+    liferayFetch(`${API_URL}?${params.toString()}`, {
       signal: controller.signal,
-      headers: AUTH_HEADERS,
     })
-      .then((res) => {
-        if (!res.ok) throw new Error(`Request failed (${res.status})`);
-        return res.json();
-      })
       .then((data) => {
         setBlogs((data.items || []).map(mapBlog));
         setTotalCount(data.totalCount ?? 0);

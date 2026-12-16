@@ -3,7 +3,7 @@ import { getCustomerContentOverview } from "../api/customerContentApi";
 import { customerClients } from "../mocks/customerContent";
 import LeadProspectorCard from "../components/LeadProspectorCard";
 import MarketIntelCard from "../components/MarketIntelCard";
-
+ 
 export default function CustomerContent() {
   const [tools, setTools] = useState([]);
   const [selectedClient, setSelectedClient] = useState(null);
@@ -11,7 +11,7 @@ export default function CustomerContent() {
   const [search, setSearch] = useState("");
   const [hoveredClientId, setHoveredClientId] = useState(null);
   const dropdownRef = useRef(null);
-
+ 
   useEffect(() => {
     let active = true;
     getCustomerContentOverview().then((items) => {
@@ -25,7 +25,7 @@ export default function CustomerContent() {
     });
     return () => { active = false; };
   }, []);
-
+ 
   useEffect(() => {
     if (!isOpen) return undefined;
     function handlePointerDown(event) {
@@ -41,26 +41,26 @@ export default function CustomerContent() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
-
+ 
   const filteredClients = customerClients.filter((client) =>
     client.name.toLowerCase().includes(search.trim().toLowerCase()));
-
+ 
   function chooseClient(client) {
     setSelectedClient(client);
     setSearch("");
     setHoveredClientId(null);
     setIsOpen(false);
   }
-
+ 
   function clearClient() {
     setSelectedClient(null);
     setSearch("");
     setHoveredClientId(null);
     setIsOpen(false);
   }
-
+ 
   const safeTools = Array.isArray(tools) ? tools : [];
-
+ 
   return (
     <section className="min-h-[calc(100vh-160px)] bg-white">
       <div className="px-6 pb-9 pt-4 sm:pr-8 sm:pl-8 sm:pt-6">
@@ -130,7 +130,7 @@ export default function CustomerContent() {
           </div>
         </div>
       </div>
-
+ 
       {selectedClient && (
         <div className="bg-[#fafafa] px-[9px] py-8 sm:px-[9px] sm:py-8">
           <div className="w-full">
@@ -148,13 +148,13 @@ export default function CustomerContent() {
     </section>
   );
 }
-
+ 
 function ClientOption({ client, selected, selectedClientId, hoveredClientId, onChoose, onClear, onHover }) {
   const isHovered = hoveredClientId === client.id;
   const icon = selected
     ? hoveredClientId && hoveredClientId !== selectedClientId ? "check" : "remove"
     : isHovered ? "add" : null;
-
+ 
   return (
     <button
       type="button"
@@ -174,10 +174,10 @@ function ClientOption({ client, selected, selectedClientId, hoveredClientId, onC
     </button>
   );
 }
-
+ 
 function ClientOptionIcon({ kind }) {
   if (!kind) return null;
-
+ 
   if (kind === "remove") {
     return (
       <svg className="h-[22px] w-[22px]" viewBox="0 0 22 22" fill="none">
@@ -185,7 +185,7 @@ function ClientOptionIcon({ kind }) {
       </svg>
     );
   }
-
+ 
   if (kind === "check") {
     return (
       <svg className="h-[22px] w-[22px]" viewBox="0 0 22 22" fill="none">
@@ -193,14 +193,14 @@ function ClientOptionIcon({ kind }) {
       </svg>
     );
   }
-
+ 
   return (
     <svg className="h-[22px] w-[22px]" viewBox="0 0 22 22" fill="none">
       <path d="M11 5v12M5 11h12" stroke="#3B82F6" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
-
+ 
 function ChevronIcon({ open }) {
   return (
     <svg
@@ -213,3 +213,4 @@ function ChevronIcon({ open }) {
     </svg>
   );
 }
+ 

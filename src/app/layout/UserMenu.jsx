@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useAuth } from "react-oidc-context";
+import { clearLiferaySsoFlag } from "../../features/blogs/api/openLiferaySso";
 
 function Icon({ children }) {
   return (
@@ -37,6 +38,7 @@ export default function UserMenu({ name, onChangePassword, onLogout }) {
   const handleLogout = () => {
     close();
     onLogout?.();
+    clearLiferaySsoFlag();
     auth.signoutRedirect();
   };
 

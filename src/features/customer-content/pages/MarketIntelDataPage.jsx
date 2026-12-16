@@ -1,18 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, useSearchParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import { marketIntelConfig } from "../config/marketIntelConfig";
 import { fetchMarketIntelRecords } from "../api/marketIntelApi";
 import FilterBuilder from "../components/FilterBuilder";
-
+ 
 const PAGE_SIZE = 20;
-
+ 
 const MATCH_OPTIONS = [
   { value: "starting", label: "Starting" },
   { value: "ending", label: "Ending" },
   { value: "contains", label: "Contains" },
   { value: "exact", label: "Exact match" },
 ];
-
+ 
 function getFieldValue(row, field) {
   if (!row || !field) return undefined;
   if (row[field.key] !== undefined && row[field.key] !== null) {
@@ -27,14 +27,16 @@ function getFieldValue(row, field) {
   }
   return undefined;
 }
-
+ 
 export default function MarketIntelDataPage() {
   const { type } = useParams();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const accountCode = searchParams.get("accountExternalReferenceCode") || "";
-
-  const config = marketIntelConfig[type?.toLowerCase()];
-
+ 
+  const normalizedType = type?.toLowerCase();
+  const config = marketIntelConfig[normalizedType];
+ 
   const [mode, setMode] = useState("keyword");
   const [matchType, setMatchType] = useState("contains");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -46,7 +48,7 @@ export default function MarketIntelDataPage() {
   const [sort, setSort] = useState(
     config?.defaultSort || { key: "id", direction: "desc" }
   );
-
+ 
   const [rows, setRows] = useState([]);
   const [optionsByField, setOptionsByField] = useState({});
   const [pagination, setPagination] = useState({
@@ -57,9 +59,9 @@ export default function MarketIntelDataPage() {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
+ 
   const dropdownRef = useRef(null);
-
+ 
   useEffect(() => {
     function handleOutsideClick(e) {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -69,7 +71,7 @@ export default function MarketIntelDataPage() {
     document.addEventListener("mousedown", handleOutsideClick);
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
-
+ 
   useEffect(() => {
     if (!config) return;
     setPage(0);
@@ -81,12 +83,12 @@ export default function MarketIntelDataPage() {
     setOptionsByField({});
     setSort(config.defaultSort || { key: "id", direction: "desc" });
   }, [type]);
-
+ 
   // Backend API se keyword, matchType, filters, aur sorting ke saath data fetch karein
   useEffect(() => {
     if (!config) return;
     let active = true;
-
+ 
     async function loadData() {
       setLoading(true);
       setError("");
@@ -102,7 +104,7 @@ export default function MarketIntelDataPage() {
           sortBy: sort.key,
           sortDir: sort.direction,
         });
-
+ 
         if (!active) return;
         const incomingRows = Array.isArray(res?.data) ? res.data : [];
         setRows(incomingRows);
@@ -114,7 +116,7 @@ export default function MarketIntelDataPage() {
             totalPages: incomingRows.length > 0 ? 1 : 0,
           }
         );
-
+ 
         if (incomingRows.length > 0 && Array.isArray(config.filterFields)) {
           setOptionsByField((prev) => {
             const next = { ...prev };
@@ -140,7 +142,7 @@ export default function MarketIntelDataPage() {
         if (active) setLoading(false);
       }
     }
-
+ 
     loadData();
     return () => {
       active = false;
@@ -154,29 +156,29 @@ export default function MarketIntelDataPage() {
     appliedFilters,
     sort,
   ]);
-
+ 
   const fieldMetaMap = useMemo(() => {
     if (!config?.filterFields) return {};
     return Object.fromEntries(config.filterFields.map((f) => [f.key, f]));
   }, [config]);
-
+ 
   // Keyword backend se filter hokar aayega; yahan sirf Filter tab aur Sorting apply hogi
   const displayedRows = useMemo(() => {
     if (!config) return [];
     let list = [...rows];
-
+ 
     if (appliedFilters.length > 0) {
       list = list.filter((row) =>
         appliedFilters.every((clause) => {
           const fieldMeta = fieldMetaMap[clause.fieldKey] || { key: clause.fieldKey };
           const rawVal = getFieldValue(row, fieldMeta);
-
+ 
           if (Array.isArray(clause.values) && clause.values.length > 0) {
             if (rawVal === undefined || rawVal === null) return false;
             const cellStr = String(rawVal).trim().toLowerCase();
             return clause.values.some((v) => cellStr === String(v).trim().toLowerCase());
           }
-
+ 
           if (clause.from?.trim() || clause.to?.trim()) {
             if (fieldMeta.type === "range") {
               const num = Number(rawVal);
@@ -193,12 +195,12 @@ export default function MarketIntelDataPage() {
               return true;
             }
           }
-
+ 
           return true;
         })
       );
     }
-
+ 
     if (sort?.key) {
       list.sort((a, b) => {
         const valA = a[sort.key];
@@ -206,7 +208,7 @@ export default function MarketIntelDataPage() {
         if (valA == null && valB == null) return 0;
         if (valA == null) return 1;
         if (valB == null) return -1;
-
+ 
         const numA = Number(valA);
         const numB = Number(valB);
         const cmp =
@@ -219,14 +221,14 @@ export default function MarketIntelDataPage() {
                 numeric: true,
                 sensitivity: "base",
               });
-
+ 
         return sort.direction === "asc" ? cmp : -cmp;
       });
     }
-
+ 
     return list;
   }, [config, rows, appliedFilters, fieldMetaMap, sort]);
-
+ 
   function handleApplySearch(e) {
     e.preventDefault();
     setDropdownOpen(false);
@@ -234,20 +236,20 @@ export default function MarketIntelDataPage() {
     setAppliedKeyword(searchInput);
     setAppliedMatchType(matchType);
   }
-
+ 
   function handleClearKeyword() {
     setPage(0);
     setSearchInput("");
     setAppliedKeyword("");
   }
-
+ 
   function handleRestoreAllFilters() {
     setPage(0);
     setAppliedFilters([]);
     setAppliedKeyword("");
     setSearchInput("");
   }
-
+ 
   function handleSort(columnKey) {
     setPage(0);
     setSort((prev) =>
@@ -256,7 +258,58 @@ export default function MarketIntelDataPage() {
         : { key: columnKey, direction: "asc" }
     );
   }
-
+ 
+  function handleRowLinkClick(row, col) {
+    if (normalizedType === "awards" && col.key === "awardId") {
+      const targetAwardId = row?.awardId ?? row?.id;
+      if (targetAwardId != null && String(targetAwardId).trim() !== "") {
+        navigate(encodeURIComponent(String(targetAwardId).trim()), {
+          relative: "path",
+          state: { award: row },
+        });
+      }
+      return;
+    }
+ 
+    if (
+      normalizedType === "solicitations" &&
+      (col.key === "solicitationNumber" ||
+        col.key === "solicitationTitle" ||
+        col.key === "title" ||
+        col.type === "link")
+    ) {
+      const targetSolicitationNumber = row?.solicitationNumber;
+      if (
+        targetSolicitationNumber != null &&
+        String(targetSolicitationNumber).trim() !== ""
+      ) {
+        navigate(encodeURIComponent(String(targetSolicitationNumber).trim()), {
+          relative: "path",
+          state: { solicitation: row },
+        });
+      }
+      return;
+    }
+ 
+    if (
+      normalizedType === "vehicles" &&
+      (col.key === "contractKey" ||
+        col.key === "vehicleKey" ||
+        col.type === "link")
+    ) {
+      const targetContractKey = row?.contractKey ?? row?.vehicleKey;
+      if (
+        targetContractKey != null &&
+        String(targetContractKey).trim() !== ""
+      ) {
+        navigate(encodeURIComponent(String(targetContractKey).trim()), {
+          relative: "path",
+          state: { vehicle: row },
+        });
+      }
+    }
+  }
+ 
   function handleExportCsv() {
     if (!config || displayedRows.length === 0) return;
     const headers = config.columns.map((c) => `"${c.label}"`).join(",");
@@ -275,22 +328,22 @@ export default function MarketIntelDataPage() {
     a.click();
     URL.revokeObjectURL(url);
   }
-
+ 
   const isClientFiltered = displayedRows.length !== rows.length;
   const effectiveTotalElements = isClientFiltered
     ? displayedRows.length
     : pagination.totalElements || displayedRows.length;
-
+ 
   const effectiveTotalPages = isClientFiltered
     ? displayedRows.length > 0
       ? 1
       : 0
     : pagination.totalPages || 0;
-
+ 
   const pageNumbers = useMemo(() => {
     const total = effectiveTotalPages;
     if (total <= 7) return Array.from({ length: total }, (_, i) => i);
-
+ 
     const items = [];
     const start = Math.max(0, Math.min(page - 2, total - 5));
     const end = Math.min(total - 1, start + 4);
@@ -299,7 +352,7 @@ export default function MarketIntelDataPage() {
     if (end < total - 1) items.push(total - 1);
     return items;
   }, [page, effectiveTotalPages]);
-
+ 
   if (!config) {
     return (
       <div className="p-8 text-center text-slate-600">
@@ -307,7 +360,7 @@ export default function MarketIntelDataPage() {
       </div>
     );
   }
-
+ 
   const startEntry =
     effectiveTotalElements === 0
       ? 0
@@ -317,12 +370,12 @@ export default function MarketIntelDataPage() {
   const endEntry = isClientFiltered
     ? displayedRows.length
     : Math.min((page + 1) * PAGE_SIZE, effectiveTotalElements);
-
+ 
   const selectedMatchLabel =
     MATCH_OPTIONS.find((opt) => opt.value === matchType)?.label || "Contains";
   const appliedMatchLabel =
     MATCH_OPTIONS.find((opt) => opt.value === appliedMatchType)?.label || "Contains";
-
+ 
   return (
     <section className="min-h-[calc(100vh-140px)] bg-white">
       {/* Top Header + Toggle + Export */}
@@ -332,7 +385,7 @@ export default function MarketIntelDataPage() {
             <h1 className="text-[28px] font-bold leading-9 text-[#111827]">
               {config.title}
             </h1>
-
+ 
             {/* Keyword / Filter Segmented Toggle */}
             <div className="inline-flex rounded-lg border border-slate-300 bg-white shadow-xs">
               <button
@@ -361,7 +414,7 @@ export default function MarketIntelDataPage() {
               </button>
             </div>
           </div>
-
+ 
           <button
             type="button"
             onClick={handleExportCsv}
@@ -372,7 +425,7 @@ export default function MarketIntelDataPage() {
             Export
           </button>
         </div>
-
+ 
         {/* Keyword Search Bar OR Filter Builder */}
         {mode === "keyword" ? (
           <div>
@@ -395,7 +448,7 @@ export default function MarketIntelDataPage() {
                   <span>{selectedMatchLabel}</span>
                   <ChevronIcon open={dropdownOpen} />
                 </button>
-
+ 
                 {dropdownOpen && (
                   <ul
                     role="listbox"
@@ -425,7 +478,7 @@ export default function MarketIntelDataPage() {
                   </ul>
                 )}
               </div>
-
+ 
               <input
                 type="text"
                 value={searchInput}
@@ -433,7 +486,7 @@ export default function MarketIntelDataPage() {
                 placeholder={config.searchPlaceholder}
                 className="min-w-0 flex-1 px-4 py-2.5 text-sm text-slate-900 placeholder:italic placeholder:text-slate-400 outline-none"
               />
-
+ 
               <button
                 type="submit"
                 className="cursor-pointer rounded-r-lg bg-[#f5d000] px-6 py-2.5 text-sm font-semibold text-[#111827] transition hover:bg-[#e5c200]"
@@ -441,7 +494,7 @@ export default function MarketIntelDataPage() {
                 Apply
               </button>
             </form>
-
+ 
             {appliedKeyword.trim() && (
               <div className="mx-auto mt-2.5 flex max-w-[920px] items-center gap-2 text-xs text-slate-600">
                 <span>Active search:</span>
@@ -474,7 +527,7 @@ export default function MarketIntelDataPage() {
           />
         )}
       </div>
-
+ 
       {/* Pagination Bar + Data Table */}
       <div className="bg-[#f8fafc] px-6 py-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
@@ -483,12 +536,12 @@ export default function MarketIntelDataPage() {
             <span className="font-medium text-slate-800">{endEntry.toLocaleString()}</span> of{" "}
             <span className="font-medium text-slate-800">{effectiveTotalElements.toLocaleString()}</span> entries
           </p>
-
+ 
           {effectiveTotalPages > 0 && (
             <nav aria-label="Pagination" className="flex items-center gap-1">
               <PageBtn disabled={page === 0} onClick={() => setPage(0)} label="First">«</PageBtn>
               <PageBtn disabled={page === 0} onClick={() => setPage((p) => Math.max(0, p - 1))} label="Previous">‹</PageBtn>
-
+ 
               {pageNumbers.map((item, idx) =>
                 item === "ellipsis" ? (
                   <span key={`e-${idx}`} className="px-2 text-slate-400">...</span>
@@ -507,7 +560,7 @@ export default function MarketIntelDataPage() {
                   </button>
                 )
               )}
-
+ 
               <PageBtn
                 disabled={page >= effectiveTotalPages - 1}
                 onClick={() => setPage((p) => Math.min(effectiveTotalPages - 1, p + 1))}
@@ -525,7 +578,7 @@ export default function MarketIntelDataPage() {
             </nav>
           )}
         </div>
-
+ 
         {/* Data Table */}
         <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
           <table className="w-full min-w-[1100px] border-collapse text-left text-sm">
@@ -549,7 +602,7 @@ export default function MarketIntelDataPage() {
                     >
                       <span className="inline-flex items-center gap-2">
                         <span>{col.label}</span>
-
+ 
                         {col.headerTooltip && (
                           <span
                             title={col.headerTooltip}
@@ -559,7 +612,7 @@ export default function MarketIntelDataPage() {
                             <HeaderInfoIcon />
                           </span>
                         )}
-
+ 
                         {isSortable && (
                           <span
                             className={`inline-flex flex-col leading-none transition-opacity ${
@@ -598,7 +651,7 @@ export default function MarketIntelDataPage() {
                 })}
               </tr>
             </thead>
-
+ 
             <tbody className="divide-y divide-slate-200 text-slate-800">
               {loading && (
                 <tr>
@@ -607,7 +660,7 @@ export default function MarketIntelDataPage() {
                   </td>
                 </tr>
               )}
-
+ 
               {!loading && error && (
                 <tr>
                   <td colSpan={config.columns.length + 1} className="py-12 text-center text-red-600">
@@ -615,7 +668,7 @@ export default function MarketIntelDataPage() {
                   </td>
                 </tr>
               )}
-
+ 
               {!loading && !error && displayedRows.length === 0 && (
                 <tr>
                   <td colSpan={config.columns.length + 1} className="py-12 text-center text-slate-500">
@@ -623,7 +676,7 @@ export default function MarketIntelDataPage() {
                   </td>
                 </tr>
               )}
-
+ 
               {!loading &&
                 !error &&
                 displayedRows.map((row, rowIndex) => (
@@ -631,17 +684,32 @@ export default function MarketIntelDataPage() {
                     <td className="px-4 py-3 text-slate-700">
                       <BadgeCheckIcon />
                     </td>
-                    {config.columns.map((col) => (
-                      <td
-                        key={col.key}
-                        className={`max-w-[260px] truncate px-4 py-3 ${
-                          col.align === "right" ? "text-right tabular-nums" : "text-left"
-                        }`}
-                        title={row[col.key] != null ? String(row[col.key]) : ""}
-                      >
-                        {formatCell(row[col.key], col.type)}
-                      </td>
-                    ))}
+                    {config.columns.map((col) => {
+                      const isSolicitationTitleCol =
+                        normalizedType === "solicitations" &&
+                        (col.key === "solicitationTitle" || col.key === "title");
+                      const isVehicleContractKeyCol =
+                        normalizedType === "vehicles" &&
+                        (col.key === "contractKey" || col.key === "vehicleKey");
+                      const effectiveCellType =
+                        isSolicitationTitleCol || isVehicleContractKeyCol
+                          ? "link"
+                          : col.type;
+ 
+                      return (
+                        <td
+                          key={col.key}
+                          className={`max-w-[260px] truncate px-4 py-3 ${
+                            col.align === "right" ? "text-right tabular-nums" : "text-left"
+                          }`}
+                          title={row[col.key] != null ? String(row[col.key]) : ""}
+                        >
+                          {formatCell(row[col.key], effectiveCellType, () =>
+                            handleRowLinkClick(row, col)
+                          )}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
             </tbody>
@@ -651,10 +719,10 @@ export default function MarketIntelDataPage() {
     </section>
   );
 }
-
-function formatCell(value, type) {
+ 
+function formatCell(value, type, onLinkClick) {
   if (value === null || value === undefined || value === "") return "--";
-
+ 
   if (type === "currency") {
     const num = Number(value);
     if (Number.isNaN(num)) return value;
@@ -664,15 +732,19 @@ function formatCell(value, type) {
       maximumFractionDigits: 0,
     });
   }
-
+ 
   if (type === "link") {
     return (
-      <span className="cursor-pointer text-[#111827] underline decoration-slate-500 underline-offset-2 hover:text-[#2f63e8]">
+      <button
+        type="button"
+        onClick={onLinkClick}
+        className="max-w-full cursor-pointer truncate bg-transparent p-0 text-left text-[#111827] underline decoration-slate-500 underline-offset-2 hover:text-[#2f63e8]"
+      >
         {value}
-      </span>
+      </button>
     );
   }
-
+ 
   if (type === "infoLink") {
     return (
       <span className="inline-flex items-center gap-1.5">
@@ -683,10 +755,10 @@ function formatCell(value, type) {
       </span>
     );
   }
-
+ 
   return value;
 }
-
+ 
 function PageBtn({ children, disabled, onClick, label }) {
   return (
     <button
@@ -700,7 +772,7 @@ function PageBtn({ children, disabled, onClick, label }) {
     </button>
   );
 }
-
+ 
 function ChevronIcon({ open }) {
   return (
     <svg
@@ -716,7 +788,7 @@ function ChevronIcon({ open }) {
     </svg>
   );
 }
-
+ 
 function SearchIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -725,7 +797,7 @@ function SearchIcon() {
     </svg>
   );
 }
-
+ 
 function FilterIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -733,7 +805,7 @@ function FilterIcon() {
     </svg>
   );
 }
-
+ 
 function ExportIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -742,7 +814,7 @@ function ExportIcon() {
     </svg>
   );
 }
-
+ 
 function BadgeCheckIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -751,7 +823,7 @@ function BadgeCheckIcon() {
     </svg>
   );
 }
-
+ 
 function InfoIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-slate-700">
@@ -760,7 +832,7 @@ function InfoIcon() {
     </svg>
   );
 }
-
+ 
 function HeaderInfoIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -770,3 +842,4 @@ function HeaderInfoIcon() {
     </svg>
   );
 }
+ 
