@@ -1,6 +1,9 @@
 import { WebStorageStateStore } from "oidc-client-ts";
 
-const authority = `${import.meta.env.VITE_KEYCLOAK_URL}/realms/${import.meta.env.VITE_KEYCLOAK_REALM}`;
+const keycloakBaseUrl = (
+  import.meta.env.VITE_KEYCLOAK_URL || `${window.location.origin}/keycloak`
+).replace(/\/+$/, "");
+const authority = `${keycloakBaseUrl}/realms/${import.meta.env.VITE_KEYCLOAK_REALM}`;
 const client_id = import.meta.env.VITE_KEYCLOAK_CLIENT_ID;
 
 export const oidcConfig = {
