@@ -1,6 +1,6 @@
 export default function Stepper({ steps, current }) {
   return (
-    <ol className="mb-4 flex w-full items-start">
+    <ol className="acc-stepper mb-4 flex w-full items-start">
       {steps.map((step, i) => (
         <li key={step} className="min-w-0 flex-1 text-center">
           {/* Label: 12px, single line */}

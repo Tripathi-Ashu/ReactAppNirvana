@@ -36,10 +36,10 @@ function ClientFormDialog({ title, onClose, children, scrollMode = "outer", rese
     <>
       <AccountsList />
       <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/35 p-3 sm:p-6">
-        <div key={resetKey} className="max-h-[calc(100vh-24px)] w-full max-w-[940px] overflow-hidden rounded-[24px] bg-white shadow-2xl sm:max-h-[calc(100vh-48px)]">
+        <div key={resetKey} className="max-h-[calc(100dvh-24px)] w-full max-w-[928px] overflow-hidden rounded-[24px] bg-white shadow-2xl sm:max-h-[calc(100dvh-48px)]">
           <section role="dialog" aria-modal="true" aria-labelledby="client-form-dialog-title"
-            className={`max-h-[calc(100vh-24px)] p-4 sm:max-h-[calc(100vh-48px)] sm:p-7 ${scrollMode === "outer" ? "mr-2 w-[calc(100%-8px)] overflow-y-auto" : "w-full overflow-hidden"}`}>
-          <div className="mb-3 flex items-center justify-between">
+            className={`acc-dialog-section max-h-[calc(100dvh-24px)] p-4 sm:max-h-[calc(100dvh-48px)] sm:p-7 ${scrollMode === "outer" ? "mr-2 w-[calc(100%-8px)] overflow-y-auto" : "w-full overflow-hidden"}`}>
+          <div className="acc-dialog-header mb-3 flex items-center justify-between">
             <h2 id="client-form-dialog-title" className="text-xl font-semibold text-[#111827]">{title}</h2>
             <button type="button" aria-label="Close client form" onClick={onClose}
               className="rounded-md px-2 text-2xl leading-8 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900">
@@ -114,11 +114,11 @@ export default function ClientForm() {
               <Form noValidate>
                 {/* key={step}: remounts on every step so the slide-in plays again */}
                 <div key={step} className="acc-step" style={{ "--acc-from": `${dir * 18}px` }}>
-                  <h2 className="mb-3 text-[24px] font-semibold tracking-tight text-[#111827]">{titles[step]}</h2>
+                  <h2 className="acc-step-title mb-3 text-[24px] font-semibold tracking-tight text-[#111827]">{titles[step]}</h2>
 
                   <div className={isLast
-                    ? "acc-stagger max-h-[calc(100vh-300px)] space-y-4 overflow-y-auto pr-2"
-                    : "acc-stagger space-y-3 rounded-3xl border border-gray-200 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"}>
+                    ? "acc-stagger acc-step-panel max-h-[calc(100dvh-300px)] space-y-4 overflow-y-auto pr-2"
+                    : "acc-stagger acc-step-panel space-y-3 rounded-3xl border border-gray-200 bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"}>
                     <StepView />
                   </div>
                 </div>
@@ -129,7 +129,7 @@ export default function ClientForm() {
                   </p>
                 )}
 
-                <div className="mt-3 flex items-center justify-end gap-3">
+                <div className="acc-dialog-actions mt-3 flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -147,7 +147,7 @@ export default function ClientForm() {
                   <button
                     type="submit"
                     disabled={save.isPending}
-                    className="h-[44px] min-w-[126px] cursor-pointer rounded-lg bg-[#ffd60a] px-[28px] font-semibold text-[#111827] transition duration-150 enabled:hover:-translate-y-0.5 enabled:hover:bg-[#f5cb00] enabled:hover:shadow-[0_8px_18px_rgba(245,203,0,0.45)] enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#f7e99a] disabled:text-gray-400"
+                    className="h-[44px] min-w-[126px] cursor-pointer rounded-lg bg-[#ffd60a] px-[28px] font-semibold text-[#111827] transition duration-150 enabled:hover:-translate-y-0.5 enabled:hover:bg-[#f5cb00] enabled:hover:shadow-[0_2px_5px_rgba(245,203,0,0.18)] enabled:active:translate-y-0 disabled:cursor-not-allowed disabled:bg-[#f7e99a] disabled:text-gray-400"
                   >
                     {isLast ? "Save" : "Next"}
                   </button>
