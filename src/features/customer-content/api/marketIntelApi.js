@@ -92,10 +92,10 @@ export async function fetchMarketIntelRecords({
   } catch (err) {
     // Same behaviour as before: a rejected session sends the user back to login
     if (err.status === 401) {
-      window.localStorage.clear();
+      window.sessionStorage.clear();
       window.location.href = "/";
-      throw new Error("Session expired. Redirecting to login...");
+      throw new Error("Session expired. Redirecting to login...", { cause: err });
     }
-    throw new Error(`API Error (${err.status ?? "network"}): Failed to load records`);
+    throw new Error(`API Error (${err.status ?? "network"}): Failed to load records`, { cause: err });
   }
 }

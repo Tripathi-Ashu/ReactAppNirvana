@@ -107,17 +107,22 @@ export default function SolicitationDetailPage() {
  
   useEffect(() => {
     if (!solicitationNumber) {
-      setError("Solicitation Number is required");
-      setLoading(false);
+      Promise.resolve().then(() => {
+        setError("Solicitation Number is required");
+        setLoading(false);
+      });
       return;
     }
  
     const controller = new AbortController();
     const listRecord = location.state?.solicitation ?? null;
-    if (listRecord) setSolicitation(listRecord);
-    setLoading(!listRecord);
-    setError("");
-    setActiveNav("solicitation-overview");
+    Promise.resolve().then(() => {
+      if (controller.signal.aborted) return;
+      if (listRecord) setSolicitation(listRecord);
+      setLoading(!listRecord);
+      setError("");
+      setActiveNav("solicitation-overview");
+    });
  
     fetchSolicitationDetail(solicitationNumber, controller.signal)
       .then((data) => {

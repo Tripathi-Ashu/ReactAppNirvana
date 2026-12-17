@@ -159,18 +159,23 @@ export default function AwardDetailPage() {
  
   useEffect(() => {
     if (!awardId) {
-      setError("Award ID is required");
-      setLoading(false);
+      Promise.resolve().then(() => {
+        setError("Award ID is required");
+        setLoading(false);
+      });
       return;
     }
  
     const controller = new AbortController();
     const listRecord = location.state?.award ?? null;
-    if (listRecord) setAward(listRecord);
-    setLoading(!listRecord);
-    setError("");
-    setSubAwardPage(0);
-    setFedAccountPage(0);
+    Promise.resolve().then(() => {
+      if (controller.signal.aborted) return;
+      if (listRecord) setAward(listRecord);
+      setLoading(!listRecord);
+      setError("");
+      setSubAwardPage(0);
+      setFedAccountPage(0);
+    });
  
     fetchAwardDetail(awardId, controller.signal)
       .then((data) => {

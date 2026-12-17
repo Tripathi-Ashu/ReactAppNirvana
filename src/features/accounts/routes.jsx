@@ -1,17 +1,6 @@
-import { Outlet } from "react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import AccountsList from "./pages/AccountsList";
 import ClientForm from "./pages/ClientForm";
-
-const queryClient = new QueryClient();
-
-function AccountsRoot() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <Outlet />
-    </QueryClientProvider>
-  );
-}
+import AccountsRoot from "./AccountsRoot";
 
 export default [
   {

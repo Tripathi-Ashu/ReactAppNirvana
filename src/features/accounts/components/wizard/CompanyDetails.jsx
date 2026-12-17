@@ -1,4 +1,5 @@
-import { countryCodes, SearchSelect, SelectField, TextField, WebsiteField } from "./fields";
+import { countryCodes } from "./countryCodes";
+import { SearchSelect, SelectField, TextField, WebsiteField } from "./fields";
 import naicsOptions from "../../data/naicsOptions.json";
 import sicOptions from "../../data/sicOptions.json";
 

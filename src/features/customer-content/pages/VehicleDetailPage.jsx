@@ -112,18 +112,23 @@ export default function VehicleDetailPage() {
  
   useEffect(() => {
     if (!contractKey) {
-      setError("Contract Key is required");
-      setLoading(false);
+      Promise.resolve().then(() => {
+        setError("Contract Key is required");
+        setLoading(false);
+      });
       return;
     }
  
     const controller = new AbortController();
     const listRecord = location.state?.vehicle ?? null;
-    if (listRecord) setVehicle(listRecord);
-    setLoading(!listRecord);
-    setError("");
-    setActiveTab("overview");
-    setActiveSection("key-details");
+    Promise.resolve().then(() => {
+      if (controller.signal.aborted) return;
+      if (listRecord) setVehicle(listRecord);
+      setLoading(!listRecord);
+      setError("");
+      setActiveTab("overview");
+      setActiveSection("key-details");
+    });
  
     fetchVehicleDetail(contractKey, controller.signal)
       .then((data) => {

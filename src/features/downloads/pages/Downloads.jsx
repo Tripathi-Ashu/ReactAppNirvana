@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 
 // Lightweight inline SVG icon components (no external icon library needed)
 const Icons = {

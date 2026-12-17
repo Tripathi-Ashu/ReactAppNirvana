@@ -74,15 +74,22 @@ export default function MarketIntelDataPage() {
  
   useEffect(() => {
     if (!config) return;
-    setPage(0);
-    setSearchInput("");
-    setAppliedKeyword("");
-    setMatchType("contains");
-    setAppliedMatchType("contains");
-    setAppliedFilters([]);
-    setOptionsByField({});
-    setSort(config.defaultSort || { key: "id", direction: "desc" });
-  }, [type]);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      setPage(0);
+      setSearchInput("");
+      setAppliedKeyword("");
+      setMatchType("contains");
+      setAppliedMatchType("contains");
+      setAppliedFilters([]);
+      setOptionsByField({});
+      setSort(config.defaultSort || { key: "id", direction: "desc" });
+    });
+    return () => {
+      active = false;
+    };
+  }, [type, config]);
  
   // Backend API se keyword, matchType, filters, aur sorting ke saath data fetch karein
   useEffect(() => {

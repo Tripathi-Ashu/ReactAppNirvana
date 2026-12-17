@@ -377,8 +377,12 @@ export default function Blogs() {
     });
     if (debouncedSearch) params.set("search", debouncedSearch);
 
-    setLoading(true);
-    setError(null);
+    Promise.resolve().then(() => {
+      if (!controller.signal.aborted) {
+        setLoading(true);
+        setError(null);
+      }
+    });
 
     liferayFetch(`${API_URL}?${params.toString()}`, {
       signal: controller.signal,
@@ -423,14 +427,6 @@ export default function Blogs() {
 
   const goToPage = (page) =>
     setCurrentPage(Math.max(1, Math.min(page, totalPages)));
-
-  const openAddBlog = () => {
-    if (!ADD_BLOG_URL) {
-      window.alert("Blog editor URL is not configured (VITE_BLOG_EDITOR_URL).");
-      return;
-    }
-    window.open(ADD_BLOG_URL, "_blank", "noopener");
-  };
 
   const openEditBlog = (blog) => {
     const url = EDIT_BLOG_URL

@@ -49,7 +49,6 @@ function toRow(account) {
   };
 
 }
- 
 function normalizeAccountType(value) {
 
   return String(value ?? "").trim().toUpperCase() === "B2B" ? "B2B" : "B2C";
@@ -104,7 +103,7 @@ async function requestClient(path = "", options = {}) {
 
   } catch (error) {
 
-    throw new Error(toErrorMessage(error));
+    throw new Error(toErrorMessage(error), { cause: error });
 
   }
 
@@ -377,4 +376,3 @@ export async function toggleAccountStatus(id) {
   });
 
 }
- 
