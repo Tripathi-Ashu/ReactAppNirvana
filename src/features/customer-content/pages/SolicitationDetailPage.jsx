@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
-import { fetchSolicitationDetail, unwrapMarketIntelRecord } from "../api/marketIntelApi";
- 
+import { fetchSolicitationDetail } from "../api/marketIntelApi";
+
 const SIDEBAR_SECTIONS = [
   { id: "agency-information", label: "Agency Information", icon: "agency" },
   { id: "classifications", label: "Classifications", icon: "classifications" },
@@ -10,20 +10,20 @@ const SIDEBAR_SECTIONS = [
   { id: "links-attachments", label: "Links & Attachments", icon: "attachments" },
   { id: "history", label: "History", icon: "history" },
 ];
- 
+
 function formatDateTime(dateStr) {
   if (!dateStr) return "--";
   const raw = String(dateStr).trim();
   if (!raw) return "--";
- 
+
   if (/[A-Za-z]{3}\s+\d{1,2},\s+\d{4}/.test(raw)) {
     return raw;
   }
- 
+
   // Check if the API string already includes a timezone offset (Z or +/-HH:MM)
   const hasExplicitOffset = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw);
   const isoInput = raw.includes("T") ? raw : `${raw}T00:00:00`;
- 
+
   let parsed;
   if (hasExplicitOffset) {
     parsed = new Date(isoInput);
@@ -31,24 +31,24 @@ function formatDateTime(dateStr) {
     // Treat naive API timestamps as US Eastern Time so wall-clock hours don't shift from local timezone
     const baseUtc = new Date(`${isoInput}Z`);
     if (Number.isNaN(baseUtc.getTime())) return raw;
- 
+
     const tzPart = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York",
       timeZoneName: "shortOffset",
     })
       .formatToParts(baseUtc)
       .find((p) => p.type === "timeZoneName")?.value;
- 
+
     const match = tzPart?.match(/GMT([+-]\d{1,2})(?::(\d{2}))?/);
     const offset = match
       ? `${match[1][0]}${match[1].slice(1).padStart(2, "0")}:${match[2] || "00"}`
       : "-04:00";
- 
+
     parsed = new Date(`${isoInput}${offset}`);
   }
- 
+
   if (Number.isNaN(parsed.getTime())) return raw;
- 
+
   return parsed.toLocaleString("en-US", {
     timeZone: "America/New_York",
     month: "short",
@@ -59,15 +59,15 @@ function formatDateTime(dateStr) {
     timeZoneName: "short",
   });
 }
- 
+
 function formatHistoryDateTime(dateStr) {
   if (!dateStr) return "--";
   const raw = String(dateStr).trim();
   if (!raw) return "--";
- 
+
   const parsed = new Date(raw.includes("T") ? raw : `${raw}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return raw;
- 
+
   const datePart = parsed.toLocaleDateString("en-US", {
     month: "2-digit",
     day: "2-digit",
@@ -78,17 +78,17 @@ function formatHistoryDateTime(dateStr) {
     minute: "2-digit",
     hour12: true,
   });
- 
+
   return `${datePart}, ${timePart}`;
 }
- 
+
 function joinParts(parts, separator = ", ") {
   return parts
     .map((p) => (p != null ? String(p).trim() : ""))
     .filter(Boolean)
     .join(separator);
 }
- 
+
 export default function SolicitationDetailPage() {
   const {
     solicitationNumber: routeSolicitationNumber,
@@ -99,59 +99,48 @@ export default function SolicitationDetailPage() {
     routeSolicitationNumber || routeSolicitationId || routeId;
   const navigate = useNavigate();
   const location = useLocation();
- 
-  const [solicitation, setSolicitation] = useState(() => location.state?.solicitation ?? null);
+
+  const [solicitation, setSolicitation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeNav, setActiveNav] = useState("solicitation-overview");
- 
+
   useEffect(() => {
     if (!solicitationNumber) {
-      Promise.resolve().then(() => {
-        setError("Solicitation Number is required");
-        setLoading(false);
-      });
+      setError("Solicitation Number is required");
+      setLoading(false);
       return;
     }
- 
+
     const controller = new AbortController();
-    const listRecord = location.state?.solicitation ?? null;
-    Promise.resolve().then(() => {
-      if (controller.signal.aborted) return;
-      if (listRecord) setSolicitation(listRecord);
-      setLoading(!listRecord);
-      setError("");
-      setActiveNav("solicitation-overview");
-    });
- 
+    setLoading(true);
+    setError("");
+    setActiveNav("solicitation-overview");
+
     fetchSolicitationDetail(solicitationNumber, controller.signal)
       .then((data) => {
-        const details = unwrapMarketIntelRecord(data, solicitationNumber);
-        const populatedDetails = Object.fromEntries(
-          Object.entries(details).filter(([, value]) => value !== null && value !== undefined && value !== "")
-        );
-        setSolicitation({ ...(listRecord ?? {}), ...populatedDetails });
+        setSolicitation(data);
         setLoading(false);
       })
       .catch((err) => {
         if (err.name !== "AbortError") {
-          if (!listRecord) setError(err.message || "Unable to load solicitation details.");
+          setError(err.message || "Unable to load solicitation details.");
           setLoading(false);
         }
       });
- 
+
     return () => controller.abort();
-  }, [solicitationNumber, location.state]);
- 
+  }, [solicitationNumber]);
+
   useEffect(() => {
     if (!solicitation) return;
- 
+
     const handleScroll = () => {
       if (window.scrollY < 120) {
         setActiveNav("solicitation-overview");
         return;
       }
- 
+
       for (let i = SIDEBAR_SECTIONS.length - 1; i >= 0; i--) {
         const el = document.getElementById(SIDEBAR_SECTIONS[i].id);
         if (el && el.getBoundingClientRect().top <= 190) {
@@ -159,41 +148,41 @@ export default function SolicitationDetailPage() {
           return;
         }
       }
- 
+
       setActiveNav("solicitation-overview");
     };
- 
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [solicitation]);
- 
+
   const normalized = useMemo(() => {
     if (!solicitation) return null;
- 
+
     const solNum = solicitation.solicitationNumber || solicitationNumber;
- 
+
     const solType =
       solicitation.solicitationType ||
       solicitation.noticeType ||
       solicitation.type ||
       "Solicitation";
- 
+
     const isActiveFlag =
       solicitation.active === true ||
       ["yes", "true", "active"].includes(
         String(solicitation.active ?? "").trim().toLowerCase()
       );
- 
+
     const rawStatus =
       solicitation.status || (isActiveFlag ? "Active" : "Inactive");
     const isActiveStatus = String(rawStatus).trim().toLowerCase() === "active";
- 
+
     const summarySubtitle =
       solicitation.solicitationTitle ||
       solicitation.title ||
       solicitation.shortDescription ||
       "";
- 
+
     const naicsText =
       solicitation.naics ||
       joinParts(
@@ -201,18 +190,18 @@ export default function SolicitationDetailPage() {
         " - "
       ) ||
       "--";
- 
+
     const pscText =
       solicitation.psc ||
       joinParts([solicitation.pscCode, solicitation.pscDescription], " - ") ||
       "--";
- 
+
     const setAsideText =
       solicitation.setAside ||
       solicitation.setAsideDescription ||
       solicitation.typeOfSetAside ||
       "--";
- 
+
     const placeOfPerformanceText =
       solicitation.placeOfPerformance ||
       joinParts([
@@ -223,7 +212,7 @@ export default function SolicitationDetailPage() {
         solicitation.popCountry,
       ]) ||
       "--";
- 
+
     const primaryContact =
       solicitation.primaryPointOfContact ||
       solicitation.primaryContact ||
@@ -231,7 +220,7 @@ export default function SolicitationDetailPage() {
         ? solicitation.pointOfContacts[0]
         : null) ||
       {};
- 
+
     const contactHeaderLine =
       solicitation.primaryContactSummary ||
       joinParts(
@@ -245,12 +234,12 @@ export default function SolicitationDetailPage() {
         ", "
       ) ||
       "--";
- 
+
     const contactEmail =
       primaryContact.email || solicitation.primaryContactEmail || "--";
     const contactPhone =
       primaryContact.phone || solicitation.primaryContactPhone || "--";
- 
+
     const contractingOfficeAddress =
       solicitation.contractingOfficeAddress ||
       joinParts([
@@ -260,13 +249,13 @@ export default function SolicitationDetailPage() {
         solicitation.officeCountry,
       ]) ||
       "--";
- 
+
     const rawLinks = Array.isArray(solicitation.links)
       ? solicitation.links
       : Array.isArray(solicitation.solicitationLinks)
         ? solicitation.solicitationLinks
         : [solicitation.link, solicitation.additionalInfoLink].filter(Boolean);
- 
+
     const links = rawLinks.map((item, idx) =>
       typeof item === "string"
         ? {
@@ -287,13 +276,13 @@ export default function SolicitationDetailPage() {
               "",
           }
     );
- 
+
     const rawAttachments = Array.isArray(solicitation.attachments)
       ? solicitation.attachments
       : Array.isArray(solicitation.resourceLinks)
         ? solicitation.resourceLinks
         : [];
- 
+
     const attachments = rawAttachments.map((item, idx) =>
       typeof item === "string"
         ? {
@@ -313,13 +302,13 @@ export default function SolicitationDetailPage() {
             updatedDate: item.updatedDate || item.postedDate || "",
           }
     );
- 
+
     const rawHistory = Array.isArray(solicitation.history)
       ? solicitation.history
       : Array.isArray(solicitation.historyEvents)
         ? solicitation.historyEvents
         : [];
- 
+
     const mappedHistory = rawHistory.map((item, idx) => ({
       id: item.id ?? idx,
       timestamp:
@@ -332,7 +321,7 @@ export default function SolicitationDetailPage() {
         "Solicitation Submitted",
       url: item.url || item.link || "",
     }));
- 
+
     const history =
       mappedHistory.length > 0
         ? mappedHistory
@@ -348,7 +337,7 @@ export default function SolicitationDetailPage() {
               url: "",
             },
           ];
- 
+
     return {
       topOfficeName:
         solicitation.topOfficeName ||
@@ -404,11 +393,11 @@ export default function SolicitationDetailPage() {
       history,
     };
   }, [solicitation, solicitationNumber]);
- 
+
   const goToSolicitationsList = () => {
     navigate({ pathname: "..", search: location.search }, { relative: "path" });
   };
- 
+
   const handleBack = () => {
     if (window.history.length > 1) {
       navigate(-1);
@@ -416,7 +405,7 @@ export default function SolicitationDetailPage() {
       goToSolicitationsList();
     }
   };
- 
+
   const scrollToSection = (sectionId) => {
     setActiveNav(sectionId);
     if (sectionId === "solicitation-overview") {
@@ -430,7 +419,7 @@ export default function SolicitationDetailPage() {
       }
     });
   };
- 
+
   return (
     <div className="flex min-h-[calc(100vh-140px)] flex-col bg-white text-slate-800 lg:flex-row">
       {/* Left Light-Blue Sidebar Rail */}
@@ -441,7 +430,7 @@ export default function SolicitationDetailPage() {
             <span className="mb-2.5 inline-block rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-medium text-slate-600">
               On the same page
             </span>
- 
+
             <button
               type="button"
               onClick={() => scrollToSection("solicitation-overview")}
@@ -454,7 +443,7 @@ export default function SolicitationDetailPage() {
               <span className="text-sm font-bold leading-none">›</span>
               <span>Solicitation Overview</span>
             </button>
- 
+
             <nav
               className="flex flex-col gap-1"
               aria-label="Solicitation sections"
@@ -479,12 +468,12 @@ export default function SolicitationDetailPage() {
               })}
             </nav>
           </div>
- 
+
           {/* Wavy Blue Divider */}
           <div className="my-4 px-2" aria-hidden="true">
             <WavyDivider />
           </div>
- 
+
           {/* Actions Group */}
           <div className="px-1.5">
             <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-slate-600 uppercase">
@@ -501,7 +490,7 @@ export default function SolicitationDetailPage() {
           </div>
         </aside>
       </div>
- 
+
       {/* Main Content Area */}
       <main className="max-w-[1440px] flex-1 px-6 pb-16 lg:px-9">
         {/* Sticky Top Breadcrumb + Solicitation Title Header */}
@@ -523,7 +512,7 @@ export default function SolicitationDetailPage() {
                 Solicitation Details
               </span>
             </div>
- 
+
             <button
               type="button"
               onClick={handleBack}
@@ -533,18 +522,18 @@ export default function SolicitationDetailPage() {
               <span>Go Back</span>
             </button>
           </div>
- 
+
           {!loading && !error && normalized && (
             <header>
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-[26px] font-bold tracking-tight text-[#111827] sm:text-[28px]">
                   Solicitation # {normalized.solicitationNumber}
                 </h1>
- 
+
                 <span className="rounded-full border border-[#e0e7ff] bg-[#eef2ff] px-3.5 py-1 text-xs font-medium text-[#4f46e5]">
                   Solicitation Type: {normalized.solicitationType}
                 </span>
- 
+
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                   <span
                     className={`h-2 w-2 rounded-full ${
@@ -556,7 +545,7 @@ export default function SolicitationDetailPage() {
                   {normalized.statusLabel}
                 </span>
               </div>
- 
+
               {normalized.summarySubtitle && (
                 <p className="mt-1.5 max-w-5xl text-xs leading-relaxed text-slate-600 sm:text-[13px]">
                   {normalized.description}
@@ -565,19 +554,19 @@ export default function SolicitationDetailPage() {
             </header>
           )}
         </div>
- 
+
         {loading && (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-2xs">
             Loading solicitation details...
           </div>
         )}
- 
+
         {!loading && error && (
           <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700">
             {error}
           </div>
         )}
- 
+
         {!loading && !error && normalized && (
           <>
             {/* Posted Date & Response Due Date Row */}
@@ -591,7 +580,7 @@ export default function SolicitationDetailPage() {
                   {formatDateTime(normalized.postedDate)}
                 </div>
               </div>
- 
+
               <div>
                 <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-[#2563eb] uppercase">
                   <CalendarSmallIcon />
@@ -602,7 +591,7 @@ export default function SolicitationDetailPage() {
                 </div>
               </div>
             </section>
- 
+
             {/* Agency Information */}
             <section id="agency-information" className="mb-8 scroll-mt-36">
               <h2 className="mb-3.5 text-lg font-bold text-[#111827]">
@@ -618,7 +607,7 @@ export default function SolicitationDetailPage() {
                     <span>{normalized.office}</span>
                   </div>
                 </div>
- 
+
                 <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-4 shadow-[0_3px_10px_rgba(15,23,42,0.06)]">
                   <div className="mb-2 text-sm font-semibold text-slate-800">
                     Top Level Agency
@@ -628,7 +617,7 @@ export default function SolicitationDetailPage() {
                     <span>{normalized.topOfficeName}</span>
                   </div>
                 </div>
- 
+
                 <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-4 shadow-[0_3px_10px_rgba(15,23,42,0.06)]">
                   <div className="mb-2 text-sm font-semibold text-slate-800">
                     Office
@@ -639,7 +628,7 @@ export default function SolicitationDetailPage() {
                 </div>
               </div>
             </section>
- 
+
             {/* Classifications */}
             <section id="classifications" className="mb-8 scroll-mt-36">
               <h2 className="mb-3.5 text-lg font-bold text-[#111827]">
@@ -654,7 +643,7 @@ export default function SolicitationDetailPage() {
                     {normalized.naics}
                   </div>
                 </div>
- 
+
                 <div className="min-h-[112px] rounded-2xl border border-slate-200/90 bg-white px-6 py-5 shadow-[0_3px_10px_rgba(15,23,42,0.06)]">
                   <div className="mb-2 text-sm font-semibold text-slate-800">
                     PSC
@@ -663,7 +652,7 @@ export default function SolicitationDetailPage() {
                     {normalized.psc}
                   </div>
                 </div>
- 
+
                 <div className="min-h-[112px] rounded-2xl border border-slate-200/90 bg-white px-6 py-5 shadow-[0_3px_10px_rgba(15,23,42,0.06)]">
                   <div className="mb-2 text-sm font-semibold text-slate-800">
                     Set-Aside
@@ -672,7 +661,7 @@ export default function SolicitationDetailPage() {
                     {normalized.setAside}
                   </div>
                 </div>
- 
+
                 <div className="min-h-[112px] rounded-2xl border border-slate-200/90 bg-white px-6 py-5 shadow-[0_3px_10px_rgba(15,23,42,0.06)]">
                   <div className="mb-2 text-sm font-semibold text-slate-800">
                     Place of Performance
@@ -683,7 +672,7 @@ export default function SolicitationDetailPage() {
                 </div>
               </div>
             </section>
- 
+
             {/* Description */}
             <section id="description" className="mb-8 scroll-mt-36">
               <h2 className="mb-2.5 text-lg font-bold text-[#111827]">
@@ -693,7 +682,7 @@ export default function SolicitationDetailPage() {
                 {normalized.description}
               </p>
             </section>
- 
+
             {/* Contact Information */}
             <section id="contact-information" className="mb-8 scroll-mt-36">
               <h2 className="mb-3.5 text-lg font-bold text-[#111827]">
@@ -729,7 +718,7 @@ export default function SolicitationDetailPage() {
                     </div>
                   </div>
                 </div>
- 
+
                 <div className="min-h-[120px] rounded-2xl border border-slate-200/90 bg-white px-6 py-5 shadow-[0_3px_10px_rgba(15,23,42,0.06)]">
                   <div className="mb-2 text-sm font-semibold text-slate-800">
                     Contracting Office Address
@@ -740,13 +729,13 @@ export default function SolicitationDetailPage() {
                 </div>
               </div>
             </section>
- 
+
             {/* Links & Attachments */}
             <section id="links-attachments" className="mb-8 scroll-mt-36">
               <h2 className="mb-3 text-lg font-bold text-[#111827]">
                 Links &amp; Attachments
               </h2>
- 
+
               <h3 className="mb-2 text-sm font-semibold text-slate-800">
                 Links
               </h3>
@@ -791,7 +780,7 @@ export default function SolicitationDetailPage() {
                   </tbody>
                 </table>
               </div>
- 
+
               <h3 className="mb-2 text-sm font-semibold text-slate-800">
                 Attachments
               </h3>
@@ -835,7 +824,7 @@ export default function SolicitationDetailPage() {
                 </div>
               )}
             </section>
- 
+
             {/* History Timeline */}
             <section id="history" className="scroll-mt-36">
               <h2 className="mb-3.5 text-lg font-bold text-[#111827]">
@@ -857,10 +846,10 @@ export default function SolicitationDetailPage() {
                             className="absolute top-3 left-[4.5px] h-full w-[1.5px] bg-blue-200"
                           />
                         )}
- 
+
                         {/* Blue Timeline Dot */}
                         <span className="relative z-10 mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-[#2563eb]" />
- 
+
                         <div className="text-xs">
                           <div className="font-medium text-slate-800">
                             {formatHistoryDateTime(entry.timestamp)}
@@ -905,7 +894,7 @@ export default function SolicitationDetailPage() {
     </div>
   );
 }
- 
+
 function WavyDivider() {
   return (
     <svg
@@ -923,7 +912,7 @@ function WavyDivider() {
     </svg>
   );
 }
- 
+
 function SidebarSectionIcon({ type }) {
   if (type === "agency") {
     return (
@@ -942,7 +931,7 @@ function SidebarSectionIcon({ type }) {
       </svg>
     );
   }
- 
+
   if (type === "classifications") {
     return (
       <svg
@@ -960,7 +949,7 @@ function SidebarSectionIcon({ type }) {
       </svg>
     );
   }
- 
+
   if (type === "description") {
     return (
       <svg
@@ -978,7 +967,7 @@ function SidebarSectionIcon({ type }) {
       </svg>
     );
   }
- 
+
   if (type === "contact") {
     return (
       <svg
@@ -997,7 +986,7 @@ function SidebarSectionIcon({ type }) {
       </svg>
     );
   }
- 
+
   if (type === "attachments") {
     return (
       <svg
@@ -1015,7 +1004,7 @@ function SidebarSectionIcon({ type }) {
       </svg>
     );
   }
- 
+
   return (
     <svg
       className="h-4 w-4 shrink-0 text-slate-700"
@@ -1029,7 +1018,7 @@ function SidebarSectionIcon({ type }) {
     </svg>
   );
 }
- 
+
 function ClockSmallIcon() {
   return (
     <svg
@@ -1044,7 +1033,7 @@ function ClockSmallIcon() {
     </svg>
   );
 }
- 
+
 function CalendarSmallIcon() {
   return (
     <svg
@@ -1059,7 +1048,7 @@ function CalendarSmallIcon() {
     </svg>
   );
 }
- 
+
 function InfoCircleIcon() {
   return (
     <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-slate-500 text-[9px] font-semibold text-slate-700">
@@ -1067,7 +1056,7 @@ function InfoCircleIcon() {
     </span>
   );
 }
- 
+
 function BadgeSealIcon() {
   return (
     <svg
@@ -1084,4 +1073,3 @@ function BadgeSealIcon() {
     </svg>
   );
 }
- 

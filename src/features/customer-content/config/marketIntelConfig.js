@@ -42,7 +42,7 @@ export const marketIntelConfig = {
     columns: [
       { key: "solicitationNumber", label: "Solicitation #", sortable: true, type: "link", headerTooltip: "Unique identifier assigned to the solicitation notice" },
       { key: "title", label: "Solicitation Title", sortable: false, headerTooltip: "Title or name of the government solicitation opportunity" },
-      { key: "topOfficeName", label: "Top Office/ Agency name", sortable: false, headerTooltip: "Government agency or office issuing the solicitation" },
+      { key: "topOfficeName", label: "Top Office/ Agency name", type: "infoLink", sortable: false, headerTooltip: "Government agency or office issuing the solicitation" },
       { key: "postedDate", label: "Posted Date", sortable: true, headerTooltip: "Date the solicitation was published" },
       { key: "setAside", label: "Set Aside", sortable: false, headerTooltip: "Indicates whether the opportunity is reserved for special business categories" },
       { key: "solicitationType", label: "Type", sortable: false, headerTooltip: "Type of solicitation or procurement notice" },
@@ -69,14 +69,14 @@ export const marketIntelConfig = {
     searchPlaceholder: "Type Contract #, Vehicle, Solicitation #, Recipient, Agency",
     defaultSort: { key: "totalObligation", direction: "desc" },
     columns: [
-      { key: "vehicleKey", label: "Vehicle", sortable: true,  headerTooltip: "Vehicle associated withthe award" },
+      { key: "vehicleKey", label: "Vehicle", type: "link", sortable: true,  headerTooltip: "Vehicle associated withthe award" },
       { key: "contractNumber", label: "Contract #", sortable: false, type: "link",  headerTooltip: "Unique identifier assigned to the contract" },
-      { key: "contractTitle", label: "Contract Title", sortable: false,  headerTooltip: "Title or name of the contract" },
+      { key: "contractTitle", label: "Contract Title", type: "link", sortable: false,  headerTooltip: "Title or name of the contract" },
       { key: "totalObligation", label: "Total Obligation", sortable: true, type: "currency", align: "right",  headerTooltip: "Total obligated funding commited under the contract" },
       { key: "recipientName", label: "Recipient", sortable: false, type: "infoLink",  headerTooltip: "Entity or organization awarded the contract" },
-      { key: "parentRecipientName", label: "Parent Recipient", sortable: true,  headerTooltip: "Parent organization associated with the contract" },
-      { key: "awardingAgencyName", label: "Awarding Agency", sortable: true,  headerTooltip: "Agency responsible for awarding the contract" },
-      { key: "fundingAgencyName", label: "Funding Agency", sortable: true,  headerTooltip: "Government agency providing funds for the contract" },
+      { key: "parentRecipientName", label: "Parent Recipient", type: "infoLink", sortable: true,  headerTooltip: "Parent organization associated with the contract" },
+      { key: "awardingAgencyName", label: "Awarding Agency", type: "infoLink", sortable: true,  headerTooltip: "Agency responsible for awarding the contract" },
+      { key: "fundingAgencyName", label: "Funding Agency", type: "infoLink", sortable: true,  headerTooltip: "Government agency providing funds for the contract" },
       { key: "naics", label: "NAICS", sortable: true,  headerTooltip: "Industry classification code related to the contract work" },
       { key: "psc", label: "PSC", sortable: true,  headerTooltip: "Product and service code identifying the contracted product or service" },
       { key: "dateSigned", label: "Date Signed", sortable: false,  headerTooltip: "Date when the contract was officially signed" },
@@ -105,9 +105,9 @@ export const marketIntelConfig = {
     defaultSort: { key: "totalObligation", direction: "desc" },
     columns: [
       { key: "contractKey", label: "Contract Key", sortable: true, type: "link",  headerTooltip: "Shortened name or abbreviation of the vehicle" },
-      { key: "totalObligation", label: "Total Obligation", sortable: true, type: "currency", align: "right",  headerTooltip: "Total dollar obligation" },
-      { key: "awardingAgencyName", label: "Awarding Agency", sortable: true,  headerTooltip: "Government agency responsible for awarding the contract vehicle" },
-      { key: "fundingAgencyName", label: "Funding Agency", sortable: true,  headerTooltip: "Government agency providing funding for the contract vehicle" },
+      { key: "totalObligation", label: "Total Obligation", sortable: true, align: "right",  headerTooltip: "Total dollar obligation" },
+      { key: "awardingAgencyName", label: "Awarding Agency", type:"infoLink", sortable: true,  headerTooltip: "Government agency responsible for awarding the contract vehicle" },
+      { key: "fundingAgencyName", label: "Funding Agency", type:"infoLink", sortable: true,  headerTooltip: "Government agency providing funding for the contract vehicle" },
       { key: "ceilingAmount", label: "Ceiling Amount", sortable: true, type: "currency", align: "right",  headerTooltip: "Maximum funding limit available for awards under this vehicle" },
       { key: "totalContracts", label: "TotalContracts", sortable: true, align: "right",  headerTooltip: "Total contracts" },
       { key: "totalAwards", label: "total Awards", sortable: true, align: "right",  headerTooltip: "Total award count" },
@@ -132,7 +132,7 @@ export const marketIntelConfig = {
     defaultSort: { key: "recipientName", direction: "asc" },
     columns: [
       { key: "recipientName", label: "Recipient", sortable: true, type: "infoLink",  headerTooltip: "Organization or entity recieving the award or contract" },
-      { key: "parentRecipientName", label: "Parent Recipient", sortable: true,  headerTooltip: "Legal name of the recipient's parent organization or company" },
+      { key: "parentRecipientName", label: "Parent Recipient", sortable: true, type: "infoLink", headerTooltip: "Legal name of the recipient's parent organization or company" },
       { key: "businessType", label: "Business Type",sortable: false,  headerTooltip: "Bussiness category associated with the recipient orgaization"},
       { key: "topFivePrimeCustomers", label: "Top 5 Prime Customers",sortable: false,  headerTooltip: "Top 5 prime customers"},
       { key: "topFiveCmMarkets", label: "Top 5 Cm Markets",sortable: false,  headerTooltip: "Top 5 cm markets"},
@@ -179,10 +179,10 @@ export const marketIntelConfig = {
     searchPlaceholder: "Type Office Name, Top-Level Agency, Parent Agency, CGAC",
     defaultSort: { key: "officeName", direction: "asc" },
     columns: [
-      { key: "officeName", label: "Agency Name", sortable: true, type: "link",  headerTooltip: "Official name of the government agency or office" },
+      { key: "officeName", label: "Agency Name", sortable: true, type: "infoLink",  headerTooltip: "Official name of the government agency or office" },
       { key: "acronym", label: "Acronym", sortable: true , headerTooltip: "Shortened name or abbreviation of the agency" },
       { key: "agencyLevel", label: "Agency Level", sortable: true, align: "left",  headerTooltip: "Hierarchy level of the agency within the government structure" },
-      { key: "parentAgencyName", label: "Parent Agency", sortable: true, type: "link",  headerTooltip: "Parent agency" },
+      { key: "parentAgencyName", label: "Parent Agency", sortable: true, type: "infoLink",  headerTooltip: "Parent agency" },
       { key: "cgac", label: "CGAC", sortable: true, align: "right",  headerTooltip: "CGAC" },
     ],
     filterFields: [
@@ -217,4 +217,3 @@ export const marketIntelConfig = {
     defaultFilterKeys: ["lastName"],
   },
 };
- 

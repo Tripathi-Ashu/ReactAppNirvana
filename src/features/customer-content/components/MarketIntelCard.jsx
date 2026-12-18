@@ -11,7 +11,7 @@ const entities = [
   { label: "Vendors", slug: "vendors" },
   { label: "Agencies", slug: "agencies" },
   { label: "Offices", slug: "offices" },
-  { label: "People", slug: "people" },
+  { label: "People", slug: "people", disabled: true },
 ];
  
 export default function MarketIntelCard({ description, selectedClient }) {
@@ -65,15 +65,27 @@ function CategoryPanel({ title, description, items, clientCode }) {
         <ul className="mt-3">
           {items.map((item) => (
             <li key={item.slug} className="m-0 px-0 py-1 text-sm font-medium leading-5 text-slate-900">
-              <Link
-                to={`/data/${item.slug}${query}`}
-                className="group flex w-full items-center gap-2 text-inherit no-underline transition-colors hover:text-[#3064E8] focus-visible:text-[#3064E8] focus-visible:outline-none"
-              >
-                {item.label}
-                <span className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
-                  <ArrowIcon />
+              {item.disabled ? (
+                <span
+                  aria-disabled="true"
+                  className="flex w-full cursor-not-allowed select-none items-center gap-2 text-slate-400"
+                >
+                  {item.label}
                 </span>
-              </Link>
+              ) : (
+                <Link
+                  to={`/data/${item.slug}${query}`}
+                  className="group flex w-full items-center gap-2 text-inherit no-underline transition-colors hover:text-[#3064E8] focus-visible:text-[#3064E8] focus-visible:outline-none"
+                >
+                  {item.label}
+                  <span
+                    className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                    aria-hidden="true"
+                  >
+                    <ArrowIcon />
+                  </span>
+                </Link>
+              )}
             </li>
           ))}
         </ul>

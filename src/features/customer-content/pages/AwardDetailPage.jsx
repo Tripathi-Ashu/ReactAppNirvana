@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
-import { fetchAwardDetail, unwrapMarketIntelRecord } from "../api/marketIntelApi";
- 
+import { fetchAwardDetail } from "../api/marketIntelApi";
+
 const OVERVIEW_SECTIONS = [
   { id: "key-details", label: "Key Details" },
   { id: "agency-information", label: "Agency Information" },
@@ -10,15 +10,32 @@ const OVERVIEW_SECTIONS = [
   { id: "vendor-information", label: "Vendor Information" },
   { id: "sub-award-information", label: "Sub Award Information" },
 ];
- 
+
 const SECONDARY_TABS = [
   { id: "transaction-history", label: "Transaction History" },
   { id: "award-amount", label: "Award Amount" },
   { id: "federal-accounts", label: "Federal Accounts" },
 ];
- 
+
+const SUB_AWARD_MATCH_OPTIONS = [
+  { value: "starting", label: "Starting" },
+  { value: "ending", label: "Ending" },
+  { value: "contains", label: "Contains" },
+  { value: "exact", label: "Exact match" },
+];
+
 const SUB_AWARD_PAGE_SIZE = 20;
- 
+
+function matchesSubAwardName(name, keyword, matchType) {
+  const text = String(name ?? "").trim().toLowerCase();
+  const kw = String(keyword ?? "").trim().toLowerCase();
+  if (!kw) return true;
+  if (matchType === "starting") return text.startsWith(kw);
+  if (matchType === "ending") return text.endsWith(kw);
+  if (matchType === "exact") return text === kw;
+  return text.includes(kw);
+}
+
 function formatCurrency(value) {
   if (
     value === null ||
@@ -35,7 +52,7 @@ function formatCurrency(value) {
     maximumFractionDigits: 2,
   }).format(Number(value));
 }
- 
+
 function formatCompactCurrency(value) {
   if (
     value === null ||
@@ -45,13 +62,13 @@ function formatCompactCurrency(value) {
   ) {
     return "--";
   }
- 
+
   const num = Number(value);
   if (num === 0) return "$0";
- 
+
   const abs = Math.abs(num);
   const sign = num < 0 ? "-" : "";
- 
+
   if (abs >= 1_000_000_000) {
     return `${sign}$${(abs / 1_000_000_000).toFixed(2).replace(/\.00$/, "")}B`;
   }
@@ -61,10 +78,10 @@ function formatCompactCurrency(value) {
   if (abs >= 1_000) {
     return `${sign}$${(abs / 1_000).toFixed(2).replace(/\.00$/, "")}K`;
   }
- 
+
   return formatCurrency(num);
 }
- 
+
 function formatDate(dateStr) {
   if (!dateStr) return "--";
   const parsed = new Date(
@@ -77,7 +94,7 @@ function formatDate(dateStr) {
     year: "numeric",
   });
 }
- 
+
 function formatPercentage(value) {
   if (
     value === null ||
@@ -90,14 +107,14 @@ function formatPercentage(value) {
   const num = Number(value);
   return `${Number.isInteger(num) ? num : Number(num.toFixed(2))}%`;
 }
- 
+
 function getInitials(name) {
   if (!name) return "VN";
   const words = name.trim().split(/\s+/);
   if (words.length === 1) return words[0].slice(0, 4).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
 }
- 
+
 function buildPageNumbers(currentPage, totalPages) {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, i) => i);
@@ -110,13 +127,13 @@ function buildPageNumbers(currentPage, totalPages) {
   if (end < totalPages - 1) items.push(totalPages - 1);
   return items;
 }
- 
+
 function toFiniteNumber(val) {
   if (val === null || val === undefined || val === "") return null;
   const n = Number(val);
   return Number.isNaN(n) ? null : n;
 }
- 
+
 function joinAddressParts(parts) {
   return parts
     .map((p) => (p != null ? String(p).trim() : ""))
@@ -129,26 +146,33 @@ export default function AwardDetailPage() {
   const awardId = routeAwardId || routeId;
   const navigate = useNavigate();
   const location = useLocation();
- 
-  const [award, setAward] = useState(() => location.state?.award ?? null);
+
+  const [award, setAward] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activeTab, setActiveTab] = useState("overview");
   const [activeSection, setActiveSection] = useState("key-details");
- 
+
   // Subsidiaries / Vendor Modal state
   const [isVendorModalOpen, setIsVendorModalOpen] = useState(false);
   const [vendorModalTab, setVendorModalTab] = useState("associated-entities");
   const [entitySearchInput, setEntitySearchInput] = useState("");
   const [appliedEntityKeyword, setAppliedEntityKeyword] = useState("");
- 
-  // Sub Award table pagination & sorting state
+
+  // Sub Award table search, pagination & sorting state
+  const [subAwardMatchType, setSubAwardMatchType] = useState("contains");
+  const [subAwardDropdownOpen, setSubAwardDropdownOpen] = useState(false);
+  const [subAwardSearchInput, setSubAwardSearchInput] = useState("");
+  const [appliedSubAwardKeyword, setAppliedSubAwardKeyword] = useState("");
+  const [appliedSubAwardMatchType, setAppliedSubAwardMatchType] =
+    useState("contains");
   const [subAwardPage, setSubAwardPage] = useState(0);
   const [subAwardSort, setSubAwardSort] = useState({
     key: "name",
     direction: "asc",
   });
- 
+  const subAwardDropdownRef = useRef(null);
+
   // Federal Accounts table pagination & sorting state
   const [fedAccountPage, setFedAccountPage] = useState(0);
   const [fedAccountPageSize, setFedAccountPageSize] = useState(20);
@@ -156,53 +180,64 @@ export default function AwardDetailPage() {
     key: "obligatedAmount",
     direction: "asc",
   });
- 
+
   useEffect(() => {
     if (!awardId) {
-      Promise.resolve().then(() => {
-        setError("Award ID is required");
-        setLoading(false);
-      });
+      setError("Award ID is required");
+      setLoading(false);
       return;
     }
- 
+
     const controller = new AbortController();
-    const listRecord = location.state?.award ?? null;
-    Promise.resolve().then(() => {
-      if (controller.signal.aborted) return;
-      if (listRecord) setAward(listRecord);
-      setLoading(!listRecord);
-      setError("");
-      setSubAwardPage(0);
-      setFedAccountPage(0);
-    });
- 
+    setLoading(true);
+    setError("");
+    setSubAwardPage(0);
+    setSubAwardMatchType("contains");
+    setSubAwardDropdownOpen(false);
+    setSubAwardSearchInput("");
+    setAppliedSubAwardKeyword("");
+    setAppliedSubAwardMatchType("contains");
+    setFedAccountPage(0);
+
     fetchAwardDetail(awardId, controller.signal)
       .then((data) => {
-        // Keep fields supplied by the Spring Boot list response when the detail
-        // endpoint omits them, and let the detail response override those fields.
-        const detailRecord = unwrapMarketIntelRecord(data, awardId);
-        const populatedDetails = Object.fromEntries(
-          Object.entries(detailRecord).filter(
-            ([, value]) => value !== null && value !== undefined && value !== ""
-          )
-        );
-        setAward({ ...(listRecord ?? {}), ...populatedDetails });
+        setAward(data);
         setLoading(false);
       })
       .catch((err) => {
         if (err.name !== "AbortError") {
-          if (!listRecord) setError(err.message || "Unable to load award details.");
+          setError(err.message || "Unable to load award details.");
           setLoading(false);
         }
       });
- 
+
     return () => controller.abort();
-  }, [awardId, location.state]);
- 
+  }, [awardId]);
+
+  useEffect(() => {
+    if (!subAwardDropdownOpen) return;
+    function handleOutsideClick(e) {
+      if (
+        subAwardDropdownRef.current &&
+        !subAwardDropdownRef.current.contains(e.target)
+      ) {
+        setSubAwardDropdownOpen(false);
+      }
+    }
+    function handleKeyDown(e) {
+      if (e.key === "Escape") setSubAwardDropdownOpen(false);
+    }
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [subAwardDropdownOpen]);
+
   useEffect(() => {
     if (!award || activeTab !== "overview") return;
- 
+
     const handleScroll = () => {
       for (let i = OVERVIEW_SECTIONS.length - 1; i >= 0; i--) {
         const section = document.getElementById(OVERVIEW_SECTIONS[i].id);
@@ -212,11 +247,11 @@ export default function AwardDetailPage() {
         }
       }
     };
- 
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [award, activeTab]);
- 
+
   // Close Vendor / Subsidiaries modal on Escape key
   useEffect(() => {
     if (!isVendorModalOpen) return;
@@ -228,26 +263,26 @@ export default function AwardDetailPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isVendorModalOpen]);
- 
+
   // Normalize Vendor Summary & Associated Entities from /api/spend-insights/awards/{awardId}
   const vendorSummary = useMemo(() => {
     if (!award) return null;
- 
+
     const vendorName =
       award.recipientName || award.parentRecipientName || "--";
- 
+
     const uei =
       award.uei || award.recipientUei || award.vendorUei || "--";
- 
+
     const cageCode =
       award.cageCode ||
       award.recipientCageCode ||
       award.vendorCageCode ||
       "--";
- 
+
     const duns =
       award.duns || award.recipientDuns || award.vendorDuns || "--";
- 
+
     const locationText =
       award.vendorLocation ||
       award.recipientLocation ||
@@ -261,52 +296,52 @@ export default function AwardDetailPage() {
       ]) ||
       award.awardingOfficeName ||
       "--";
- 
+
     const rawBusinessTypes =
       award.businessTypes ??
       award.businessType ??
       award.recipientBusinessTypes ??
       award.recipientBusinessType;
- 
+
     const businessTypesText = Array.isArray(rawBusinessTypes)
       ? rawBusinessTypes.filter(Boolean).join(", ") || "--"
       : rawBusinessTypes
         ? String(rawBusinessTypes)
         : "--";
- 
+
     const rawLastYearObligation =
       award.lastYearObligation ??
       award.lastFullFyObligations ??
       award.lastFullFyObligation ??
       award.previousYearObligation ??
       award.vendorLastYearObligation;
- 
+
     const lastYearObligation =
       rawLastYearObligation !== null &&
       rawLastYearObligation !== undefined &&
       rawLastYearObligation !== ""
         ? String(rawLastYearObligation)
         : "--";
- 
+
     const rawTotalTransactions =
       award.totalTransactions ??
       award.vendorTotalTransactions ??
       award.transactionCount;
- 
+
     const totalTransactions =
       rawTotalTransactions !== null &&
       rawTotalTransactions !== undefined &&
       rawTotalTransactions !== ""
         ? String(rawTotalTransactions)
         : "--";
- 
+
     const rawAssociated =
       award.associatedEntities ||
       award.subsidiaries ||
       award.childRecipients ||
       award.relatedEntities ||
       [];
- 
+
     const associatedEntities = Array.isArray(rawAssociated)
       ? rawAssociated.map((ent, idx) => ({
           id: ent.id ?? idx,
@@ -334,7 +369,7 @@ export default function AwardDetailPage() {
             "--",
         }))
       : [];
- 
+
     return {
       vendorName,
       uei,
@@ -347,12 +382,12 @@ export default function AwardDetailPage() {
       associatedEntities,
     };
   }, [award]);
- 
+
   const filteredAssociatedEntities = useMemo(() => {
     if (!vendorSummary) return [];
     const kw = appliedEntityKeyword.trim().toLowerCase();
     if (!kw) return vendorSummary.associatedEntities;
- 
+
     return vendorSummary.associatedEntities.filter((ent) =>
       [
         ent.vendorName,
@@ -365,78 +400,44 @@ export default function AwardDetailPage() {
       ].some((field) => String(field ?? "").toLowerCase().includes(kw))
     );
   }, [vendorSummary, appliedEntityKeyword]);
- 
-  // Normalize Award Amount metrics from /api/spend-insights/awards/{awardId}
+
+  // Normalize Award Amount metrics directly from API fields (null -> "--")
   const awardAmountMetrics = useMemo(() => {
     if (!award) return null;
- 
-    const obligated = toFiniteNumber(
-      award.obligatedAmount ??
-        award.totalObligation ??
-        award.federalActionObligation
+
+    const potentialTotalValueAwar = toFiniteNumber(
+      award.potentialTotalValueAwar
     );
- 
-    const currentAward = toFiniteNumber(
-      award.currentAwardAmount ??
-        award.currentTotalValueOfAward ??
-        award.baseAndExercisedOptionsValue ??
-        award.currentAward ??
-        obligated
-    );
- 
-    const potentialAward = toFiniteNumber(
-      award.potentialAwardAmount ??
-        award.potentialTotalValueOfAward ??
-        award.totalPotentialAward ??
-        award.baseAndAllOptionsValue ??
-        award.potentialAward ??
-        currentAward ??
-        obligated
-    );
- 
-    const outlayed =
-      toFiniteNumber(
-        award.outlayedAmount ??
-          award.totalOutlayedAmount ??
-          award.outlayed ??
-          award.totalOutlays
-      ) ?? 0;
- 
-    const explicitRemaining = toFiniteNumber(
-      award.remainingAmount ?? award.remaining
-    );
-    const remaining =
-      explicitRemaining !== null
-        ? explicitRemaining
-        : obligated !== null
-          ? Math.max(0, obligated - outlayed)
-          : null;
- 
+    const currentAwardValue = toFiniteNumber(award.currentAwardValue);
+    const totalObligation = toFiniteNumber(award.totalObligation);
+    const outlayedAmount = toFiniteNumber(award.outlayedAmount);
+    const remainingAmount = toFiniteNumber(award.remainingAmount);
+
     const baseDenominator =
-      potentialAward && potentialAward > 0
-        ? potentialAward
-        : currentAward && currentAward > 0
-          ? currentAward
-          : obligated && obligated > 0
-            ? obligated
+      potentialTotalValueAwar && potentialTotalValueAwar > 0
+        ? potentialTotalValueAwar
+        : currentAwardValue && currentAwardValue > 0
+          ? currentAwardValue
+          : totalObligation && totalObligation > 0
+            ? totalObligation
             : 0;
- 
-    const primaryNumerator = obligated ?? currentAward ?? 0;
+
+    const primaryNumerator = totalObligation ?? currentAwardValue ?? 0;
     const filledPercent =
       baseDenominator > 0
         ? Math.min(100, Math.max(0, (primaryNumerator / baseDenominator) * 100))
         : 0;
- 
+
     return {
-      potentialAward,
-      currentAward,
-      obligated,
-      outlayed,
-      remaining,
+      potentialTotalValueAwar,
+      currentAwardValue,
+      totalObligation,
+      outlayedAmount,
+      remainingAmount,
       filledPercent,
     };
   }, [award]);
- 
+
   // Normalize Sub Awards from /api/spend-insights/awards/{awardId}
   const normalizedSubAwards = useMemo(() => {
     const rawList =
@@ -446,7 +447,7 @@ export default function AwardDetailPage() {
       award?.sub_awards ||
       [];
     if (!Array.isArray(rawList)) return [];
- 
+
     return rawList.map((sub, idx) => ({
       id: sub.id ?? idx,
       name:
@@ -466,19 +467,25 @@ export default function AwardDetailPage() {
       description: sub.description || sub.subawardDescription || "--",
     }));
   }, [award]);
- 
+
   const sortedSubAwards = useMemo(() => {
-    const list = [...normalizedSubAwards];
+    const kw = appliedSubAwardKeyword.trim();
+    const list = kw
+      ? normalizedSubAwards.filter((sub) =>
+          matchesSubAwardName(sub.name, kw, appliedSubAwardMatchType)
+        )
+      : [...normalizedSubAwards];
+
     const { key, direction } = subAwardSort;
     if (!key) return list;
- 
+
     list.sort((a, b) => {
       const valA = a[key];
       const valB = b[key];
       if (valA == null && valB == null) return 0;
       if (valA == null) return 1;
       if (valB == null) return -1;
- 
+
       const numA = Number(valA);
       const numB = Number(valB);
       const cmp =
@@ -488,32 +495,40 @@ export default function AwardDetailPage() {
               numeric: true,
               sensitivity: "base",
             });
- 
+
       return direction === "asc" ? cmp : -cmp;
     });
- 
+
     return list;
-  }, [normalizedSubAwards, subAwardSort]);
- 
-  const totalSubAwardsCount =
-    sortedSubAwards.length > 0
+  }, [
+    normalizedSubAwards,
+    appliedSubAwardKeyword,
+    appliedSubAwardMatchType,
+    subAwardSort,
+  ]);
+
+  const isSubAwardFiltered = appliedSubAwardKeyword.trim().length > 0;
+
+  const totalSubAwardsCount = isSubAwardFiltered
+    ? sortedSubAwards.length
+    : sortedSubAwards.length > 0
       ? sortedSubAwards.length
       : Number(award?.subawardCount ?? 0);
- 
+
   const subAwardTotalPages = Math.ceil(
     sortedSubAwards.length / SUB_AWARD_PAGE_SIZE
   );
- 
+
   const paginatedSubAwards = useMemo(() => {
     const start = subAwardPage * SUB_AWARD_PAGE_SIZE;
     return sortedSubAwards.slice(start, start + SUB_AWARD_PAGE_SIZE);
   }, [sortedSubAwards, subAwardPage]);
- 
+
   const subAwardPageNumbers = useMemo(
     () => buildPageNumbers(subAwardPage, subAwardTotalPages),
     [subAwardPage, subAwardTotalPages]
   );
- 
+
   // Normalize Federal Accounts from /api/spend-insights/awards/{awardId}
   const normalizedFederalAccounts = useMemo(() => {
     const rawList =
@@ -522,9 +537,9 @@ export default function AwardDetailPage() {
       award?.accounts ||
       [];
     if (!Array.isArray(rawList)) return [];
- 
+
     const totalAwardObligation = Number(award?.totalObligation ?? 0);
- 
+
     return rawList.map((acc, idx) => {
       const obligated =
         acc.obligatedAmount ??
@@ -532,7 +547,7 @@ export default function AwardDetailPage() {
         acc.totalObligation ??
         acc.obligation ??
         0;
- 
+
       const rawPct =
         acc.percentageOfTotal ??
         acc.percentage ??
@@ -540,7 +555,7 @@ export default function AwardDetailPage() {
         (totalAwardObligation > 0
           ? (Number(obligated) / totalAwardObligation) * 100
           : 0);
- 
+
       return {
         id: acc.id ?? idx,
         federalAccount:
@@ -561,55 +576,63 @@ export default function AwardDetailPage() {
       };
     });
   }, [award]);
- 
+
   const sortedFederalAccounts = useMemo(() => {
     const list = [...normalizedFederalAccounts];
     const { key, direction } = fedAccountSort;
     if (!key) return list;
- 
+
+    const parseNumeric = (val) => {
+      if (typeof val === "number") return val;
+      const cleaned = String(val).replace(/[$,%\s,]/g, "");
+      const num = Number(cleaned);
+      return cleaned !== "" && !Number.isNaN(num) ? num : NaN;
+    };
+
     list.sort((a, b) => {
       const valA = a[key];
       const valB = b[key];
       if (valA == null && valB == null) return 0;
       if (valA == null) return 1;
       if (valB == null) return -1;
- 
-      const numA = Number(valA);
-      const numB = Number(valB);
+
+      const isNumericCol =
+        key === "obligatedAmount" || key === "percentageOfTotal";
+      const numA = isNumericCol ? parseNumeric(valA) : NaN;
+      const numB = isNumericCol ? parseNumeric(valB) : NaN;
+
       const cmp =
-        (key === "obligatedAmount" || key === "percentageOfTotal") &&
-        !Number.isNaN(numA) &&
-        !Number.isNaN(numB)
+        isNumericCol && !Number.isNaN(numA) && !Number.isNaN(numB)
           ? numA - numB
           : String(valA).localeCompare(String(valB), undefined, {
               numeric: true,
               sensitivity: "base",
             });
- 
+
       return direction === "asc" ? cmp : -cmp;
     });
- 
+
     return list;
   }, [normalizedFederalAccounts, fedAccountSort]);
- 
+
   const fedAccountTotalPages = Math.ceil(
     sortedFederalAccounts.length / fedAccountPageSize
   );
- 
+
   const paginatedFederalAccounts = useMemo(() => {
     const start = fedAccountPage * fedAccountPageSize;
     return sortedFederalAccounts.slice(start, start + fedAccountPageSize);
   }, [sortedFederalAccounts, fedAccountPage, fedAccountPageSize]);
- 
+
   const fedAccountPageNumbers = useMemo(
     () => buildPageNumbers(fedAccountPage, fedAccountTotalPages),
     [fedAccountPage, fedAccountTotalPages]
   );
- 
+
   const goToAwardsList = () => {
     navigate({ pathname: "..", search: location.search }, { relative: "path" });
   };
- 
+
   const handleBack = () => {
     if (window.history.length > 1) {
       navigate(-1);
@@ -617,7 +640,7 @@ export default function AwardDetailPage() {
       goToAwardsList();
     }
   };
- 
+
   const handleOverviewSelect = (sectionId = "key-details") => {
     setActiveTab("overview");
     setActiveSection(sectionId);
@@ -628,24 +651,38 @@ export default function AwardDetailPage() {
       }
     });
   };
- 
+
   const handleTabSelect = (tabId) => {
     setActiveTab(tabId);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
- 
+
   const handleOpenSubsidiariesModal = () => {
     setVendorModalTab("associated-entities");
     setEntitySearchInput("");
     setAppliedEntityKeyword("");
     setIsVendorModalOpen(true);
   };
- 
+
   const handleApplyEntitySearch = (e) => {
     e.preventDefault();
     setAppliedEntityKeyword(entitySearchInput);
   };
- 
+
+  const handleApplySubAwardSearch = (e) => {
+    e.preventDefault();
+    setSubAwardDropdownOpen(false);
+    setSubAwardPage(0);
+    setAppliedSubAwardKeyword(subAwardSearchInput);
+    setAppliedSubAwardMatchType(subAwardMatchType);
+  };
+
+  const handleClearSubAwardSearch = () => {
+    setSubAwardPage(0);
+    setSubAwardSearchInput("");
+    setAppliedSubAwardKeyword("");
+  };
+
   const handleSubAwardSort = (key) => {
     setSubAwardPage(0);
     setSubAwardSort((prev) =>
@@ -654,7 +691,7 @@ export default function AwardDetailPage() {
         : { key, direction: "asc" }
     );
   };
- 
+
   const handleFedAccountSort = (key) => {
     setFedAccountPage(0);
     setFedAccountSort((prev) =>
@@ -663,7 +700,7 @@ export default function AwardDetailPage() {
         : { key, direction: "asc" }
     );
   };
- 
+
   const handleExportCsv = () => {
     if (!award) return;
     const rows =
@@ -706,7 +743,7 @@ export default function AwardDetailPage() {
               award.endDate || "",
             ],
           ];
- 
+
     const csv = rows
       .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
       .join("\n");
@@ -718,16 +755,24 @@ export default function AwardDetailPage() {
     link.click();
     URL.revokeObjectURL(url);
   };
- 
+
   const isOverviewActive = activeTab === "overview";
- 
+
+  const selectedSubAwardMatchLabel =
+    SUB_AWARD_MATCH_OPTIONS.find((opt) => opt.value === subAwardMatchType)
+      ?.label || "Contains";
+  const appliedSubAwardMatchLabel =
+    SUB_AWARD_MATCH_OPTIONS.find(
+      (opt) => opt.value === appliedSubAwardMatchType
+    )?.label || "Contains";
+
   const subAwardStartEntry =
     sortedSubAwards.length === 0 ? 0 : subAwardPage * SUB_AWARD_PAGE_SIZE + 1;
   const subAwardEndEntry = Math.min(
     (subAwardPage + 1) * SUB_AWARD_PAGE_SIZE,
     sortedSubAwards.length
   );
- 
+
   const fedAccountStartEntry =
     sortedFederalAccounts.length === 0
       ? 0
@@ -736,7 +781,7 @@ export default function AwardDetailPage() {
     (fedAccountPage + 1) * fedAccountPageSize,
     sortedFederalAccounts.length
   );
- 
+
   return (
     <div className="flex min-h-[calc(100vh-140px)] flex-col bg-white text-slate-800 lg:flex-row">
       {/* Left Light-Blue Sidebar Rail */}
@@ -760,11 +805,11 @@ export default function AwardDetailPage() {
               {isOverviewActive ? "›" : "⌄"}
             </span>
           </button>
- 
+
           <span className="mt-2.5 self-start rounded-full border border-slate-200/80 bg-[#eef4fc] px-3 py-1 text-[11px] font-medium text-slate-600">
             On the same page
           </span>
- 
+
           {/* Overview Sub-Sections */}
           <nav
             className="mt-2 flex flex-col gap-1 pl-3"
@@ -789,7 +834,7 @@ export default function AwardDetailPage() {
               );
             })}
           </nav>
- 
+
           {/* Secondary Tabs */}
           <div className="mt-2.5 flex flex-col gap-1">
             {SECONDARY_TABS.map((tab) => {
@@ -811,12 +856,12 @@ export default function AwardDetailPage() {
               );
             })}
           </div>
- 
+
           {/* Wavy Blue Divider */}
           <div className="my-4 px-1.5" aria-hidden="true">
             <WavyDivider />
           </div>
- 
+
           {/* Actions Group */}
           <div className="px-1.5">
             <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-slate-600 uppercase">
@@ -833,7 +878,7 @@ export default function AwardDetailPage() {
           </div>
         </aside>
       </div>
- 
+
       {/* Main Content Area */}
       <main className="max-w-[1440px] flex-1 px-6 pb-16 lg:px-9">
         {/* Sticky Top Breadcrumb + Award Title Header */}
@@ -850,7 +895,7 @@ export default function AwardDetailPage() {
               <span className="text-slate-400">›</span>
               <span className="font-semibold text-slate-900">Awards Details</span>
             </div>
- 
+
             <button
               type="button"
               onClick={handleBack}
@@ -860,21 +905,21 @@ export default function AwardDetailPage() {
               <span>Go Back</span>
             </button>
           </div>
- 
+
           {!loading && !error && award && (
             <header className="flex flex-wrap items-center gap-3">
               <h1 className="text-[26px] font-bold tracking-tight text-[#111827] sm:text-[28px]">
                 Award # {award.awardId || awardId}
               </h1>
- 
+
               {(award.solicitationNumber || award.contractNumber) && (
                 <span className="rounded-full border border-amber-300 bg-[#fffbeb] px-3.5 py-1 text-xs font-semibold text-[#b45309]">
-                  {award.solicitationNumber
-                    ? `SOLICITATION NUMBER: ${award.solicitationNumber}`
+                  {award.solicitationIdentifier
+                    ? `SOLICITATION NUMBER: ${award.solicitationIdentifier}`
                     : `SOLICITATION NUMBER: --`}
                 </span>
               )}
- 
+
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs">
                 <span className="h-2 w-2 rounded-full bg-[#0ea5e9]" />
                 Active
@@ -882,19 +927,19 @@ export default function AwardDetailPage() {
             </header>
           )}
         </div>
- 
+
         {loading && (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-500 shadow-2xs">
             Loading award details...
           </div>
         )}
- 
+
         {!loading && error && (
           <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700">
             {error}
           </div>
         )}
- 
+
         {!loading && !error && award && (
           <>
             {/* Shared Top Summary Row (Contract Type, Obligated Amount, Dates) */}
@@ -913,7 +958,7 @@ export default function AwardDetailPage() {
                   {award.contractType || "DEFINITIVE CONTRACT"}
                 </div>
               </div>
- 
+
               <div>
                 <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
                   <DollarCircleIcon />
@@ -923,7 +968,7 @@ export default function AwardDetailPage() {
                   {formatCurrency(award.totalObligation)}
                 </div>
               </div>
- 
+
               <div>
                 <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
                   <CalendarSmallIcon />
@@ -939,7 +984,7 @@ export default function AwardDetailPage() {
                 </div>
               </div>
             </section>
- 
+
             {/* Tab 1: Award Overview Body */}
             {isOverviewActive && (
               <>
@@ -958,7 +1003,7 @@ export default function AwardDetailPage() {
                         <span>{award.awardingAgencyName || "--"}</span>
                       </div>
                     </div>
- 
+
                     <div className="min-w-[230px] rounded-2xl border border-slate-200/90 bg-white px-6 py-4 shadow-[0_3px_10px_rgba(15,23,42,0.05)]">
                       <div className="mb-2 text-sm font-semibold text-slate-800">
                         Funding Agency
@@ -970,7 +1015,7 @@ export default function AwardDetailPage() {
                     </div>
                   </div>
                 </section>
- 
+
                 {/* Classifications */}
                 <section id="classifications" className="mb-8 scroll-mt-32">
                   <h2 className="mb-3.5 text-lg font-bold text-[#111827]">
@@ -985,7 +1030,7 @@ export default function AwardDetailPage() {
                         {award.naics || "--"}
                       </div>
                     </div>
- 
+
                     <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-4 shadow-[0_3px_10px_rgba(15,23,42,0.05)]">
                       <div className="mb-1.5 text-xs font-semibold text-slate-700">
                         PSC
@@ -994,7 +1039,7 @@ export default function AwardDetailPage() {
                         {award.psc || "--"}
                       </div>
                     </div>
- 
+
                     <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-4 shadow-[0_3px_10px_rgba(15,23,42,0.05)]">
                       <div className="mb-1.5 text-xs font-semibold text-slate-700">
                         Set - Aside
@@ -1003,7 +1048,7 @@ export default function AwardDetailPage() {
                         {award.typeSetAsideDescription || "NO SET-ASIDE USED (NONE)"}
                       </div>
                     </div>
- 
+
                     <div className="rounded-2xl border border-slate-200/90 bg-white px-6 py-4 shadow-[0_3px_10px_rgba(15,23,42,0.05)]">
                       <div className="mb-1.5 text-xs font-semibold text-slate-700">
                         Place of Performance
@@ -1014,8 +1059,8 @@ export default function AwardDetailPage() {
                     </div>
                   </div>
                 </section>
- 
-{/* Description */}
+
+                {/* Description */}
                 <section id="description" className="mb-8 scroll-mt-32">
                   <h2 className="mb-2.5 text-lg font-bold text-[#111827]">
                     Description
@@ -1024,20 +1069,20 @@ export default function AwardDetailPage() {
                     {award.description || "--"}
                   </p>
                 </section>
- 
+
                 {/* Vendor Information */}
                 <section id="vendor-information" className="mb-8 scroll-mt-32">
                   <h2 className="mb-3.5 text-lg font-bold text-[#111827]">
                     Vendor Information
                   </h2>
- 
+
                   <div className="mb-4 flex items-center gap-3.5">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-950 text-xs font-bold text-white">
                       {getInitials(
                         award.recipientName || award.parentRecipientName
                       )}
                     </div>
- 
+
                     <div>
                       <div className="mb-1.5 text-sm font-semibold text-slate-900">
                         {award.recipientName ||
@@ -1065,7 +1110,7 @@ export default function AwardDetailPage() {
                       </div>
                     </div>
                   </div>
- 
+
                   <div className="grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
                     <div>
                       <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
@@ -1084,7 +1129,7 @@ export default function AwardDetailPage() {
                         )}
                       </div>
                     </div>
- 
+
                     <div>
                       <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
                         <BuildingSmallIcon />
@@ -1097,7 +1142,7 @@ export default function AwardDetailPage() {
                           : "For Profit Organization"}
                       </div>
                     </div>
- 
+
                     <div>
                       <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-[#2563eb] uppercase">
                         <UsersSmallIcon />
@@ -1114,7 +1159,7 @@ export default function AwardDetailPage() {
                     </div>
                   </div>
                 </section>
- 
+
                 {/* Sub Award Information (Same Page Section) */}
                 <section id="sub-award-information" className="scroll-mt-32">
                   <div className="mb-3 flex items-center justify-between">
@@ -1130,11 +1175,109 @@ export default function AwardDetailPage() {
                       <span>Export</span>
                     </button>
                   </div>
- 
+
+                  {/* Search by Name Bar (Dropdown + Input + Apply) */}
+                  <div className="mb-4">
+                    <form
+                      onSubmit={handleApplySubAwardSearch}
+                      className="mx-auto flex max-w-[680px] items-stretch rounded-lg border border-slate-300 bg-white focus-within:border-[#2f63e8]"
+                    >
+                      <div ref={subAwardDropdownRef} className="relative">
+                        <button
+                          type="button"
+                          aria-haspopup="listbox"
+                          aria-expanded={subAwardDropdownOpen}
+                          onClick={() =>
+                            setSubAwardDropdownOpen((open) => !open)
+                          }
+                          className={`flex h-full min-w-[135px] cursor-pointer items-center justify-between gap-3 rounded-l-lg border-r px-4 py-2 text-xs font-medium transition ${
+                            subAwardDropdownOpen
+                              ? "border-[#2f63e8] text-slate-800 ring-1 ring-[#2f63e8]"
+                              : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                          }`}
+                        >
+                          <span>{selectedSubAwardMatchLabel}</span>
+                          <ChevronDownIcon open={subAwardDropdownOpen} />
+                        </button>
+
+                        {subAwardDropdownOpen && (
+                          <ul
+                            role="listbox"
+                            aria-label="Search match type"
+                            className="absolute top-[calc(100%+4px)] left-0 z-30 w-44 rounded-lg border border-slate-200 bg-white py-1.5 shadow-lg"
+                          >
+                            {SUB_AWARD_MATCH_OPTIONS.map((option) => {
+                              const isSelected =
+                                option.value === subAwardMatchType;
+                              return (
+                                <li
+                                  key={option.value}
+                                  role="option"
+                                  aria-selected={isSelected}
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setSubAwardMatchType(option.value);
+                                      setSubAwardDropdownOpen(false);
+                                    }}
+                                    className={`w-full cursor-pointer px-4 py-2 text-left text-xs transition ${
+                                      isSelected
+                                        ? "bg-[#edf3ff] font-medium text-[#1d4ed8]"
+                                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                    }`}
+                                  >
+                                    {option.label}
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </div>
+
+                      <input
+                        type="text"
+                        value={subAwardSearchInput}
+                        onChange={(e) => setSubAwardSearchInput(e.target.value)}
+                        placeholder="Search by Name"
+                        aria-label="Search sub awards by name"
+                        className="min-w-0 flex-1 px-4 py-2 text-xs text-slate-900 placeholder:italic placeholder:text-slate-400 outline-none"
+                      />
+
+                      <button
+                        type="submit"
+                        className="cursor-pointer rounded-r-lg bg-[#ffd426] px-6 py-2 text-xs font-semibold text-slate-900 transition hover:bg-amber-400"
+                      >
+                        Apply
+                      </button>
+                    </form>
+
+                    {isSubAwardFiltered && (
+                      <div className="mx-auto mt-2 flex max-w-[680px] items-center gap-2 text-xs text-slate-600">
+                        <span>Active search:</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#bfdbfe] bg-[#edf3ff] px-3 py-0.5 font-medium text-[#1d4ed8]">
+                          <span>
+                            {appliedSubAwardMatchLabel}: &ldquo;
+                            {appliedSubAwardKeyword.trim()}&rdquo;
+                          </span>
+                          <button
+                            type="button"
+                            aria-label="Clear sub award search"
+                            onClick={handleClearSubAwardSearch}
+                            className="cursor-pointer text-sm font-bold text-[#1d4ed8] hover:text-red-600"
+                          >
+                            ×
+                          </button>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
                   {/* Showing X to Y of Z entries + Pagination Bar */}
                   <div className="mb-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
                     <div>
-                      {sortedSubAwards.length > 0 ? (
+                      {sortedSubAwards.length > 0 || isSubAwardFiltered ? (
                         <>
                           Showing{" "}
                           <strong className="font-semibold text-slate-900">
@@ -1160,7 +1303,7 @@ export default function AwardDetailPage() {
                         </>
                       )}
                     </div>
- 
+
                     {subAwardTotalPages > 1 && (
                       <PaginationControls
                         currentPage={subAwardPage}
@@ -1170,7 +1313,7 @@ export default function AwardDetailPage() {
                       />
                     )}
                   </div>
- 
+
                   <div className="overflow-x-auto rounded-lg border border-slate-200">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
@@ -1238,9 +1381,11 @@ export default function AwardDetailPage() {
                               colSpan={5}
                               className="px-4 py-6 text-center text-slate-500"
                             >
-                              {totalSubAwardsCount > 0
-                                ? `${totalSubAwardsCount} sub-award records linked to ${award.awardId}.`
-                                : "No sub-award records available."}
+                              {isSubAwardFiltered
+                                ? `No sub-award records found matching "${appliedSubAwardKeyword.trim()}".`
+                                : totalSubAwardsCount > 0
+                                  ? `${totalSubAwardsCount} sub-award records linked to ${award.awardId}.`
+                                  : "No sub-award records available."}
                             </td>
                           </tr>
                         )}
@@ -1250,7 +1395,7 @@ export default function AwardDetailPage() {
                 </section>
               </>
             )}
- 
+
             {/* Tab 2: Transaction History View */}
             {activeTab === "transaction-history" &&
               Array.isArray(award.transactions) &&
@@ -1299,36 +1444,36 @@ export default function AwardDetailPage() {
                   </div>
                 </section>
               )}
- 
+
             {/* Tab 3: Award Amount View */}
             {activeTab === "award-amount" && awardAmountMetrics && (
               <section className="mt-1">
                 <h2 className="mb-4 text-xl font-bold text-[#111827]">
                   Award Amount
                 </h2>
- 
+
                 {/* 5 Summary Metric Cards */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                   {[
                     {
                       label: "POTENTIAL AWARD",
-                      value: awardAmountMetrics.potentialAward,
+                      value: awardAmountMetrics.potentialTotalValueAwar,
                     },
                     {
                       label: "CURRENT AWARD",
-                      value: awardAmountMetrics.currentAward,
+                      value: awardAmountMetrics.currentAwardValue,
                     },
                     {
                       label: "OBLIGATED",
-                      value: awardAmountMetrics.obligated,
+                      value: awardAmountMetrics.totalObligation,
                     },
                     {
                       label: "OUTLAYED",
-                      value: awardAmountMetrics.outlayed,
+                      value: awardAmountMetrics.outlayedAmount,
                     },
                     {
                       label: "REMAINING",
-                      value: awardAmountMetrics.remaining,
+                      value: awardAmountMetrics.remainingAmount,
                     },
                   ].map((card) => (
                     <div
@@ -1347,31 +1492,31 @@ export default function AwardDetailPage() {
                     </div>
                   ))}
                 </div>
- 
+
                 {/* Proportional Two-Tone Progress Bar inside Padded Track */}
                 <div className="mt-5 rounded-sm border border-slate-100 bg-[#f8fafc] p-2.5">
                   <div className="flex h-6 w-full overflow-hidden bg-[#8eb8fc]">
                     <div
                       className="h-full bg-[#2563eb] transition-all duration-300"
                       style={{ width: `${awardAmountMetrics.filledPercent}%` }}
-                      title={`Obligated: ${formatCurrency(
-                        awardAmountMetrics.obligated
+                      title={`Remaining: ${formatCurrency(
+                        awardAmountMetrics.remainingAmount
                       )} / Potential: ${formatCurrency(
-                        awardAmountMetrics.potentialAward
+                        awardAmountMetrics.potentialTotalValueAwar
                       )}`}
                     />
                   </div>
                 </div>
               </section>
             )}
- 
+
             {/* Tab 4: Federal Accounts View */}
             {activeTab === "federal-accounts" && (
               <section className="mt-1">
                 <h2 className="mb-4 text-xl font-bold text-[#111827]">
                   Federal Accounts
                 </h2>
- 
+
                 {/* Show X Entries selector */}
                 <div className="mb-3 flex items-center gap-2 text-xs text-slate-700">
                   <span>Show:</span>
@@ -1391,48 +1536,67 @@ export default function AwardDetailPage() {
                   </select>
                   <span>Entries</span>
                 </div>
- 
+
                 <div className="overflow-x-auto rounded-lg border border-slate-200">
                   <table className="w-full border-collapse text-left text-xs">
                     <thead>
                       <tr className="border-b border-slate-300 bg-[#dce8fc] text-slate-900">
-                        <th
-                          onClick={() => handleFedAccountSort("federalAccount")}
-                          className="cursor-pointer px-4 py-3 font-semibold select-none hover:bg-[#cde0fc]"
-                        >
-                          Federal Account
-                        </th>
-                        <th
-                          onClick={() =>
-                            handleFedAccountSort("obligatedAmount")
-                          }
-                          className="cursor-pointer px-4 py-3 text-right font-semibold select-none hover:bg-[#cde0fc]"
-                        >
-                          <span className="inline-flex items-center justify-end gap-1.5">
-                            <span>Obligated Amount</span>
-                            <span className="text-[11px] font-bold text-blue-600">
-                              {fedAccountSort.key === "obligatedAmount"
-                                ? fedAccountSort.direction === "asc"
-                                  ? "↑"
-                                  : "↓"
-                                : "↑"}
-                            </span>
-                          </span>
-                        </th>
-                        <th
-                          onClick={() =>
-                            handleFedAccountSort("percentageOfTotal")
-                          }
-                          className="cursor-pointer px-4 py-3 text-right font-semibold select-none hover:bg-[#cde0fc]"
-                        >
-                          Percentage of Total
-                        </th>
-                        <th
-                          onClick={() => handleFedAccountSort("fundingAgency")}
-                          className="cursor-pointer px-4 py-3 font-semibold select-none hover:bg-[#cde0fc]"
-                        >
-                          Funding Agency
-                        </th>
+                        {[
+                          {
+                            key: "federalAccount",
+                            label: "Federal Account",
+                            align: "left",
+                          },
+                          {
+                            key: "obligatedAmount",
+                            label: "Obligated Amount",
+                            align: "right",
+                          },
+                          {
+                            key: "percentageOfTotal",
+                            label: "Percentage of Total",
+                            align: "right",
+                          },
+                          {
+                            key: "fundingAgency",
+                            label: "Funding Agency",
+                            align: "left",
+                          },
+                        ].map((col) => {
+                          const isActive = fedAccountSort.key === col.key;
+                          return (
+                            <th
+                              key={col.key}
+                              onClick={() => handleFedAccountSort(col.key)}
+                              className={`cursor-pointer px-4 py-3 font-semibold select-none hover:bg-[#cde0fc] ${
+                                col.align === "right"
+                                  ? "text-right"
+                                  : "text-left"
+                              }`}
+                            >
+                              <span
+                                className={`inline-flex items-center gap-1.5 ${
+                                  col.align === "right" ? "justify-end" : ""
+                                }`}
+                              >
+                                <span>{col.label}</span>
+                                <span
+                                  className={`text-[11px] ${
+                                    isActive
+                                      ? "font-bold text-blue-600"
+                                      : "text-slate-400"
+                                  }`}
+                                >
+                                  {isActive
+                                    ? fedAccountSort.direction === "asc"
+                                      ? "↑"
+                                      : "↓"
+                                    : "↕"}
+                                </span>
+                              </span>
+                            </th>
+                          );
+                        })}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 bg-white text-slate-800">
@@ -1469,7 +1633,7 @@ export default function AwardDetailPage() {
                     </tbody>
                   </table>
                 </div>
- 
+
                 {/* Bottom Showing X to Y of Z entries + Pagination */}
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
                   <div>
@@ -1487,7 +1651,7 @@ export default function AwardDetailPage() {
                     </strong>{" "}
                     entries
                   </div>
- 
+
                   {fedAccountTotalPages > 0 && (
                     <PaginationControls
                       currentPage={fedAccountPage}
@@ -1502,7 +1666,7 @@ export default function AwardDetailPage() {
           </>
         )}
       </main>
- 
+
       {/* Subsidiaries / Vendor Details Modal */}
       {isVendorModalOpen && vendorSummary && (
         <div
@@ -1527,7 +1691,7 @@ export default function AwardDetailPage() {
                   {vendorSummary.vendorName}
                 </h3>
               </div>
- 
+
               <button
                 type="button"
                 aria-label="Close modal"
@@ -1537,7 +1701,7 @@ export default function AwardDetailPage() {
                 ×
               </button>
             </div>
- 
+
             {/* Modal Tabs (Summary / Associated Entities) */}
             <div className="flex items-center gap-6 border-b border-slate-200 px-6">
               <button
@@ -1551,7 +1715,7 @@ export default function AwardDetailPage() {
               >
                 Summary
               </button>
- 
+
               <button
                 type="button"
                 onClick={() => setVendorModalTab("associated-entities")}
@@ -1564,7 +1728,7 @@ export default function AwardDetailPage() {
                 Associated Entities
               </button>
             </div>
- 
+
             {/* Modal Body */}
             <div className="flex-1 overflow-y-auto px-6 py-5">
               {vendorModalTab === "summary" ? (
@@ -1621,7 +1785,7 @@ export default function AwardDetailPage() {
                       Apply
                     </button>
                   </form>
- 
+
                   {/* Associated Entities Table */}
                   <div className="overflow-x-auto rounded-lg border border-slate-200">
                     <table className="w-full min-w-[760px] border-collapse text-left text-xs">
@@ -1695,7 +1859,7 @@ export default function AwardDetailPage() {
     </div>
   );
 }
- 
+
 function PaginationControls({
   currentPage,
   totalPages,
@@ -1722,7 +1886,7 @@ function PaginationControls({
       >
         ‹
       </button>
- 
+
       {pageNumbers.map((item, idx) =>
         item === "ellipsis" ? (
           <span key={`ellipsis-${idx}`} className="px-1.5 text-slate-400">
@@ -1743,7 +1907,7 @@ function PaginationControls({
           </button>
         )
       )}
- 
+
       <button
         type="button"
         aria-label="Next page"
@@ -1765,7 +1929,23 @@ function PaginationControls({
     </nav>
   );
 }
- 
+
+function ChevronDownIcon({ open }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      className={`text-[#2f63e8] transition-transform ${open ? "rotate-180" : ""}`}
+    >
+      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function ExternalBoxIcon() {
   return (
     <svg
@@ -1783,7 +1963,7 @@ function ExternalBoxIcon() {
     </svg>
   );
 }
- 
+
 function BuildingBlueModalIcon() {
   return (
     <svg
@@ -1801,7 +1981,7 @@ function BuildingBlueModalIcon() {
     </svg>
   );
 }
- 
+
 function NoRecordsIllustration() {
   return (
     <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-blue-50/80 text-slate-400">
@@ -1821,7 +2001,7 @@ function NoRecordsIllustration() {
     </div>
   );
 }
- 
+
 function WavyDivider() {
   return (
     <svg
@@ -1839,7 +2019,7 @@ function WavyDivider() {
     </svg>
   );
 }
- 
+
 function ContractTypeIcon() {
   return (
     <svg
@@ -1857,7 +2037,7 @@ function ContractTypeIcon() {
     </svg>
   );
 }
- 
+
 function DollarCircleIcon() {
   return (
     <svg
@@ -1876,7 +2056,7 @@ function DollarCircleIcon() {
     </svg>
   );
 }
- 
+
 function CalendarSmallIcon() {
   return (
     <svg
@@ -1891,7 +2071,7 @@ function CalendarSmallIcon() {
     </svg>
   );
 }
- 
+
 function LocationPinIcon() {
   return (
     <svg
@@ -1910,7 +2090,7 @@ function LocationPinIcon() {
     </svg>
   );
 }
- 
+
 function BuildingSmallIcon() {
   return (
     <svg
@@ -1928,7 +2108,7 @@ function BuildingSmallIcon() {
     </svg>
   );
 }
- 
+
 function UsersSmallIcon() {
   return (
     <svg
@@ -1946,7 +2126,7 @@ function UsersSmallIcon() {
     </svg>
   );
 }
- 
+
 function ExportSmallIcon() {
   return (
     <svg
@@ -1968,7 +2148,7 @@ function ExportSmallIcon() {
     </svg>
   );
 }
- 
+
 function InfoCircleIcon() {
   return (
     <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border border-slate-500 text-[9px] font-semibold text-slate-700">
@@ -1976,7 +2156,7 @@ function InfoCircleIcon() {
     </span>
   );
 }
- 
+
 function BoltSmallIcon() {
   return (
     <svg
@@ -1994,7 +2174,7 @@ function BoltSmallIcon() {
     </svg>
   );
 }
- 
+
 function AwardRibbonIcon() {
   return (
     <svg
@@ -2028,7 +2208,7 @@ function SecondaryTabIcon({ id }) {
       </svg>
     );
   }
- 
+
   if (id === "award-amount") {
     return (
       <svg
@@ -2047,7 +2227,7 @@ function SecondaryTabIcon({ id }) {
       </svg>
     );
   }
- 
+
   return (
     <svg
       className="h-4 w-4 shrink-0 text-slate-800"
@@ -2064,7 +2244,7 @@ function SecondaryTabIcon({ id }) {
     </svg>
   );
 }
- 
+
 function BadgeSealIcon() {
   return (
     <svg

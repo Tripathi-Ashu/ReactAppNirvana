@@ -51,6 +51,7 @@ export default defineConfig(({ mode }) => {
     "/api/clients": liferayProxy(env, "clients"),
     "/api/blogs": liferayProxy(env, "blogs"),
     "/api/customer-content": { ...gatewayProxy },
+    "/api/entities": { ...gatewayProxy },
     "/api/spend-insights": { ...gatewayProxy },
     "/keycloak": keycloakProxy(env),
   };

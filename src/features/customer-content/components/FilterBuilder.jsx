@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
  
 function createClause(fieldKey = "") {
   return {
@@ -11,6 +11,7 @@ function createClause(fieldKey = "") {
     to: "",
   };
 }
+ 
 export default function FilterBuilder({
   filterFields = [],
   defaultFilterKeys = [],
@@ -23,25 +24,18 @@ export default function FilterBuilder({
   const [openDropdownId, setOpenDropdownId] = useState(null);
   const containerRef = useRef(null);
  
-  const buildDefaults = useCallback(() => {
+  function buildDefaults() {
     const validDefaultKey = defaultFilterKeys.find((k) =>
       filterFields.some((f) => f.key === k)
     );
     const firstKey = validDefaultKey || filterFields[0]?.key;
     return firstKey ? [createClause(firstKey)] : [];
-  }, [defaultFilterKeys, filterFields]);
+  }
  
   useEffect(() => {
-    let active = true;
-    Promise.resolve().then(() => {
-      if (!active) return;
-      setClauses(buildDefaults());
-      setOpenDropdownId(null);
-    });
-    return () => {
-      active = false;
-    };
-  }, [buildDefaults]);
+    setClauses(buildDefaults());
+    setOpenDropdownId(null);
+  }, [filterFields, defaultFilterKeys]);
  
   useEffect(() => {
     function handleOutsideClick(e) {
@@ -449,3 +443,4 @@ export default function FilterBuilder({
     </div>
   );
 }
+ 
