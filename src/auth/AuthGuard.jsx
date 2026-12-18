@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import { useAuth } from "react-oidc-context";
+import { isLiferayHopInProgress, startLiferayHop } from "./liferaySession";
 
 function currentReturnPath() {
   return `${window.location.pathname}${window.location.search}${window.location.hash}`;
@@ -8,6 +9,7 @@ function currentReturnPath() {
 export function AuthGuard({ children }) {
   const auth = useAuth();
   const hasAttemptedSignin = useRef(false);
+  const [, rerender] = useReducer((n) => n + 1, 0);
 
   // Check karein ki user authenticated hai + JWT access_token maujood hai + expired nahi hai
   const hasValidToken = Boolean(
@@ -36,6 +38,14 @@ export function AuthGuard({ children }) {
     });
   }, [auth]);
 
+   useEffect(() => {
+    if (hasValidToken && isLiferayHopInProgress()) {
+      startLiferayHop().then((started) => {
+        if (!started) rerender();
+      });
+    }
+  }, [hasValidToken]);
+
   if (auth.isLoading || auth.activeNavigator) {
     return (
       <div style={{ display: "grid", placeItems: "center", height: "100vh" }}>
@@ -60,6 +70,14 @@ export function AuthGuard({ children }) {
     return (
       <div style={{ display: "grid", placeItems: "center", height: "100vh" }}>
         <p>Redirecting to Keycloak...</p>
+      </div>
+    );
+  }
+
+   if (isLiferayHopInProgress()) {
+    return (
+      <div style={{ display: "grid", placeItems: "center", height: "100vh" }}>
+        <p>Signing you in to Liferay...</p>
       </div>
     );
   }

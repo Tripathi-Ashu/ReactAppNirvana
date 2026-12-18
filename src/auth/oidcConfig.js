@@ -1,4 +1,5 @@
 import { WebStorageStateStore } from "oidc-client-ts";
+import { markLiferayHopPending } from "./liferaySession";
 
 const keycloakBaseUrl = (
   import.meta.env.VITE_KEYCLOAK_URL || `${window.location.origin}/keycloak`
@@ -29,6 +30,8 @@ export const oidcConfig = {
         // Ignore invalid state and continue at the current callback path.
       }
     }
+
+    markLiferayHopPending();
 
     window.history.replaceState({}, document.title, callbackPath);
     window.dispatchEvent(new PopStateEvent("popstate"));
