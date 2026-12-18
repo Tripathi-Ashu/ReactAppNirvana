@@ -90,12 +90,13 @@ export async function fetchMarketIntelRecords({
     const response = await gatewayFetch(`${endpoint}?${params.toString()}`, { method: "GET" });
     return await response.json();
   } catch (err) {
-    // Same behaviour as before: a rejected session sends the user back to login
-    if (err.status === 401) {
-      window.sessionStorage.clear();
-      window.location.href = "/";
-      throw new Error("Session expired. Redirecting to login...", { cause: err });
-    }
-    throw new Error(`API Error (${err.status ?? "network"}): Failed to load records`, { cause: err });
+    const status = err.status;
+    const message = err.message || "Failed to load records";
+    const apiError = new Error(
+      `API Error (${status ?? "network"}): ${message}`,
+      { cause: err }
+    );
+    apiError.status = status;
+    throw apiError;
   }
 }

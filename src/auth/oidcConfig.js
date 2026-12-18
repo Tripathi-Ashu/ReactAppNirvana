@@ -15,8 +15,23 @@ export const oidcConfig = {
   scope: "openid profile email",
   automaticSilentRenew: true,
   userStore: new WebStorageStateStore({ store: window.localStorage }),
-  onSigninCallback: () => {
-    window.history.replaceState({}, document.title, window.location.pathname);
+  onSigninCallback: (user) => {
+    const returnTo = user?.state?.returnTo;
+    let callbackPath = window.location.pathname;
+
+    if (typeof returnTo === "string") {
+      try {
+        const target = new URL(returnTo, window.location.origin);
+        if (target.origin === window.location.origin) {
+          callbackPath = `${target.pathname}${target.search}${target.hash}`;
+        }
+      } catch {
+        // Ignore invalid state and continue at the current callback path.
+      }
+    }
+
+    window.history.replaceState({}, document.title, callbackPath);
+    window.dispatchEvent(new PopStateEvent("popstate"));
   },
 };
 

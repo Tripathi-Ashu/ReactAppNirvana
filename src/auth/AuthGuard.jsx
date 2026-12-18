@@ -1,6 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useAuth } from "react-oidc-context";
 
+function currentReturnPath() {
+  return `${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
 export function AuthGuard({ children }) {
   const auth = useAuth();
   const hasAttemptedSignin = useRef(false);
@@ -21,14 +25,14 @@ export function AuthGuard({ children }) {
       !hasAttemptedSignin.current
     ) {
       hasAttemptedSignin.current = true;
-      auth.signinRedirect();
+      auth.signinRedirect({ state: { returnTo: currentReturnPath() } });
     }
   }, [auth, hasValidToken]);
 
   // Agar app chalte-chalte token expire ho jaye aur silent renew fail ho, toh re-login karwayein
   useEffect(() => {
     return auth.events.addAccessTokenExpired(() => {
-      auth.signinRedirect();
+      auth.signinRedirect({ state: { returnTo: currentReturnPath() } });
     });
   }, [auth]);
 
@@ -45,7 +49,9 @@ export function AuthGuard({ children }) {
       <div style={{ textAlign: "center", marginTop: "4rem" }}>
         <h2>Authentication Error</h2>
         <p>{auth.error.message}</p>
-        <button onClick={() => auth.signinRedirect()}>Retry Login</button>
+        <button onClick={() => auth.signinRedirect({ state: { returnTo: currentReturnPath() } })}>
+          Retry Login
+        </button>
       </div>
     );
   }

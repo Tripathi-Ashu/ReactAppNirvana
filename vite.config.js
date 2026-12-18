@@ -32,11 +32,15 @@ function keycloakProxy(env) {
 }
 
 function apiGatewayProxy(env) {
+  const target = env.API_GATEWAY_BASE_URL?.trim();
+  if (!target) {
+    throw new Error("API_GATEWAY_BASE_URL is required for the Vite API proxy");
+  }
+
   return {
-    target: env.API_GATEWAY_BASE_URL || "https://chance-rejoicing-crablike.ngrok-free.dev",
+    target,
     changeOrigin: true,
     secure: true,
-    headers: { "ngrok-skip-browser-warning": "true" },
   };
 }
 
