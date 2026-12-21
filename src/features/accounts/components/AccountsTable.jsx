@@ -81,7 +81,7 @@ export default function AccountsTable({ rows, onDelete, onToggle }) {
                 <td key={c.key} className="px-[11px]" title={row[c.key]}>
                   {c.key === "customerName" ? (
                     <div className="group flex min-w-0 items-center gap-2">
-                      <Link to={`/accounts/${row.id}/edit?type=${row.accountType}`} className="min-w-0 truncate underline underline-offset-2">
+                      <Link to="/coming-soon" className="min-w-0 truncate underline underline-offset-2">
                         {row[c.key]}
                       </Link>
                       <span className="flex shrink-0 items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">

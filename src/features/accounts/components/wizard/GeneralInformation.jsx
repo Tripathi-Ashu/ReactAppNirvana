@@ -13,7 +13,20 @@ export default function GeneralInformation() {
         <Switch label="Enterprise" off="NO" on="YES" checked={values.enterprise}
           onChange={(v) => setFieldValue("enterprise", v)} />
       </div>
-      <TextField name="organizationName" label="Organization Name" required placeholder="Enter Your Organization Name" />
+      <TextField
+        name="organizationName"
+        label="Organization Name"
+        required
+        placeholder="Enter Your Organization Name"
+        onChange={(event) => {
+          const organizationName = event.target.value;
+          setFieldValue("organizationName", organizationName);
+          setFieldValue(
+            "subDomain",
+            organizationName.toLowerCase().replace(/[^a-z0-9]/g, "")
+          );
+        }}
+      />
       <TextField name="subDomain" label="Sub Domain" required suffix=".nlproducts.net" placeholder="Enter Your Desirable Sub Domain" />
       <div>
         <Label>Logo</Label>

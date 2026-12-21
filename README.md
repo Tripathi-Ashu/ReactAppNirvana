@@ -763,6 +763,7 @@ The `api-gateway` source does not contain the Spring Boot domain API. The proxy 
 - Keycloak code must return to the SPA origin. Do not process `/liferay/callback` as a Keycloak callback.
 - For Liferay, check OAuth client redirect URI equals `${window.location.origin}/liferay/callback`, verify state/sessionStorage and allow the React origin in CORS.
 - If Liferay login redirects repeatedly, check cookies, session-hop state and configured portal sign-in client.
+- While the app is authenticated, it sends a credentialed request to Liferay's `/c/portal/extend_session` endpoint every 15 minutes. Confirm that endpoint is available through the configured Liferay host and that the browser sends its Liferay session cookie. The cookie value may remain unchanged when the session is extended.
 
 ## API request failures
 

@@ -49,7 +49,7 @@ export const LIFERAY = {
  
   sessionRefreshIntervalMs: 15 * 60 * 1000,
 
-  sessionRefreshPath: "/",
+  sessionRefreshPath: "/c/portal/extend_session",
 
   // Never start two hops closer together than this (loop guard).
 
@@ -150,6 +150,7 @@ export function startLiferaySessionKeepAlive() {
     const timeout = setTimeout(() => controller.abort(), 10000);
 
     try {
+      console.info("Refreshing Liferay session.");
       await fetch(toLiferayUrl(LIFERAY.sessionRefreshPath), {
         method: "GET",
         mode: "no-cors",

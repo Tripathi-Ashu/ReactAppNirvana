@@ -42,6 +42,8 @@ export default createBrowserRouter([
 
       ...accountsRoutes,
 
+      { path: "coming-soon", element: comingSoon("Account Details", "A detailed view for this client is being prepared.") },
+
       ...blogsRoutes,
 
       ...customerContentRoutes,

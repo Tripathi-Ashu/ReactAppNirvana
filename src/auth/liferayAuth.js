@@ -4,9 +4,11 @@
 
 // Public client: NO client secret anywhere in this file.
  
+import { LIFERAY, signInToLiferay } from "./liferaySession";
+
 const CONFIG = {
 
-  baseUrl: "https://liferay.react.local.com",
+  baseUrl: LIFERAY.baseUrl,
 
   clientId: "id-4f64bad7-98dd-bcee-7bbd-acf0f8dec2",   // use the full Client ID from Liferay
 
@@ -98,7 +100,7 @@ export async function startLiferayLogin(returnPath = "/") {
  
   if (CONFIG.scope) params.set("scope", CONFIG.scope);
  
-  window.location.assign(`${CONFIG.baseUrl}/o/oauth2/authorize?${params}`);
+  await signInToLiferay(`${CONFIG.baseUrl}/o/oauth2/authorize?${params}`);
 
 }
  
