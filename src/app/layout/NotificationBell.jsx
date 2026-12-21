@@ -39,7 +39,7 @@ export default function NotificationBell({ notifications = [] }) {
       </button>
 
       {open && (
-        <div className="absolute -right-[6px] top-[calc(100%+18px)] z-50 w-[440px] rounded-2xl bg-white text-[#111827] shadow-[0_0_10px_rgba(47,99,232,0.35)]">
+        <div className="absolute right-0 top-[calc(100%+18px)] z-50 w-[min(440px,calc(100vw-24px))] max-w-[calc(100vw-24px)] rounded-2xl bg-white text-[#111827] shadow-[0_0_10px_rgba(47,99,232,0.35)] sm:-right-[6px] sm:w-[440px]">
           {/* arrow pointing to the bell */}
           <span className="absolute -top-[7px] right-[17px] h-4 w-4 rotate-45 bg-white" />
 

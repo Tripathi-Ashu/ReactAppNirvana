@@ -1,5 +1,3 @@
-import { gatewayFetch } from "../../../shared/api/gatewayClient";
-
 const DEFAULT_OVERVIEW_TOOLS = [
   {
     id: "market-intel",
@@ -16,15 +14,5 @@ const DEFAULT_OVERVIEW_TOOLS = [
 ];
 
 export async function getCustomerContentOverview() {
-  try {
-    // gatewayFetch adds the Spring Boot auth_token and the gateway base URL
-    const res = await gatewayFetch("/api/customer-content/overview", { method: "GET" });
-    const data = await res.json();
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data?.tools)) return data.tools;
-  } catch {
-    // Endpoint 404 ya unavailable hone par default tools array return karein
-  }
-
   return DEFAULT_OVERVIEW_TOOLS;
 }

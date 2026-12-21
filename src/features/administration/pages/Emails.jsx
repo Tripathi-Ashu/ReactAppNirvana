@@ -130,7 +130,7 @@ export default function Emails() {
               Message
             </label>
             <div className="mt-2 rounded-[6px] border border-slate-300">
-              <div className="flex h-[38px] items-center gap-[10px] border-b border-slate-300 px-[12px] text-[#64748b]">
+              <div className="flex min-h-[38px] flex-wrap items-center gap-2 border-b border-slate-300 px-[12px] py-2 text-[#64748b] sm:h-[38px] sm:flex-nowrap sm:gap-[10px] sm:py-0">
                 <button type="button" aria-label="Text color" className="flex items-center gap-1 text-[14px] font-bold">
                   A
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -178,7 +178,7 @@ export default function Emails() {
             </div>
           </div>
 
-          <div className="mt-[18px] flex items-center gap-[12px]">
+          <div className="mt-[18px] flex flex-wrap items-center gap-[12px]">
             <input ref={fileInputRef} type="file" multiple className="hidden" />
             <button
               type="button"

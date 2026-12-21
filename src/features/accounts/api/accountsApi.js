@@ -57,7 +57,14 @@ function normalizeAccountType(value) {
  
 function displayValue(value) {
 
-  return Array.isArray(value) ? value.join(", ") : value ?? "";
+  let text = Array.isArray(value) ? value.join(", ") : String(value ?? "");
+
+  // Collapse wrappers accumulated by older status updates to one bracket pair.
+  while (text.trim().startsWith("[[") && text.trim().endsWith("]]")) {
+    text = text.trim().slice(1, -1);
+  }
+
+  return text;
 
 }
  
@@ -359,19 +366,12 @@ export async function toggleAccountStatus(id) {
 
   const nextStatus = isActive ? "Inactive" : "Active";
 
-  const payload = {
-
-    ...toLiferayPayload(toFormValues(account)),
-
-    clientStatus: nextStatus,
-
-  };
-
   return requestClient(`/${encodeURIComponent(id)}`, {
 
     method: "PATCH",
 
-    body: JSON.stringify(payload),
+    // Only patch status so multi-select fields are not re-serialized on each toggle.
+    body: JSON.stringify({ clientStatus: nextStatus }),
 
   });
 

@@ -46,6 +46,31 @@ const userAdministrationItems = [
   },
 ];
 
+const mobileNavSections = [
+  {
+    label: "Workspace",
+    items: [
+      ...tabs.filter((tab) => !tab.menu),
+      { to: "/downloads", label: "Downloads" },
+    ],
+  },
+  {
+    label: "Marketing Management",
+    items: [
+      { to: "/marketing-management", label: "Overview" },
+      ...menuItems,
+    ],
+  },
+  {
+    label: "Administration",
+    items: [
+      { to: "/administration", label: "Overview" },
+      ...administrationItems,
+      ...userAdministrationItems,
+    ],
+  },
+];
+
 const tabClass = ({ isActive }) =>
   `flex h-[46px] items-center gap-2 whitespace-nowrap rounded-t-[10px] border-2 border-b-0 px-[13px] text-[16px] font-semibold ${
     isActive
@@ -56,6 +81,7 @@ const tabClass = ({ isActive }) =>
 export default function NavTabs() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [administrationOpen, setAdministrationOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { pathname } = useLocation();
 
@@ -75,8 +101,103 @@ export default function NavTabs() {
   );
 
   return (
-    <div className="flex items-end justify-between gap-4 pl-[26px] pr-[22px]">
-      <nav className="flex flex-wrap items-end" aria-label="Main navigation">
+    <>
+      <div className="relative flex items-center justify-between px-3 py-2 lg:hidden">
+        <button
+          type="button"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-main-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/40 px-3 text-sm font-semibold text-white"
+        >
+          <svg
+            aria-hidden="true"
+            className="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            {mobileMenuOpen ? (
+              <path d="m6 6 12 12M18 6 6 18" />
+            ) : (
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            )}
+          </svg>
+          Menu
+        </button>
+        <div className="flex h-10 items-center gap-6 rounded-lg bg-[#e1edfd] px-4 text-[#1d4ed8]">
+          <NavLink to="/downloads" aria-label="Downloads">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M8 3a10 10 0 1 0 8 0" />
+              <path d="M12 6v11m-4-4 4 4 4-4" />
+            </svg>
+          </NavLink>
+          <button type="button" aria-label="Help" className="cursor-pointer">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.500A9 9 0 1 1 21 12Z" />
+              <path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.5M12 16.500h.01" />
+            </svg>
+          </button>
+        </div>
+
+        <nav
+          id="mobile-main-navigation"
+          aria-label="Main navigation"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setMobileMenuOpen(false);
+          }}
+          className={`${mobileMenuOpen ? "block" : "hidden"} absolute left-0 right-0 top-full z-[70] max-h-[calc(100dvh-120px)] overflow-y-auto border-t border-blue-200 bg-white px-4 py-3 text-slate-800 shadow-xl`}
+        >
+            {mobileNavSections.map((section) => (
+              <section key={section.label} className="py-2">
+                <h2 className="mb-1 px-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {section.label}
+                </h2>
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                  {section.items.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `rounded-md px-3 py-2.5 text-sm font-medium ${
+                          isActive
+                            ? "bg-blue-50 text-blue-700"
+                            : "text-slate-700 hover:bg-slate-50"
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
+              </section>
+            ))}
+        </nav>
+      </div>
+
+    <div className="hidden items-end justify-between gap-4 pl-[26px] pr-[22px] lg:flex">
+      <nav className="flex min-w-0 flex-wrap items-end" aria-label="Main navigation">
 
         {tabs.map((tab) =>
           tab.menu === "administration" ? (
@@ -302,5 +423,6 @@ export default function NavTabs() {
 
       </div>
     </div>
+    </>
   );
 }

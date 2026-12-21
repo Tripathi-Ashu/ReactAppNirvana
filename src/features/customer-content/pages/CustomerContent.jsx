@@ -140,7 +140,7 @@ export default function CustomerContent() {
             <div className="grid gap-9 lg:grid-cols-2">
               {safeTools.map((tool) => tool.id === "market-intel"
                 ? <MarketIntelCard key={tool.id} description={tool.description} selectedClient={selectedClient} />
-                : <LeadProspectorCard key={tool.id} description={tool.description} />)}
+                : <LeadProspectorCard key={tool.id} description={tool.description} selectedClient={selectedClient} />)}
             </div>
           </div>
         </div>

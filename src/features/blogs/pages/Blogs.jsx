@@ -9,6 +9,7 @@ import { liferayFetch } from "../../../auth/liferayAuth";
 const API_URL = `${liferayObjectUrl("blogs")}/`;
 
 // Liferay page where authors create a blog (given by the Liferay team).
+// Used only as a fallback for the Edit button.
 const ADD_BLOG_URL = import.meta.env.VITE_BLOG_EDITOR_URL || "";
 
 // Liferay edit URL for one entry. Use {id} as the placeholder, e.g.
@@ -58,9 +59,6 @@ const mapBlog = (item) => ({
   author: item.author || "-",
 });
 
-const statusClass = (key) =>
-  key === "approved" ? "approved" : key === "pending" ? "pending" : "draft";
-
 // Page numbers to show: current page +/- 2.
 const visiblePages = (current, total) => {
   const start = Math.max(1, current - 2);
@@ -68,274 +66,16 @@ const visiblePages = (current, total) => {
   return Array.from({ length: end - start + 1 }, (_, i) => start + i);
 };
 
-const styles = `
-.blog-app, .blog-app * {
-  box-sizing: border-box;
-  font-family: "Inter", sans-serif;
-}
-.blog-app {
-  max-width: 1250px;
-  width: calc(100% - 32px);
-  margin: 0 auto;
-  padding: 0 0 40px;
-  background: #fff;
-  color: #181d27;
-}
-.blog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-.blog-header h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 26px;
-  color: #181d27;
-}
-.add-blog-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 8px;
-  border-bottom: 2px solid #f2c600;
-  background: #3064e8;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-  cursor: pointer;
-}
-.add-blog-btn:hover { background: #2555cc; }
-.plus-icon { font-size: 20px; line-height: 20px; font-weight: 400; }
-.blog-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin: 0 0 10px;
-}
-.entries-control {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  color: #59636f;
-  font-size: 16px;
-}
-.entries-control select {
-  width: 64px;
-  height: 26px;
-  margin: 0 10px;
-  padding: 4px 8px;
-  border: 1px solid #d1d5db;
-  border-radius: 4px;
-  background: #dbeafe;
-  color: #1e40af;
-  font-size: 16px;
-  cursor: pointer;
-}
-.blog-search {
-  width: 248px;
-  max-width: 100%;
-  height: 34px;
-  margin-left: 8px;
-  padding: 6px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  outline: none;
-  background: #fff;
-  color: #111827;
-  font-size: 16px;
-}
-.blog-search:focus {
-  border-color: #3064e8;
-  box-shadow: 0 0 0 2px rgba(48,100,232,.12);
-}
-.blog-search::placeholder { color: #9ca3af; }
-.blog-table-wrapper { width: 100%; overflow-x: auto; }
-.blog-table {
-  width: 100%;
-  min-width: 900px;
-  margin: 0;
-  border-collapse: collapse;
-  table-layout: auto;
-}
-.blog-table thead { background: #e0eeff; }
-.blog-table th {
-  padding: 8px 26px 8px 10px;
-  border-bottom: 1px solid #d4e2f4;
-  color: #181d27;
-  text-align: left;
-  white-space: nowrap;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 18px;
-}
-.sort-button {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.sort-button:hover, .sort-button:focus-visible { color: #3064e8; }
-.sort-button:focus-visible { outline: 2px solid #3064e8; outline-offset: 3px; }
-.plain-heading { display: block; }
-.blog-table th.actions-heading { cursor: default; }
-.sort-icon {
-  flex: 0 0 auto;
-  color: #b9ccec;
-  font-size: 16px;
-  line-height: 16px;
-}
-.sort-icon.active { color: #3064e8; }
-.blog-table td {
-  padding: 4px 10px;
-  color: #181d27;
-  white-space: nowrap;
-  font-size: 14px;
-  line-height: 17px;
-}
-.blog-table tbody tr:nth-child(odd) { background: #f7f8f9; }
-.blog-table tbody tr:nth-child(even) { background: #fff; }
-.blog-table tbody tr:hover { background: #deeaff; }
-.blog-table tbody.is-loading { opacity: .55; transition: opacity .15s; }
-.blog-title-cell { max-width: 360px; }
-.blog-title-cell span {
-  display: block;
-  max-width: 360px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: #181d27;
-  font-weight: 600;
-  line-height: 17px;
-}
-.blog-title-cell small {
-  display: block;
-  margin-top: 0;
-  color: #a1a7b3;
-  font-size: 12px;
-  line-height: 17px;
-}
-.status-badge {
-  display: inline-block;
-  margin: 2px 4px 2px 0;
-  padding: 2px 4px;
-  border: 1px solid;
-  border-radius: 2px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 10px;
-}
-.status-badge.approved { border-color: #5aca75; background: #fff; color: #287d3c; }
-.status-badge.pending { border-color: #d8aa5c; background: #fff; color: #a36a12; }
-.status-badge.draft { border-color: #aeb8c5; background: #fff; color: #657080; }
-.actions-cell { text-align: center; }
-.edit-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #181d27;
-  cursor: pointer;
-}
-.edit-btn:hover { color: #3064e8; }
-.no-data { padding: 48px 20px !important; color: #777; text-align: center; }
-.error-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-  padding: 10px 14px;
-  border: 1px solid #f1b5b5;
-  border-radius: 8px;
-  background: #fdf2f2;
-  color: #9b1c1c;
-  font-size: 14px;
-}
-.error-box button {
-  padding: 4px 12px;
-  border: 1px solid #9b1c1c;
-  border-radius: 6px;
-  background: #fff;
-  color: #9b1c1c;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.blog-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 6px;
-}
-.entries-info { padding-top: 12px; color: #475467; font-size: 14px; line-height: 16px; }
-.pagination {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.pagination li {
-  margin: 0 4px;
-  padding: 0 10px;
-  border-radius: 4px;
-  background: #dbdbdb;
-}
-.pagination li.current-page-item { background: transparent; }
-.pagination button {
-  display: block;
-  height: 45.33px;
-  padding: 10px 15px;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: #6b6c7e;
-  font-size: 16px;
-  line-height: 24px;
-  cursor: pointer;
-}
-.pagination button.current-page {
-  border-bottom: 3px solid #f0c500;
-  border-color: #3064e8;
-  border-bottom-color: #f0c500;
-  background: #3064e8;
-  color: #fff;
-  font-weight: 600;
-}
-.pagination button:disabled { opacity: .65; cursor: not-allowed; }
-.pagination button:not(:disabled):hover:not(.current-page) {
-  background: #c9d8f3;
-  color: #214fc9;
-}
-@media (max-width: 640px) {
-  .blog-toolbar { align-items: stretch; flex-direction: column; }
-  .entries-control { align-self: flex-start; }
-  .blog-search { width: 100%; }
-  .blog-footer { align-items: flex-start; flex-direction: column; }
-  .pagination { width: 100%; flex-wrap: wrap; }
-  .pagination li:first-child, .pagination li:last-child { flex: 1; }
-  .pagination li button { width: 100%; }
-}
-`;
+const TABLE_CELL_CLASSES =
+  "px-[10px] py-1 text-[#181d27] whitespace-nowrap text-sm leading-[17px]";
+const STATUS_CLASSES = {
+  approved: "border-[#5aca75] text-[#287d3c]",
+  pending: "border-[#d8aa5c] text-[#a36a12]",
+  draft: "border-[#aeb8c5] text-[#657080]",
+};
+const PAGINATION_BUTTON_CLASSES =
+  "block h-[45.33px] px-[15px] py-[10px] border-0 rounded bg-transparent text-[#6b6c7e] text-base leading-6 cursor-pointer disabled:opacity-[.65] disabled:cursor-not-allowed";
+const statusClass = (key) => STATUS_CLASSES[key] || STATUS_CLASSES.draft;
 
 /* ------------------------------------------------------------------ */
 /* Component                                                           */
@@ -442,27 +182,36 @@ export default function Blogs() {
   const sortIcon = (key) => {
     const active = sortConfig.key === key;
     return (
-      <span className={`sort-icon ${active ? "active" : ""}`}>
+      <span
+        className={`flex-none text-base leading-4 ${
+          active ? "text-[#3064e8]" : "text-[#b9ccec]"
+        }`}
+      >
         {active ? (sortConfig.direction === "asc" ? "↑" : "↓") : "↕"}
       </span>
     );
   };
 
   return (
-    <div className="blog-app">
-      <style>{styles}</style>
-
-      <div className="blog-header">
-        <h2>GovCon360 Blogs</h2>
-        <button className="add-blog-btn" type="button" onClick={() => openLiferayWithSso("blogs")}>
-          <span className="plus-icon">+</span> Add New Blog
+    <div className="mx-auto w-[calc(100%-32px)] max-w-[1250px] bg-white pb-10 text-[#181d27]">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <h2 className="m-0 text-xl font-bold leading-[26px] text-[#181d27]">
+          GovCon360 Blogs
+        </h2>
+        <button
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border-x-0 border-t-0 border-b-2 border-b-[#f2c600] bg-[#3064e8] px-5 py-3 text-base font-semibold leading-6 text-white hover:bg-[#2555cc]"
+          type="button"
+          onClick={() => openLiferayWithSso("blogs")}
+        >
+          <span className="text-xl leading-5 font-normal">+</span> Add New Blog
         </button>
       </div>
 
-      <div className="blog-toolbar">
-        <div className="entries-control">
+      <div className="mb-[10px] flex items-center justify-between gap-4 max-[640px]:flex-col max-[640px]:items-stretch">
+        <div className="flex items-center text-base text-[#59636f] max-[640px]:self-start">
           <span>Show</span>
           <select
+            className="mx-[10px] h-[26px] w-16 cursor-pointer rounded border border-[#d1d5db] bg-[#dbeafe] px-2 py-1 text-base text-[#1e40af]"
             value={pageSize}
             onChange={(event) => {
               setPageSize(Number(event.target.value));
@@ -479,7 +228,7 @@ export default function Blogs() {
 
         <input
           type="search"
-          className="blog-search"
+          className="ml-2 h-[34px] w-[248px] max-w-full rounded-lg border border-[#d1d5db] bg-white px-[14px] py-[6px] text-base text-[#111827] outline-none placeholder:text-[#9ca3af] focus:border-[#3064e8] focus:shadow-[0_0_0_2px_rgba(48,100,232,0.12)] max-[640px]:w-full"
           placeholder="Search articles..."
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -488,21 +237,31 @@ export default function Blogs() {
       </div>
 
       {error && (
-        <div className="error-box" role="alert">
+        <div
+          className="mb-[10px] flex items-center justify-between gap-3 rounded-lg border border-[#f1b5b5] bg-[#fdf2f2] px-[14px] py-[10px] text-sm text-[#9b1c1c]"
+          role="alert"
+        >
           <span>Could not load blogs: {error}</span>
-          <button type="button" onClick={reload}>Try again</button>
+          <button
+            className="cursor-pointer rounded-md border border-[#9b1c1c] bg-white px-3 py-1 text-[13px] font-semibold text-[#9b1c1c]"
+            type="button"
+            onClick={reload}
+          >
+            Try again
+          </button>
         </div>
       )}
 
-      <div className="blog-table-wrapper">
-        <table className="blog-table">
-          <thead>
+      <div className="w-full overflow-x-auto">
+        <table className="m-0 w-full min-w-[900px] table-auto border-collapse">
+          <thead className="bg-[#e0eeff]">
             <tr>
               {COLUMNS.map(([key, label]) => {
                 const sortable = Boolean(SORT_FIELDS[key]);
                 return (
                   <th
                     key={key}
+                    className="border-b border-[#d4e2f4] py-2 pl-[10px] pr-[26px] text-left text-sm font-bold leading-[18px] whitespace-nowrap text-[#181d27]"
                     aria-sort={
                       sortable && sortConfig.key === key
                         ? sortConfig.direction === "asc" ? "ascending" : "descending"
@@ -511,7 +270,7 @@ export default function Blogs() {
                   >
                     {sortable ? (
                       <button
-                        className="sort-button"
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 border-0 bg-transparent p-0 text-left font-[inherit] text-inherit hover:text-[#3064e8] focus-visible:text-[#3064e8] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#3064e8]"
                         type="button"
                         onClick={() => handleSort(key)}
                         aria-label={`Sort by ${label}${
@@ -523,40 +282,72 @@ export default function Blogs() {
                         {label} {sortIcon(key)}
                       </button>
                     ) : (
-                      <span className="plain-heading">{label}</span>
+                      <span className="block">{label}</span>
                     )}
                   </th>
                 );
               })}
-              <th className="actions-heading">Actions</th>
+              <th className="cursor-default border-b border-[#d4e2f4] py-2 pl-[10px] pr-[26px] text-left text-sm font-bold leading-[18px] whitespace-nowrap text-[#181d27]">
+                Actions
+              </th>
             </tr>
           </thead>
-          <tbody className={loading && blogs.length ? "is-loading" : ""}>
+          <tbody
+            className={
+              loading && blogs.length
+                ? "opacity-[.55] transition-opacity duration-150"
+                : ""
+            }
+          >
             {loading && !blogs.length ? (
-              <tr><td colSpan="6" className="no-data">Loading blogs...</td></tr>
+              <tr>
+                <td
+                  colSpan="6"
+                  className="px-5 py-12 text-center text-sm leading-[17px] whitespace-nowrap text-[#777]"
+                >
+                  Loading blogs...
+                </td>
+              </tr>
             ) : blogs.length ? (
               blogs.map((blog) => (
-                <tr key={blog.id}>
-                  <td className="blog-title-cell">
-                    <span>{blog.title}</span>
-                    <small>{blog.id}</small>
+                <tr
+                  key={blog.id}
+                  className="odd:bg-[#f7f8f9] even:bg-white hover:bg-[#deeaff]"
+                >
+                  <td className={`${TABLE_CELL_CLASSES} max-w-[360px]`}>
+                    <span className="block max-w-[360px] overflow-hidden text-ellipsis font-semibold leading-[17px] text-[#181d27]">
+                      {blog.title}
+                    </span>
+                    <small className="mt-0 block text-xs leading-[17px] text-[#a1a7b3]">
+                      {blog.id}
+                    </small>
                   </td>
-                  <td>{blog.type}</td>
-                  <td>
-                    <span className={`status-badge ${statusClass(blog.statusKey)}`}>
+                  <td className={TABLE_CELL_CLASSES}>
+                    {blog.type}
+                  </td>
+                  <td className={TABLE_CELL_CLASSES}>
+                    <span
+                      className={`my-[2px] mr-1 inline-block rounded-[2px] border bg-white px-1 py-[2px] text-[10px] font-semibold leading-[10px] ${
+                        statusClass(blog.statusKey)
+                      }`}
+                    >
                       {blog.status}
                     </span>
                   </td>
-                  <td>{formatDate(blog.modified)}</td>
-                  <td>{blog.author}</td>
-                  <td className="actions-cell">
+                  <td className={TABLE_CELL_CLASSES}>
+                    {formatDate(blog.modified)}
+                  </td>
+                  <td className={TABLE_CELL_CLASSES}>
+                    {blog.author}
+                  </td>
+                  <td className={`${TABLE_CELL_CLASSES} text-center`}>
                     <button
-                      className="edit-btn"
+                      className="inline-flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-[#181d27] hover:text-[#3064e8]"
                       title="Edit Blog"
                       aria-label={`Edit ${blog.title}`}
                       onClick={() => openEditBlog(blog)}
                     >
-                      <svg width="22" height="24" viewBox="0 0 24 24"
+                      <svg className="h-6 w-[22px]" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" strokeWidth="2"
                         strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
@@ -568,7 +359,10 @@ export default function Blogs() {
               ))
             ) : (
               <tr>
-                <td colSpan="6" className="no-data">
+                <td
+                  colSpan="6"
+                  className="px-5 py-12 text-center text-sm leading-[17px] whitespace-nowrap text-[#777]"
+                >
                   {error ? "Blogs could not be loaded." : "No blog articles found."}
                 </td>
               </tr>
@@ -577,20 +371,33 @@ export default function Blogs() {
         </table>
       </div>
 
-      <div className="blog-footer">
-        <div className="entries-info">
+      <div className="mt-[6px] flex flex-wrap items-center justify-between gap-4 max-[640px]:flex-col max-[640px]:items-start">
+        <div className="pt-3 text-sm leading-4 text-[#475467]">
           Showing {firstEntry} to {lastEntry} of {totalCount} entries
         </div>
-        <ul className="pagination">
-          <li>
-            <button disabled={safePage === 1} onClick={() => goToPage(safePage - 1)}>
+        <ul className="m-0 flex list-none items-center p-0 max-[640px]:w-full max-[640px]:flex-wrap">
+          <li className="mx-1 rounded bg-[#dbdbdb] px-[10px] py-0 max-[640px]:first:flex-1">
+            <button
+              className={`${PAGINATION_BUTTON_CLASSES} enabled:hover:bg-[#c9d8f3] enabled:hover:text-[#214fc9] max-[640px]:w-full`}
+              disabled={safePage === 1}
+              onClick={() => goToPage(safePage - 1)}
+            >
               Previous
             </button>
           </li>
           {visiblePages(safePage, totalPages).map((page) => (
-            <li key={page} className={safePage === page ? "current-page-item" : ""}>
+            <li
+              key={page}
+              className={`mx-1 rounded px-[10px] py-0 ${
+                safePage === page ? "bg-transparent" : "bg-[#dbdbdb]"
+              }`}
+            >
               <button
-                className={safePage === page ? "current-page" : ""}
+                className={`${PAGINATION_BUTTON_CLASSES} ${
+                  safePage === page
+                    ? "border-b-[3px] border-b-[#f0c500] bg-[#3064e8] font-semibold text-white"
+                    : "enabled:hover:bg-[#c9d8f3] enabled:hover:text-[#214fc9]"
+                }`}
                 aria-current={safePage === page ? "page" : undefined}
                 onClick={() => goToPage(page)}
               >
@@ -598,8 +405,12 @@ export default function Blogs() {
               </button>
             </li>
           ))}
-          <li>
-            <button disabled={safePage >= totalPages} onClick={() => goToPage(safePage + 1)}>
+          <li className="mx-1 rounded bg-[#dbdbdb] px-[10px] py-0 max-[640px]:last:flex-1">
+            <button
+              className={`${PAGINATION_BUTTON_CLASSES} enabled:hover:bg-[#c9d8f3] enabled:hover:text-[#214fc9] max-[640px]:w-full`}
+              disabled={safePage >= totalPages}
+              onClick={() => goToPage(safePage + 1)}
+            >
               Next
             </button>
           </li>

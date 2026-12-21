@@ -247,7 +247,7 @@ export default function FilterBuilder({
                   className="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-400 outline-none"
                 />
               ) : field.type === "range" ? (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <input
                     type="number"
                     placeholder="From"

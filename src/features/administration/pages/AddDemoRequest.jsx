@@ -44,7 +44,7 @@ export default function AddDemoRequest() {
       >
         <h1 className="mb-[22px] border-b border-slate-400 pb-[8px] text-[12px] font-bold uppercase tracking-[0.02em] text-[#173f73]">General</h1>
 
-        <div className="grid grid-cols-2 gap-x-[18px] gap-y-[16px]">
+        <div className="grid grid-cols-1 gap-x-[18px] gap-y-[16px] sm:grid-cols-2">
           <label className={labelClass}>
             First Name
             <input name="firstName" value={form.firstName} onChange={updateField} className={fieldClass} />
@@ -69,7 +69,7 @@ export default function AddDemoRequest() {
             Job Title
             <input name="jobTitle" value={form.jobTitle} onChange={updateField} className={fieldClass} />
           </label>
-          <label className={`${labelClass} col-span-2`}>
+          <label className={`${labelClass} col-span-1 sm:col-span-2`}>
             <span className="mb-[-5px] block">Demo Date</span>
             <input
               name="demoDate"
@@ -79,7 +79,7 @@ export default function AddDemoRequest() {
               className={`${fieldClass} max-w-[260px]`}
             />
           </label>
-          <label className={`${labelClass} col-span-2`}>
+          <label className={`${labelClass} col-span-1 sm:col-span-2`}>
             Message
             <textarea
               name="message"
@@ -128,7 +128,7 @@ export default function AddDemoRequest() {
         </button>
 
         {metadataOpen && (
-          <div className="mt-[16px] grid grid-cols-3 gap-[14px]">
+          <div className="mt-[16px] grid grid-cols-1 gap-[14px] sm:grid-cols-2">
             <label className={labelClass}>
               ID
               <input disabled className={`${fieldClass} bg-slate-50`} />

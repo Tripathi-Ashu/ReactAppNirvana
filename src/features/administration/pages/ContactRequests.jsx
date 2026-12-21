@@ -148,8 +148,8 @@ export default function ContactRequests() {
             </table>
           </div>
 
-          <div className="mt-[30px] flex items-center justify-between">
-            <div className="flex items-center gap-8 text-[15px] text-[#47658a]">
+          <div className="mt-[30px] flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-[#47658a] sm:gap-8">
               <button type="button" className="flex items-center gap-2 rounded px-1 py-1 font-semibold">
                 20 Items
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2.5">
@@ -158,7 +158,7 @@ export default function ContactRequests() {
               </button>
               <span>Showing 1 to {filteredRequests.length} of {filteredRequests.length} entries.</span>
             </div>
-            <div className="flex gap-2">
+            <div className="flex gap-2 self-end sm:self-auto">
               <button type="button" aria-label="Previous page" className="grid h-[48px] w-[78px] place-items-center rounded-[5px] border border-slate-200 text-[#aebbd0]">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 18-6-6 6-6" /></svg>
               </button>

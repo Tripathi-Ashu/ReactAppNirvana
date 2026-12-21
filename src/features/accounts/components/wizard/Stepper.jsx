@@ -5,7 +5,7 @@ export default function Stepper({ steps, current }) {
         <li key={step} className="min-w-0 flex-1 text-center">
           {/* Label: 12px, single line */}
           <span
-            className={`block whitespace-nowrap text-[12px] font-medium leading-5 transition-colors duration-300 ${
+            className={`max-[639px]:sr-only sm:not-sr-only sm:block sm:whitespace-nowrap text-[12px] font-medium leading-5 transition-colors duration-300 ${
               i === current ? "text-[#0066ff]" : "text-[#111827]"
             }`}
           >

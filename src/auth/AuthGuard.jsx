@@ -1,6 +1,10 @@
 import { useEffect, useReducer, useRef } from "react";
 import { useAuth } from "react-oidc-context";
-import { isLiferayHopInProgress, startLiferayHop } from "./liferaySession";
+import {
+  isLiferayHopInProgress,
+  startLiferayHop,
+  startLiferaySessionKeepAlive,
+} from "./liferaySession";
 
 function currentReturnPath() {
   return `${window.location.pathname}${window.location.search}${window.location.hash}`;
@@ -45,6 +49,11 @@ export function AuthGuard({ children }) {
       });
     }
   }, [hasValidToken]);
+
+   useEffect(() => {
+     if (!hasValidToken) return;
+     return startLiferaySessionKeepAlive();
+   }, [hasValidToken]);
 
   if (auth.isLoading || auth.activeNavigator) {
     return (

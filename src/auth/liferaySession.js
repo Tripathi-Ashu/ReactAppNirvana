@@ -14,7 +14,8 @@
 
 //      is no prompt: React -> Liferay -> Keycloak -> Liferay -> back to React.
 
-//   2. When the user opens a Liferay page and no session is believed to exist.
+//   2. Whenever the user opens a Liferay page, ensuring the browser has a fresh
+//      Liferay session even if its current JSESSIONID has expired.
 
 //
 
@@ -32,7 +33,7 @@ const HOP_KEY = "liferayHopState"; // sessionStorage: pending | running | done
 
 const HOP_AT_KEY = "liferayHopAt"; // sessionStorage: when the last hop started
 
-const FLAG_KEY = "liferaySsoStartedAt"; // localStorage: Liferay session believed alive
+const FLAG_KEY = "liferaySsoStartedAt"; // legacy localStorage marker, cleared on logout
  
 export const LIFERAY = {
 
@@ -46,12 +47,10 @@ export const LIFERAY = {
 
   oAuthClientEntryId: "38060",
  
-  // How long React assumes the Liferay session is alive after the last open.
+  sessionRefreshIntervalMs: 15 * 60 * 1000,
 
-  // Keep it BELOW Liferay's session timeout (default 30 minutes; check yours).
+  sessionRefreshPath: "/",
 
-  sessionWindowMs: 20 * 60 * 1000,
- 
   // Never start two hops closer together than this (loop guard).
 
   hopMinGapMs: 15 * 1000,
@@ -128,26 +127,55 @@ function safeRemove(storage, key) {
 
 }
  
-// ---------------------------------------------------------------- "session believed alive" flag
- 
-export function markLiferaySession() {
-
-  safeSet("localStorage", FLAG_KEY, String(Date.now()));
-
-}
- 
-export function liferaySessionLooksAlive() {
-
-  const startedAt = Number(safeGet("localStorage", FLAG_KEY));
-
-  return startedAt > 0 && Date.now() - startedAt < LIFERAY.sessionWindowMs;
-
-}
- 
 export function clearLiferaySsoFlag() {
 
   safeRemove("localStorage", FLAG_KEY);
 
+}
+
+export function startLiferaySessionKeepAlive() {
+  let lastRefreshAt = Date.now();
+  let refreshInProgress = false;
+
+  const refreshIfDue = async () => {
+    if (
+      refreshInProgress ||
+      Date.now() - lastRefreshAt < LIFERAY.sessionRefreshIntervalMs
+    ) {
+      return;
+    }
+
+    refreshInProgress = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+
+    try {
+      await fetch(toLiferayUrl(LIFERAY.sessionRefreshPath), {
+        method: "GET",
+        mode: "no-cors",
+        credentials: "include",
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      lastRefreshAt = Date.now();
+    } catch (error) {
+      console.error("Liferay session keepalive request failed.", error);
+    } finally {
+      clearTimeout(timeout);
+      refreshInProgress = false;
+    }
+  };
+
+  const interval = setInterval(
+    refreshIfDue,
+    LIFERAY.sessionRefreshIntervalMs
+  );
+  document.addEventListener("visibilitychange", refreshIfDue);
+
+  return () => {
+    clearInterval(interval);
+    document.removeEventListener("visibilitychange", refreshIfDue);
+  };
 }
  
 // ---------------------------------------------------------------- sign in / sign out
@@ -251,8 +279,6 @@ function submitSignInForm(landingUrl) {
 export async function signInToLiferay(landingUrl) {
 
   await endLiferaySession();
-
-  markLiferaySession();
 
   submitSignInForm(landingUrl);
 

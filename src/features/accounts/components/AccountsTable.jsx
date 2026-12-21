@@ -37,7 +37,7 @@ export default function AccountsTable({ rows, onDelete, onToggle }) {
   };
 
   return (
-    <div className="h-[540px] min-h-[160px] overflow-auto border border-gray-200 border-b-gray-400 bg-white">
+    <div className="h-[min(540px,65vh)] min-h-[160px] max-w-full overflow-auto border border-gray-200 border-b-gray-400 bg-white sm:h-[540px]">
       <table className="w-full min-w-[1381px] table-fixed border-collapse text-left text-[14px] text-[#111827]">
         <colgroup>
           {columns.map((c) => <col key={c.label} style={{ width: c.width }} />)}

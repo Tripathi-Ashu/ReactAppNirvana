@@ -1,12 +1,23 @@
+import { Link } from "react-router";
+
 const prospectingTools = [
-  "Lead Workspace",
-  "Find & Nurture",
-  "Procurement Notices",
-  "SAM.GOV Leads",
-  "Re-Competes",
+  { label: "Lead Workspace", slug: "lead-workspace" },
+  { label: "Find & Nurture", slug: "find-and-nurture" },
+  { label: "Procurement Notices", slug: "procurement-notices" },
+  { label: "SAM.GOV Leads", slug: "sam.gov-leads" },
+  { label: "Re-Competes", slug: "recompetes" },
 ];
- 
-export default function LeadProspectorCard({ description }) {
+
+export default function LeadProspectorCard({ description, selectedClient }) {
+  const clientCode =
+    selectedClient?.accountExternalReferenceCode ||
+    selectedClient?.externalReferenceCode ||
+    selectedClient?.id ||
+    "";
+  const query = clientCode
+    ? `?accountExternalReferenceCode=${encodeURIComponent(clientCode)}`
+    : "";
+
   return (
     <article className="mb-0 h-full rounded-xl border border-[#DEE2E6] bg-white shadow-none">
       <div className="px-6 py-4">
@@ -21,16 +32,16 @@ export default function LeadProspectorCard({ description }) {
         </div>
         <ul className="mt-5 rounded-xl border border-[#DEE2E6] px-6 py-4">
           {prospectingTools.map((item) => (
-            <li key={item} className="m-0 px-0 py-1 text-sm font-medium leading-5 text-slate-900">
-              <a
-                href=""
+            <li key={item.slug} className="m-0 px-0 py-1 text-sm font-medium leading-5 text-slate-900">
+              <Link
+                to={`/${item.slug}${query}`}
                 className="group flex w-full items-center gap-2 text-inherit no-underline transition-colors hover:text-[#3064E8] focus-visible:text-[#3064E8] focus-visible:outline-none"
               >
-                {item}
+                {item.label}
                 <span className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
                   <ArrowIcon />
                 </span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -38,7 +49,7 @@ export default function LeadProspectorCard({ description }) {
     </article>
   );
 }
- 
+
 function ArrowIcon() {
   return (
     <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 20 20" fill="none">
@@ -46,7 +57,7 @@ function ArrowIcon() {
     </svg>
   );
 }
- 
+
 function TargetIcon() {
   return (
     <svg aria-hidden="true" className="h-7 w-7" viewBox="0 0 28 28" fill="none">
@@ -56,5 +67,3 @@ function TargetIcon() {
     </svg>
   );
 }
- 
- 

@@ -7,7 +7,7 @@ export default function GeneralInformation() {
   return (
     <>
       <TextField name="uei" label="UEI" required placeholder="Enter Your organization UEI" />
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Switch label="Account Type" required off="B2C" on="B2B" checked={values.accountType === "B2B"}
           onChange={(v) => setFieldValue("accountType", v ? "B2B" : "B2C")} />
         <Switch label="Enterprise" off="NO" on="YES" checked={values.enterprise}

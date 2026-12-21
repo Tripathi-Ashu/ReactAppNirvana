@@ -39,7 +39,7 @@ export default function AddAffiliateRequest() {
       >
         <h1 className="mb-[22px] text-[14px] font-bold uppercase tracking-[0.02em] text-[#1f3554]">General</h1>
 
-        <div className="grid grid-cols-2 gap-x-[22px] gap-y-[18px]">
+        <div className="grid grid-cols-1 gap-x-[22px] gap-y-[18px] sm:grid-cols-2">
           <label className="text-[12px] font-medium text-[#173f73]">
             First Name
             <input name="firstName" value={form.firstName} onChange={updateField} className={fieldClass} />
@@ -94,7 +94,7 @@ export default function AddAffiliateRequest() {
         </button>
 
         {metadataOpen && (
-          <div className="mt-[18px] grid grid-cols-3 gap-[20px]">
+          <div className="mt-[18px] grid grid-cols-1 gap-[20px] sm:grid-cols-2">
             <label className="text-[12px] font-medium text-[#173f73]">
               ID
               <input disabled className={`${fieldClass} bg-slate-50`} />

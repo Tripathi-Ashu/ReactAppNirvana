@@ -40,17 +40,17 @@ export default function AccountsList() {
   };
 
   return (
-    <div className="px-[30px] pb-6 pt-3">
-      <div className="mb-3 flex items-start justify-between">
+    <div className="px-3 pb-6 pt-3 sm:px-[30px]">
+      <div className="mb-3 flex flex-col items-start justify-between gap-3 sm:flex-row">
         <AccountTypeSwitch value={type} onChange={(t) => { setParams({ type: t }); setPage(1); }} />
         <Link to={`/accounts/new?type=${type}`}
-          className="flex h-[41px] w-[160px] items-center justify-center gap-2 rounded-lg border border-gray-300 text-[14px] font-semibold text-gray-700 shadow-md">
+          className="flex h-[41px] w-full items-center justify-center gap-2 rounded-lg border border-gray-300 text-[14px] font-semibold text-gray-700 shadow-md sm:w-[160px]">
           <span className="text-[22px] font-normal">+</span> Add New Client
         </Link>
       </div>
 
-      <div className="bg-[#fafafa] px-[30px]">
-        <div className="flex h-10 items-center justify-between text-[14px] text-gray-600">
+      <div className="bg-[#fafafa] px-3 sm:px-[30px]">
+        <div className="flex min-h-10 flex-col items-start justify-between gap-2 py-2 text-[14px] text-gray-600 sm:h-10 sm:flex-row sm:items-center sm:py-0">
           <span>Showing {from} to {to} of {total} entries</span>
           <Pagination page={current} totalPages={totalPages} onChange={setPage} />
         </div>
@@ -67,7 +67,7 @@ export default function AccountsList() {
           />
         )}
 
-        <div className="grid h-10 grid-cols-3 items-center text-[14px] text-gray-700">
+        <div className="grid grid-cols-1 items-start gap-3 py-3 text-[14px] text-gray-700 sm:h-10 sm:grid-cols-3 sm:items-center sm:gap-0 sm:py-0">
           <label className="flex items-center gap-1">
             Show:
             <select className={box} value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}>
@@ -75,12 +75,12 @@ export default function AccountsList() {
             </select>
             Entries
           </label>
-          <form onSubmit={jump} className="flex items-center justify-center">
+          <form onSubmit={jump} className="flex items-center justify-start sm:justify-center">
             <span className="mr-1">Jump To:</span>
             <input key={current} name="page" defaultValue={current} className={`${box} w-[50px] rounded-r-none`} />
             <button type="submit" className={`${box} cursor-pointer rounded-l-none border-l-0`}>Go »</button>
           </form>
-          <div className="justify-self-end">
+          <div className="justify-self-start sm:justify-self-end">
             <Pagination page={current} totalPages={totalPages} onChange={setPage} />
           </div>
         </div>
