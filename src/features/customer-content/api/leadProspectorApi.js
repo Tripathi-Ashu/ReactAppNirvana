@@ -2,8 +2,10 @@ import {
   mapLead,
   mapLeadResponse,
 } from "../utils/leadProspectorMapper";
- 
-const API_URL = "/lead-api/leadworkspaceitems";
+import { liferayFetch } from "../../../auth/liferayAuth";
+import { liferayObjectUrl } from "../../../shared/api/liferayApi";
+
+const API_URL = liferayObjectUrl("leadworkspaceitems");
  
 // Convert React status into Liferay status
 const LIFERAY_STATUS_MAP = {
@@ -29,27 +31,16 @@ function validateLeadId(leadId) {
  
 // Common API request function
 async function request(url, options = {}) {
-  const response = await fetch(url, {
+  return liferayFetch(url, {
     ...options,
- 
     headers: {
       Accept: "application/json",
- 
       ...(options.body
         ? { "Content-Type": "application/json" }
         : {}),
- 
       ...options.headers,
     },
   });
- 
-  if (!response.ok) {
-    throw new Error(
-      `Liferay API request failed (${response.status}).`
-    );
-  }
- 
-  return response.json();
 }
  
 // Common PATCH function
