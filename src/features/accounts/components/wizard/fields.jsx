@@ -62,7 +62,11 @@ export function SelectField({ name, label, required, options, placeholder = "Sta
           className={`${inputClass} appearance-none pr-10 ${disabled ? "cursor-not-allowed bg-gray-100 text-gray-500" : "bg-white text-gray-600"}`}
         >
           <option value="">{placeholder}</option>
-          {options.map((option) => <option key={option} value={option}>{option}</option>)}
+          {options.map((option) => {
+            const value = typeof option === "string" ? option : option.value;
+            const label = typeof option === "string" ? option : option.label;
+            return <option key={value} value={value}>{label}</option>;
+          })}
         </select>
         <svg aria-hidden="true" viewBox="0 0 20 20" className={`pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 ${disabled ? "text-gray-400" : "text-gray-500"}`} fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m5 7 5 5 5-5" /></svg>
       </span>

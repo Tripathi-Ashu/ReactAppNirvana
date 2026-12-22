@@ -1,46 +1,7 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useMemo, useState } from "react";
 import RequestActionsMenu from "../components/RequestActionsMenu";
 import useRequestActions from "../hooks/useRequestActions";
-
-const affiliateRequests = [
-  {
-    id: 1,
-    firstName: "qqq",
-    lastName: "sad",
-    email: "xscd@gamil.com",
-    company: "a",
-    status: "Pending",
-    createDate: "Nov 23, 2026, 10:44 AM",
-  },
-  {
-    id: 2,
-    firstName: "dfsdf",
-    lastName: "sdfsaf",
-    email: "sdf@dsfdg.fd g",
-    company: "dfsd",
-    status: "Pending",
-    createDate: "Nov 5, 2026, 5:02 PM",
-  },
-  {
-    id: 3,
-    firstName: "Vaibhavi",
-    lastName: "Kuhite",
-    email: "vaibhavikuhite@gmail.com",
-    company: "sds",
-    status: "Pending",
-    createDate: "Jul 15, 2026, 7:17 PM",
-  },
-  {
-    id: 4,
-    firstName: "Test",
-    lastName: "Vaibhavi",
-    email: "testvaibhavi@test.com",
-    company: "Test",
-    status: "Pending",
-    createDate: "Jul 15, 2026, 4:06 PM",
-  },
-];
+import { getAffiliateRequests } from "../api/affiliateRequestsApi";
 
 function SortIcon() {
   return (
@@ -54,8 +15,29 @@ function SortIcon() {
 
 export default function AffiliateRequests() {
   const [query, setQuery] = useState("");
-  const { requests, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
-    useRequestActions("affiliate", affiliateRequests);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const { requests, setRequests, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
+    useRequestActions("affiliate", []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    getAffiliateRequests({ signal: controller.signal })
+      .then((items) => {
+        setRequests(items);
+        setLoadError("");
+      })
+      .catch((error) => {
+        if (controller.signal.aborted) return;
+        setLoadError(error.message || "Could not load Affiliate Requests from Liferay.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [setRequests]);
 
   const filteredRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -90,11 +72,6 @@ export default function AffiliateRequests() {
               <path d="m16 16 4 4" />
             </svg>
           </label>
-          <Link to="/administration/affiliate-requests/add-affiliate-request" aria-label="Add affiliate request" className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[6px] bg-[#2463eb] text-white shadow-sm hover:bg-[#1d4ed8]">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </Link>
         </div>
       </div>
 
@@ -114,7 +91,16 @@ export default function AffiliateRequests() {
                 </tr>
               </thead>
               <tbody className="text-[16px] text-[#2e4767]">
-                {filteredRequests.map((request) => (
+                {isLoading && (
+                  <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">Loading Affiliate Requests...</td></tr>
+                )}
+                {!isLoading && loadError && (
+                  <tr><td colSpan={7} role="alert" className="px-4 py-8 text-center text-red-600">{loadError}</td></tr>
+                )}
+                {!isLoading && !loadError && filteredRequests.length === 0 && (
+                  <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No Affiliate Requests found.</td></tr>
+                )}
+                {!isLoading && !loadError && filteredRequests.map((request) => (
                   <tr key={request.id} className="h-[34px] border-b border-slate-200 last:border-b-0">
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.firstName}</td>
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.lastName}</td>

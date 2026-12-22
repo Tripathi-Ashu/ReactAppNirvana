@@ -45,7 +45,7 @@ export const LIFERAY = {
 
   // Your dropdown had two entries named "Client to Keycloak" (38060, 38545).
 
-  oAuthClientEntryId: "38060",
+  oAuthClientEntryId: import.meta.env.VITE_LIFERAY_OAUTH_CLIENT_ENTRY_ID || "38060",
  
   sessionRefreshIntervalMs: 15 * 60 * 1000,
 

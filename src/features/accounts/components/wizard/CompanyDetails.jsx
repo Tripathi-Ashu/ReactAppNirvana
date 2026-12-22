@@ -3,7 +3,10 @@ import { SearchSelect, SelectField, TextField, WebsiteField } from "./fields";
 import naicsOptions from "../../data/naicsOptions.json";
 import sicOptions from "../../data/sicOptions.json";
 
-const countries = countryCodes;
+const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
+const countries = countryCodes
+  .map((code) => ({ value: code, label: countryNames.of(code) || code }))
+  .sort((a, b) => a.label.localeCompare(b.label));
 const states = [
   "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "District of Columbia", "Florida", "Georgia",
   "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts",

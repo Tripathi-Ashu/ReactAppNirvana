@@ -349,13 +349,22 @@ export default function NavTabs() {
                         </NavLink>
 
                         <div className="invisible absolute left-full top-0 z-[60] w-[230px] opacity-0 transition-opacity group-hover/resource:visible group-hover/resource:opacity-100 group-focus-within/resource:visible group-focus-within/resource:opacity-100">
-                          <NavLink
-                            to="/blogs"
-                            onClick={() => setMenuOpen(false)}
-                            className="flex h-[42px] items-center rounded-r-lg border border-slate-200 bg-white px-4 py-3 text-[14px] font-semibold leading-[16px] text-slate-800 shadow-lg hover:text-[#3064e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#3064e8]"
-                          >
-                            Blogs
-                          </NavLink>
+                          <div className="overflow-hidden rounded-r-lg border border-slate-200 bg-white shadow-lg">
+                            <NavLink
+                              to="/blogs"
+                              onClick={() => setMenuOpen(false)}
+                              className="flex h-[42px] items-center border-b border-slate-200 px-4 py-3 text-[14px] font-semibold leading-[16px] text-slate-800 hover:text-[#3064e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#3064e8]"
+                            >
+                              Blogs
+                            </NavLink>
+                            <NavLink
+                              to="/web-content"
+                              onClick={() => setMenuOpen(false)}
+                              className="flex h-[42px] items-center px-4 py-3 text-[14px] font-semibold leading-[16px] text-slate-800 hover:text-[#3064e8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#3064e8]"
+                            >
+                              Web Content
+                            </NavLink>
+                          </div>
                         </div>
                       </div>
                     ) : (

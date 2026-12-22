@@ -1,25 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
 import RequestActionsMenu from "../components/RequestActionsMenu";
-import useRequestActions from "../hooks/useRequestActions";
-
-const feedbackRequests = [
-  {
-    id: "535043",
-    firstName: "Jeff",
-    lastName: "Verkon",
-    email: "shubham.arora@thenirvanalab.com",
-    company: "ASPONTE TECHNOLOGY INC",
-    phone: "",
-    message: "Testing user Feedback",
-    status: "Pending",
-    createDate: "Nov 16, 2026, 5:46 PM",
-    externalReferenceCode: "1ed6ff45-3711-7725-bfce-52e5c61748b2",
-    siteId: "136788",
-    instanceId: "10079834116599",
-    modifiedDate: "11/16/2026",
-  },
-];
+import useLiferayRequestList from "../hooks/useLiferayRequestList";
 
 function SortIcon() {
   return (
@@ -33,8 +14,8 @@ function SortIcon() {
 
 export default function UserFeedbackRequests() {
   const [query, setQuery] = useState("");
-  const { requests, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
-    useRequestActions("user-feedback", feedbackRequests);
+  const { requests, isLoading, loadError, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
+    useLiferayRequestList("user-feedback");
 
   const filteredRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -71,15 +52,6 @@ export default function UserFeedbackRequests() {
             />
             <svg className="absolute right-[24px] top-1/2 -translate-y-1/2 text-[#587696]" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
           </label>
-          <Link
-            to="/administration/user-feedback-requests/add-user-feedback-request"
-            aria-label="Add user feedback request"
-            className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[6px] bg-[#2463eb] text-white shadow-sm hover:bg-[#1d4ed8]"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </Link>
         </div>
       </div>
 
@@ -104,7 +76,10 @@ export default function UserFeedbackRequests() {
                 </tr>
               </thead>
               <tbody className="text-[16px] text-[#2e4767]">
-                {filteredRequests.map((request) => (
+                {isLoading && <tr><td colSpan={12} className="px-4 py-8 text-center text-slate-500">Loading User Feedback Requests...</td></tr>}
+                {!isLoading && loadError && <tr><td colSpan={12} role="alert" className="px-4 py-8 text-center text-red-600">{loadError}</td></tr>}
+                {!isLoading && !loadError && filteredRequests.length === 0 && <tr><td colSpan={12} className="px-4 py-8 text-center text-slate-500">No User Feedback Requests found.</td></tr>}
+                {!isLoading && !loadError && filteredRequests.map((request) => (
                   <tr key={request.id} className="h-[34px] border-b border-slate-200 last:border-b-0">
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle underline">{request.id}</td>
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.firstName}</td>

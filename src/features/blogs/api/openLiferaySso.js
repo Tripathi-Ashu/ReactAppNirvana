@@ -16,7 +16,8 @@ import {
 // Optional friendly names for pages you open often.
 export const LIFERAY_PAGES = {
   blogs: "/web/govcon360/blogs-page",
-  // reports: "/web/govcon360/reports-page",
+  webContentNew:
+    "/group/govcon360/~/control_panel/manage?p_p_id=com_liferay_journal_web_portlet_JournalPortlet&p_p_lifecycle=0&p_p_state=maximized&_com_liferay_journal_web_portlet_JournalPortlet_mvcRenderCommandName=%2Fjournal%2Fedit_article&_com_liferay_journal_web_portlet_JournalPortlet_redirect=https%3A%2F%2Fapp.react.local.com%2Fweb-content&_com_liferay_journal_web_portlet_JournalPortlet_backURL=https%3A%2F%2Fapp.react.local.com%2Fweb-content&_com_liferay_journal_web_portlet_JournalPortlet_backURLTitle=Back+to+app&_com_liferay_journal_web_portlet_JournalPortlet_ddmStructureId=41941&_com_liferay_journal_web_portlet_JournalPortlet_folderId=0&_com_liferay_journal_web_portlet_JournalPortlet_groupId=34208&_com_liferay_journal_web_portlet_JournalPortlet_showSelectFolder=false",
 };
 
 export { clearLiferaySsoFlag };

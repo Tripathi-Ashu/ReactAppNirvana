@@ -1,55 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
 import RequestActionsMenu from "../components/RequestActionsMenu";
-import useRequestActions from "../hooks/useRequestActions";
-
-const contactRequests = [
-  {
-    id: 1,
-    firstName: "Colin",
-    lastName: "Simon",
-    email: "colin.simon@thenirvanala...",
-    company: "Inonde LLC",
-    status: "Pending",
-    createDate: "Oct 27, 2026, 1:40 PM",
-  },
-  {
-    id: 2,
-    firstName: "Portal",
-    lastName: "Admin",
-    email: "portal.admin2@thenirvan...",
-    company: "",
-    status: "Pending",
-    createDate: "Sep 21, 2026, 5:03 PM",
-  },
-  {
-    id: 3,
-    firstName: "Vaibhavi",
-    lastName: "Kuhite",
-    email: "vaibhavi.kuhite@thenirva...",
-    company: "Nirvana Lab",
-    status: "Pending",
-    createDate: "Sep 2, 2026, 3:25 PM",
-  },
-  {
-    id: 4,
-    firstName: "mukta",
-    lastName: "chitnis",
-    email: "muktarajeshchitnis@gmail...",
-    company: "",
-    status: "Pending",
-    createDate: "Aug 24, 2026, 8:01 PM",
-  },
-  {
-    id: 5,
-    firstName: "mukta",
-    lastName: "chitnis",
-    email: "muktarajeshchitnis@gmail...",
-    company: "",
-    status: "Pending",
-    createDate: "Aug 24, 2026, 7:55 PM",
-  },
-];
+import useLiferayRequestList from "../hooks/useLiferayRequestList";
 
 function SortIcon() {
   return (
@@ -63,8 +14,8 @@ function SortIcon() {
 
 export default function ContactRequests() {
   const [query, setQuery] = useState("");
-  const { requests, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
-    useRequestActions("contact", contactRequests);
+  const { requests, isLoading, loadError, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
+    useLiferayRequestList("contact");
 
   const filteredRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -96,15 +47,6 @@ export default function ContactRequests() {
             />
             <svg className="absolute right-[24px] top-1/2 -translate-y-1/2 text-[#587696]" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
           </label>
-          <Link
-            to="/administration/contact-requests/add-contact-request"
-            aria-label="Add contact request"
-            className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[6px] bg-[#2463eb] text-white shadow-sm hover:bg-[#1d4ed8]"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </Link>
         </div>
       </div>
 
@@ -124,7 +66,10 @@ export default function ContactRequests() {
                 </tr>
               </thead>
               <tbody className="text-[16px] text-[#2e4767]">
-                {filteredRequests.map((request) => (
+                {isLoading && <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">Loading Contact Requests...</td></tr>}
+                {!isLoading && loadError && <tr><td colSpan={7} role="alert" className="px-4 py-8 text-center text-red-600">{loadError}</td></tr>}
+                {!isLoading && !loadError && filteredRequests.length === 0 && <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No Contact Requests found.</td></tr>}
+                {!isLoading && !loadError && filteredRequests.map((request) => (
                   <tr key={request.id} className="h-[34px] border-b border-slate-200 last:border-b-0">
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.firstName}</td>
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.lastName}</td>

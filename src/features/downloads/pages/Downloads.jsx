@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
+import { getDownloads, deleteDownload, downloadFile } from '../api/downloadsApi';
 
 // Lightweight inline SVG icon components (no external icon library needed)
 const Icons = {
@@ -82,80 +83,6 @@ const Icons = {
   ),
 };
 
-const CLIENTS = [
-  'Asponte Technology Inc',
-  'Inonde LLC',
-  'Nirvana Lab Inc'
-];
-
-const INITIAL_EXPORTS = {
-  'Asponte Technology Inc': {
-    inProgress: [],
-    completed: [
-      {
-        id: 'exp-1',
-        fileName: 'agenciesList_export_20261015.xlsx',
-        displayName: 'agenciesList_exp...',
-        extension: 'XLSX',
-        size: '34 KB',
-        sourceModule: 'agenciesList',
-        exportedBy: 'Portal Admin',
-        exportedOn: 'Oct 15, 2026, 09:41 AM',
-        displayDate: 'Oct 15, 2026, 09:41 ...',
-        records: 100
-      }
-    ]
-  },
-  'Inonde LLC': {
-    inProgress: [
-      {
-        id: 'exp-201',
-        fileName: 'contracts_summary_20261208.xlsx',
-        displayName: 'contracts_summar...',
-        extension: 'XLSX',
-        size: '128 KB',
-        sourceModule: 'contractsList',
-        exportedBy: 'Portal Admin',
-        exportedOn: 'Dec 08, 2026, 03:30 PM',
-        displayDate: 'Dec 08, 2026, 03:30 ...',
-        records: 450,
-        progress: 68
-      }
-    ],
-    completed: [
-      {
-        id: 'exp-202',
-        fileName: 'vendors_directory_20261120.xlsx',
-        displayName: 'vendors_director...',
-        extension: 'XLSX',
-        size: '92 KB',
-        sourceModule: 'vendorsList',
-        exportedBy: 'Sarah Jenkins',
-        exportedOn: 'Nov 20, 2026, 02:15 PM',
-        displayDate: 'Nov 20, 2026, 02:15 ...',
-        records: 312
-      }
-    ]
-  },
-  'Nirvana Lab Inc': {
-    inProgress: [],
-    completed: [
-      {
-        id: 'exp-301',
-        fileName: 'opportunities_q4_20261201.csv',
-        displayName: 'opportunities_q4...',
-        extension: 'CSV',
-        size: '215 KB',
-        sourceModule: 'opportunities',
-        exportedBy: 'Portal Admin',
-        exportedOn: 'Dec 01, 2026, 11:10 AM',
-        displayDate: 'Dec 01, 2026, 11:10 ...',
-        records: 840
-      }
-    ]
-  }
-};
-
 const EmptyResultsIllustration = () => (
   <svg
     width="136"
@@ -219,7 +146,9 @@ export default function App() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useState('inProgress');
-  const [exportsData, setExportsData] = useState(INITIAL_EXPORTS);
+  const [downloads, setDownloads] = useState([]);
+  const [loadError, setLoadError] = useState('');
+  const [loading, setLoading] = useState(true);
 
   const [pageSize, setPageSize] = useState(20);
   const [currentPage, setCurrentPage] = useState(1);
@@ -261,11 +190,21 @@ export default function App() {
     setTimeout(() => setToast(null), 3000);
   };
 
+  const clients = useMemo(() => [...new Set(downloads.map((item) => item.client).filter(Boolean))], [downloads]);
   const filteredClients = useMemo(() => {
     const query = clientSearch.trim().toLowerCase();
-    if (!query || query === selectedClient.toLowerCase()) return CLIENTS;
-    return CLIENTS.filter((c) => c.toLowerCase().includes(query));
-  }, [clientSearch, selectedClient]);
+    if (!query || query === selectedClient.toLowerCase()) return clients;
+    return clients.filter((client) => client.toLowerCase().includes(query));
+  }, [clientSearch, selectedClient, clients]);
+
+  useEffect(() => {
+    let active = true;
+    getDownloads()
+      .then((items) => { if (active) setDownloads(items); })
+      .catch((error) => { if (active) setLoadError(error.message || 'Could not load downloads from Liferay.'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
   const handleSelectClient = (client) => {
     setSelectedClient(client);
@@ -284,10 +223,10 @@ export default function App() {
     setActiveFilterRowId(null);
   };
 
-  const currentRows = useMemo(() => {
-    if (!selectedClient || !exportsData[selectedClient]) return [];
-    return exportsData[selectedClient][activeTab] || [];
-  }, [selectedClient, exportsData, activeTab]);
+  const currentRows = useMemo(
+    () => downloads.filter((item) => item.client === selectedClient && item.status === activeTab),
+    [downloads, selectedClient, activeTab]
+  );
 
   const totalEntries = currentRows.length;
   const totalPages = Math.max(1, Math.ceil(totalEntries / pageSize));
@@ -314,45 +253,28 @@ export default function App() {
     }
   };
 
-  const handleDownload = (item) => {
-    const csvContent = [
-      ['Record ID', 'Source Module', 'Client', 'Exported By', 'Exported On'].join(','),
-      ...Array.from({ length: Math.min(item.records, 15) }, (_, idx) =>
-        [
-          idx + 1,
-          item.sourceModule,
-          `"${selectedClient}"`,
-          `"${item.exportedBy}"`,
-          `"${item.exportedOn}"`
-        ].join(',')
-      )
-    ].join('\n');
-
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', item.fileName);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    showToast(`Downloading ${item.fileName}`);
+  const handleDownload = async (item) => {
+    try {
+      const url = await downloadFile(item);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = item.fileName;
+      link.click();
+      showToast(`Downloading ${item.fileName}`);
+    } catch (error) {
+      showToast(error.message || 'Download failed.', 'info');
+    }
   };
 
-  const confirmDelete = () => {
-    if (!deleteTarget || !selectedClient) return;
-    setExportsData((prev) => ({
-      ...prev,
-      [selectedClient]: {
-        ...prev[selectedClient],
-        [activeTab]: prev[selectedClient][activeTab].filter(
-          (row) => row.id !== deleteTarget.id
-        )
-      }
-    }));
-    showToast(`Deleted ${deleteTarget.fileName}`, 'info');
+  const confirmDelete = async () => {
+    if (!deleteTarget) return;
+    try {
+      await deleteDownload(deleteTarget.id);
+      setDownloads((items) => items.filter((item) => item.id !== deleteTarget.id));
+      showToast(`Deleted ${deleteTarget.fileName}`, 'info');
+    } catch (error) {
+      showToast(error.message || 'Delete failed.', 'info');
+    }
     setDeleteTarget(null);
   };
 
@@ -529,6 +451,9 @@ export default function App() {
           )}
         </div>
       </div>
+
+      {loadError && <div role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{loadError}</div>}
+      {loading && <div role="status" className="mt-4 text-sm text-[#667085]">Loading downloads from Liferay…</div>}
 
       {/* Initial State vs Client Selected */}
       {!selectedClient ? (

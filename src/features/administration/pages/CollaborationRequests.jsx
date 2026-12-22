@@ -1,34 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
 import RequestActionsMenu from "../components/RequestActionsMenu";
-import useRequestActions from "../hooks/useRequestActions";
-
-const collaborationRequests = [
-  {
-    id: 1,
-    firstName: "gas sv",
-    lastName: "Asd ww",
-    email: "asd@gmail.com",
-    status: "Pending",
-    createDate: "Nov 23, 2026, 11:55 AM",
-  },
-  {
-    id: 2,
-    firstName: "Test",
-    lastName: "test",
-    email: "test@demo.com",
-    status: "Pending",
-    createDate: "Sep 28, 2026, 11:18 AM",
-  },
-  {
-    id: 3,
-    firstName: "Vaibhavi",
-    lastName: "Kuhite",
-    email: "vaibhavikuhite@gmail.com",
-    status: "Pending",
-    createDate: "Jul 15, 2026, 4:09 PM",
-  },
-];
+import useLiferayRequestList from "../hooks/useLiferayRequestList";
 
 function SortIcon() {
   return (
@@ -42,8 +14,8 @@ function SortIcon() {
 
 export default function CollaborationRequests() {
   const [query, setQuery] = useState("");
-  const { requests, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
-    useRequestActions("collaboration", collaborationRequests);
+  const { requests, isLoading, loadError, openMenu, toggleMenu, viewRequest, askToDelete, openPermissions, dialogs } =
+    useLiferayRequestList("collaboration");
 
   const filteredRequests = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -74,15 +46,6 @@ export default function CollaborationRequests() {
             />
             <svg className="absolute right-[24px] top-1/2 -translate-y-1/2 text-[#587696]" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg>
           </label>
-          <Link
-            to="/administration/collaboration-requests/add-collaboration-request"
-            aria-label="Add collaboration request"
-            className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[6px] bg-[#2463eb] text-white shadow-sm hover:bg-[#1d4ed8]"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </Link>
         </div>
       </div>
 
@@ -101,7 +64,10 @@ export default function CollaborationRequests() {
                 </tr>
               </thead>
               <tbody className="text-[16px] text-[#2e4767]">
-                {filteredRequests.map((request) => (
+                {isLoading && <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-500">Loading Collaboration Requests...</td></tr>}
+                {!isLoading && loadError && <tr><td colSpan={6} role="alert" className="px-4 py-8 text-center text-red-600">{loadError}</td></tr>}
+                {!isLoading && !loadError && filteredRequests.length === 0 && <tr><td colSpan={6} className="px-4 py-8 text-center text-slate-500">No Collaboration Requests found.</td></tr>}
+                {!isLoading && !loadError && filteredRequests.map((request) => (
                   <tr key={request.id} className="h-[34px] border-b border-slate-200 last:border-b-0">
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.firstName}</td>
                     <td className="h-[34px] border-r border-slate-200 px-[10px] py-[4px] align-middle">{request.lastName}</td>
