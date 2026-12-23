@@ -73,7 +73,6 @@ const statusClass = (key) => STATUS_CLASSES[key] || STATUS_CLASSES.draft;
 /* ------------------------------------------------------------------ */
 export default function Blogs() {
   const [blogs, setBlogs] = useState([]);
-  const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -119,7 +118,6 @@ export default function Blogs() {
     })
       .then((data) => {
         setBlogs((data.items || []).map(mapBlog));
-        setTotalCount(data.totalCount ?? 0);
       })
       .catch((err) => {
         if (err.name !== "AbortError") setError(err.message);
@@ -139,12 +137,6 @@ export default function Blogs() {
     return () => window.removeEventListener("focus", reload);
   }, [reload]);
 
-  const totalPages = lastPage;
-  const safePage = Math.min(currentPage, totalPages);
-  const startIndex = (safePage - 1) * pageSize;
-  const firstEntry = totalCount ? startIndex + 1 : 0;
-  const lastEntry = Math.min(startIndex + blogs.length, totalCount);
-
   const handleSort = (key) => {
     setSortConfig((previous) => ({
       key,
@@ -153,9 +145,6 @@ export default function Blogs() {
     }));
     setCurrentPage(1);
   };
-
-  const goToPage = (page) =>
-    setCurrentPage(Math.max(1, Math.min(page, totalPages)));
 
   const openEditBlog = (blog) => {
     const url = EDIT_BLOG_URL
