@@ -59,13 +59,6 @@ const mapBlog = (item) => ({
   author: item.author || "-",
 });
 
-// Page numbers to show: current page +/- 2.
-const visiblePages = (current, total) => {
-  const start = Math.max(1, current - 2);
-  const end = Math.min(total, current + 2);
-  return Array.from({ length: end - start + 1 }, (_, i) => start + i);
-};
-
 const TABLE_CELL_CLASSES =
   "px-[10px] py-1 text-[#181d27] whitespace-nowrap text-sm leading-[17px]";
 const STATUS_CLASSES = {
@@ -73,8 +66,6 @@ const STATUS_CLASSES = {
   pending: "border-[#d8aa5c] text-[#a36a12]",
   draft: "border-[#aeb8c5] text-[#657080]",
 };
-const PAGINATION_BUTTON_CLASSES =
-  "block h-[45.33px] px-[15px] py-[10px] border-0 rounded bg-transparent text-[#6b6c7e] text-base leading-6 cursor-pointer disabled:opacity-[.65] disabled:cursor-not-allowed";
 const statusClass = (key) => STATUS_CLASSES[key] || STATUS_CLASSES.draft;
 
 /* ------------------------------------------------------------------ */
@@ -83,7 +74,6 @@ const statusClass = (key) => STATUS_CLASSES[key] || STATUS_CLASSES.draft;
 export default function Blogs() {
   const [blogs, setBlogs] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
-  const [lastPage, setLastPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -130,7 +120,6 @@ export default function Blogs() {
       .then((data) => {
         setBlogs((data.items || []).map(mapBlog));
         setTotalCount(data.totalCount ?? 0);
-        setLastPage(Math.max(data.lastPage ?? 1, 1));
       })
       .catch((err) => {
         if (err.name !== "AbortError") setError(err.message);
@@ -371,51 +360,6 @@ export default function Blogs() {
         </table>
       </div>
 
-      <div className="mt-[6px] flex flex-wrap items-center justify-between gap-4 max-[640px]:flex-col max-[640px]:items-start">
-        <div className="pt-3 text-sm leading-4 text-[#475467]">
-          Showing {firstEntry} to {lastEntry} of {totalCount} entries
-        </div>
-        <ul className="m-0 flex list-none items-center p-0 max-[640px]:w-full max-[640px]:flex-wrap">
-          <li className="mx-1 rounded bg-[#dbdbdb] px-[10px] py-0 max-[640px]:first:flex-1">
-            <button
-              className={`${PAGINATION_BUTTON_CLASSES} enabled:hover:bg-[#c9d8f3] enabled:hover:text-[#214fc9] max-[640px]:w-full`}
-              disabled={safePage === 1}
-              onClick={() => goToPage(safePage - 1)}
-            >
-              Previous
-            </button>
-          </li>
-          {visiblePages(safePage, totalPages).map((page) => (
-            <li
-              key={page}
-              className={`mx-1 rounded px-[10px] py-0 ${
-                safePage === page ? "bg-transparent" : "bg-[#dbdbdb]"
-              }`}
-            >
-              <button
-                className={`${PAGINATION_BUTTON_CLASSES} ${
-                  safePage === page
-                    ? "border-b-[3px] border-b-[#f0c500] bg-[#3064e8] font-semibold text-white"
-                    : "enabled:hover:bg-[#c9d8f3] enabled:hover:text-[#214fc9]"
-                }`}
-                aria-current={safePage === page ? "page" : undefined}
-                onClick={() => goToPage(page)}
-              >
-                {page}
-              </button>
-            </li>
-          ))}
-          <li className="mx-1 rounded bg-[#dbdbdb] px-[10px] py-0 max-[640px]:last:flex-1">
-            <button
-              className={`${PAGINATION_BUTTON_CLASSES} enabled:hover:bg-[#c9d8f3] enabled:hover:text-[#214fc9] max-[640px]:w-full`}
-              disabled={safePage >= totalPages}
-              onClick={() => goToPage(safePage + 1)}
-            >
-              Next
-            </button>
-          </li>
-        </ul>
-      </div>
     </div>
   );
 }
